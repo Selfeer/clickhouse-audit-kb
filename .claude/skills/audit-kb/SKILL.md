@@ -114,24 +114,49 @@ because the developer's position is what the next audit will hit.
 `guidance` is the field agents read first. Make it specific enough to match the same
 claim and no broader: name the setting, function, or behavior.
 
-## Refreshing from GitHub
+## Refreshing from GitHub (every release, or every 2-3 weeks)
 
-`harvest` collects four kinds of candidates: audit conversations (QA and AI reviewers)
-with a developer reply, inline review threads with a reply from someone other than the
-opener, commits that revert or state a decision, and PR-description lines about
-limitations, scope or follow-ups. It skips what is already recorded.
-With `--since`, it keeps only threads with a developer reply on or after that date.
-Use the date of the last refresh, because threads where the developer agreed are
-never recorded and would otherwise come back every time.
+Run in a clone of the repository. The ledger `harvest/seen.txt` holds every comment,
+commit and description already reviewed, whether or not it produced an entry, and
+`harvest/state.json` holds the date of the last harvest. A thread comes back only when it
+gets a new message, so nothing is reviewed twice and no date has to be remembered.
 
-```bash
-python3 $KB harvest --since 2026-12-01 --out /tmp/candidates.json
-python3 $KB harvest --prs 2808,2912 --out /tmp/candidates.json
-```
+1. Harvest. By default: PRs updated since the last harvest (minus 3 days of overlap) on any
+   25.x+ base branch. Narrow it to the releases you care about with `--base`:
 
-Read the candidates, keep only findings the developer rejected (skip ones they fixed or
-agreed with), write entries as above, then import, enrich and build. The extraction
-rules are in `EXTRACTION.md` (comment threads) and `EXTRACTION-other-sources.md`
-(review threads, commits, descriptions, issues). Most candidates contain nothing; be strict.
+   ```bash
+   python3 kb.py harvest --out /tmp/candidates.json
+   python3 kb.py harvest --base 'antalya-26\.8|stable-26\.(3|8)' --out /tmp/candidates.json
+   ```
 
-To change who counts as an auditor, edit `AUDITORS` in `kb.py`.
+2. Extract entries from `candidates` in that file, following `EXTRACTION.md` (audit and
+   review conversations) and `EXTRACTION-other-sources.md` (commits, descriptions). Split
+   large harvests across subagents, about 40 candidates each. Most candidates contain
+   nothing; be strict.
+3. Import, then fill dates and PR state. `import` validates the schema and skips likely
+   duplicates of existing entries (same PR, similar text); it prints what it skipped.
+   Use `--force` only after reading them.
+
+   ```bash
+   python3 kb.py import /tmp/new-entries.json && python3 kb.py enrich
+   ```
+
+4. Mark the harvest as reviewed. Do this after step 3 even if nothing was imported:
+
+   ```bash
+   python3 kb.py mark-seen /tmp/candidates.json
+   ```
+
+5. Review deferred entries. `followups` lists them with the state of their follow-up PR or
+   issue. When a follow-up merged and fixed the issue, delete the entry (the decision no
+   longer applies). When the follow-up was dropped, change the verdict to `wont_fix`.
+
+   ```bash
+   python3 kb.py followups
+   ```
+
+6. `python3 kb.py build`, commit (entries, `harvest/`, generated files) and push. GitHub
+   Pages republishes the site.
+
+To change who counts as an auditor, edit `AUDITORS` in `kb.py`. To re-review everything
+regardless of dates, use `harvest --all`; the ledger still filters what was seen.

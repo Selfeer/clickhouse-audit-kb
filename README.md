@@ -15,6 +15,9 @@ Browse: <https://selfeer.github.io/clickhouse-audit-kb/>
   opened directly from disk; published to GitHub Pages on every push to `main`.
 - `kb.py`: search, import, build and harvest. Python standard library only.
 - `EXTRACTION.md`: rules for deciding what counts as a rejected finding.
+- `EXTRACTION-other-sources.md`: the same for review threads, commits, PR descriptions and issues.
+- `harvest/seen.txt`, `harvest/state.json`: everything already reviewed, and the date of the
+  last harvest. Updated by `kb.py mark-seen`.
 
 ```bash
 python3 kb.py search probe listing --component object-storage-cluster
@@ -22,7 +25,9 @@ python3 kb.py check draft-report.md      # match each finding of a draft audit r
 python3 kb.py show 2808
 python3 kb.py stats
 python3 kb.py import new.json && python3 kb.py enrich && python3 kb.py build
-python3 kb.py harvest --since 2026-12-01 --out /tmp/candidates.json
+python3 kb.py harvest --out /tmp/candidates.json       # new activity since the last harvest
+python3 kb.py mark-seen /tmp/candidates.json           # after extracting entries
+python3 kb.py followups                                # have deferred items landed?
 ```
 
 Without a clone, the script reads the published `index.json`:

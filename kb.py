@@ -12,9 +12,11 @@ Each entry is one Markdown file in entries/ with a JSON-valued YAML frontmatter.
     kb.py import <entries.json>...   write entries from a JSON array (schema in the audit-kb skill)
     kb.py enrich [--lookup F]        fill decided_at and pr_state from GitHub for entries missing them
     kb.py build                      regenerate INDEX.md, index.json, llms.txt and site/index.html
-    kb.py harvest [--since YYYY-MM-DD] [--prs N,N] [--out candidates.json]
-                                     collect audit threads with developer replies, for an
-                                     agent to turn into entries
+    kb.py harvest [--base REGEX] [--since D | --all] [--prs N,N] [--out candidates.json]
+                                     collect new candidates (threads, commits, descriptions) since
+                                     the last harvest, minus everything in harvest/seen.txt
+    kb.py mark-seen candidates.json  record a harvest as reviewed and advance harvest/state.json
+    kb.py followups                  show whether the follow-ups of deferred entries have landed
 
 Without an entries/ directory next to the script, read-only commands use the published index.json.
 """
@@ -453,37 +455,113 @@ def threads(p):
         yield {**meta, "kind": "top_level", "messages": [msg(c, 6000) for c in [tl[first]] + after]}
 
 
-def harvest(since, prs, out):
+STATE = os.path.join(ROOT, "harvest", "state.json")
+SEEN = os.path.join(ROOT, "harvest", "seen.txt")
+DEFAULT_BASES = r"2[5-9]\.|[3-9]\d\."
+
+
+def body_key(url, body):
+    import hashlib
+    return f"{url}#body-{hashlib.sha1((body or '').encode()).hexdigest()[:12]}"
+
+
+def candidate_keys(t):
+    if t["kind"] == "commits":
+        return [c["url"] for c in t["commits"]]
+    if t["kind"] == "pr_description":
+        return [t["key"]]
+    return [m["url"] for m in t["messages"]]
+
+
+def norm(key):
+    return key.replace(f"https://github.com/{REPO}/pull/", "")
+
+
+def read_seen():
+    return set(open(SEEN).read().split()) if os.path.exists(SEEN) else set()
+
+
+def harvest(since, prs, out, bases, full):
+    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    if not since and not full and state.get("last_harvest"):
+        since = str(datetime.date.fromisoformat(state["last_harvest"]) - datetime.timedelta(days=3))
     if not prs:
         args = ["pr", "list", "-R", REPO, "--state", "all", "--limit", "5000", "--json", "number,baseRefName"]
-        if since:
+        if since and not full:
             args += ["--search", f"updated:>={since}"]
-        prs = [p["number"] for p in json.loads(gh(*args)) if re.search(r"2[5-9]\.|[3-9]\d\.", p["baseRefName"])]
+        prs = [p["number"] for p in json.loads(gh(*args)) if re.search(bases or DEFAULT_BASES, p["baseRefName"])]
     result = []
     for i in range(0, len(prs), 8):
         q = "query{repository(owner:\"Altinity\",name:\"ClickHouse\"){" + "".join(
             f"p{n}:pullRequest(number:{n}){{{PR_FRAG}}}" for n in prs[i:i + 8]) + "}}"
         for p in json.loads(gh("api", "graphql", "-f", f"query={q}"))["data"]["repository"].values():
-            result += list(threads(p))
+            for t in threads(p):
+                if t["kind"] == "pr_description":
+                    t["key"] = body_key(p["url"], p["body"])
+                result.append(t)
     entries = load()
-    known = {e["response_url"] for e in entries} | {e["finding_url"] for e in entries}
-    described = {str(e["pr"]) for e in entries if e.get("source_kind") == "description"}
+    seen = read_seen() | {norm(e[k]) for e in entries for k in ("response_url", "finding_url")}
 
     def keep(t):
         if t["kind"] == "commits":
-            t["commits"] = [c for c in t["commits"] if c["url"] not in known and (not since or c["at"] >= since)]
+            t["commits"] = [c for c in t["commits"] if norm(c["url"]) not in seen]
             return bool(t["commits"])
-        if t["kind"] == "pr_description":
-            return str(t["number"]) not in described and (not since or t["at"] >= since)
-        devs = [m for m in t["messages"] if m["who"] not in AUDITORS | BOTS]
-        return not all(m["url"] in known for m in devs) and (not since or any(m["at"] >= since for m in devs))
+        return not all(norm(k) in seen for k in candidate_keys(t))
 
     result = [t for t in result if keep(t)]
     with open(out, "w") as f:
-        json.dump(result, f, indent=1)
+        json.dump({"harvested_at": str(datetime.date.today()), "since": since, "prs_scanned": len(prs),
+                   "candidates": result}, f, indent=1)
     kinds = Counter(t["kind"] for t in result)
-    print(f"{len(prs)} PRs scanned, {len(result)} candidates ({', '.join(f'{k} {v}' for k, v in kinds.items())}) -> {out}. "
-          "Extraction rules: EXTRACTION.md (comment threads) and EXTRACTION-other-sources.md (the rest).", file=sys.stderr)
+    print(f"{len(prs)} PRs scanned (updated since {since or 'ever'}), {len(result)} new candidates "
+          f"({', '.join(f'{k} {v}' for k, v in kinds.items()) or 'none'}) -> {out}\n"
+          "Next: extract entries (EXTRACTION.md, EXTRACTION-other-sources.md), `kb.py import`, then "
+          f"`kb.py mark-seen {out}` so these candidates never come back.", file=sys.stderr)
+
+
+def mark_seen(path):
+    data = json.load(open(path))
+    keys = {norm(k) for t in data["candidates"] for k in candidate_keys(t)}
+    os.makedirs(os.path.dirname(SEEN), exist_ok=True)
+    seen = read_seen() | keys
+    with open(SEEN, "w") as f:
+        f.write("\n".join(sorted(seen)) + "\n")
+    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    state["last_harvest"] = max(state.get("last_harvest", ""), data["harvested_at"])
+    with open(STATE, "w") as f:
+        json.dump(state, f, indent=1)
+    print(f"marked {len(keys)} keys as seen ({len(seen)} total); last_harvest = {state['last_harvest']}", file=sys.stderr)
+
+
+def followups():
+    rows = []
+    for e in load():
+        if e["verdict"] != "deferred":
+            continue
+        st = "no follow-up link"
+        m = re.search(r"github\.com/([^/]+/[^/]+)/(pull|issues)/(\d+)", e.get("followup") or "")
+        if m:
+            j = gh_json(f"repos/{m.group(1)}/{'pulls' if m.group(2) == 'pull' else 'issues'}/{m.group(3)}")
+            st = "merged" if j.get("merged_at") else (j.get("state_reason") or j.get("state") or "unknown")
+        rows.append((st, e.get("decided_at") or "", e["id"], e.get("followup") or ""))
+    order = {"merged": 0, "completed": 0, "closed": 1}
+    for st, d, i, f in sorted(rows, key=lambda r: (order.get(r[0], 2), r[1])):
+        print(f"{st:18} {d:10} {i}  {f}")
+    print(f"\n{len(rows)} deferred entries. For a merged or completed follow-up, check the fix and either delete "
+          "the entry or change its verdict; for an old one without a link, ask whether it is still planned.")
+
+
+def duplicates(new, entries, threshold=0.55):
+    allE = entries + new
+    df, n = doc_freq(allE), len(allE)
+    vec = {id(e): doc_vector(e, df, n) for e in allE}
+    out = {}
+    for i, e in enumerate(new):
+        pool = [o for o in entries + new[:i] if str(o["pr"]) == str(e["pr"]) or o["finding_url"] == e["finding_url"]]
+        best = max(((cosine(vec[id(e)], vec[id(o)]), o) for o in pool), default=(0, None), key=lambda x: x[0])
+        if best[0] >= threshold:
+            out[id(e)] = (best[0], best[1].get("id") or best[1]["title"])
+    return out
 
 
 # ---------------------------------------------------------------- cli
@@ -504,11 +582,17 @@ def main():
     sh = sub.add_parser("show"); sh.add_argument("key")
     sub.add_parser("stats")
     im = sub.add_parser("import"); im.add_argument("files", nargs="+")
+    im.add_argument("--force", action="store_true", help="import likely duplicates too")
     en = sub.add_parser("enrich"); en.add_argument("--lookup", help=argparse.SUPPRESS)
     sub.add_parser("build")
-    hv = sub.add_parser("harvest")
-    hv.add_argument("--since"); hv.add_argument("--prs")
+    hv = sub.add_parser("harvest", help="collect new candidates since the last harvest")
+    hv.add_argument("--since", help="default: last harvest minus 3 days")
+    hv.add_argument("--all", action="store_true", help="scan every PR; the seen ledger still filters")
+    hv.add_argument("--base", help=f"regex on the PR base branch (default {DEFAULT_BASES!r}), e.g. 'antalya-26\\.8|stable-26\\.8'")
+    hv.add_argument("--prs", help="comma-separated PR numbers")
     hv.add_argument("--out", default="candidates.json")
+    ms = sub.add_parser("mark-seen", help="record a harvest's candidates as reviewed"); ms.add_argument("file")
+    sub.add_parser("followups", help="status of the follow-ups of deferred entries")
     a = ap.parse_args()
 
     if a.cmd == "search":
@@ -538,30 +622,47 @@ def main():
                                          Counter(c for e in entries for c in e.get("components", [])).most_common()))
     elif a.cmd == "import":
         os.makedirs(ENTRIES, exist_ok=True)
-        existing = {(e["finding_url"], e["title"]): e["id"] for e in load()}
-        n = 0
+        entries = load()
+        existing = {(e["finding_url"], e["title"]): e["id"] for e in entries}
+        required = ["pr", "title", "verdict", "finding", "dev_reasoning", "guidance", "finding_url", "response_url", "components"]
+        new = []
         for fn in a.files:
             for e in json.load(open(fn)):
-                assert e["verdict"] in VERDICTS, (fn, e.get("title"), e["verdict"])
-                e["id"] = existing.get((e["finding_url"], e["title"]))
-                if not e["id"]:
-                    base, i = f"pr{e['pr']}-{slug(e['title'])}", 1
-                    e["id"] = base
-                    while os.path.exists(os.path.join(ENTRIES, e["id"] + ".md")):
-                        i += 1
-                        e["id"] = f"{base}-{i}"
-                    existing[(e["finding_url"], e["title"])] = e["id"]
-                e.setdefault("source_kind", "audit")
-                e.setdefault("added", str(datetime.date.today()))
-                write_entry(e)
-                n += 1
-        print(f"imported {n} entries; run `kb.py enrich` to fill dates and PR state", file=sys.stderr)
+                missing = [k for k in required if not e.get(k)]
+                if missing or e["verdict"] not in VERDICTS:
+                    sys.exit(f"{fn}: {e.get('title')!r}: missing {missing} or bad verdict {e.get('verdict')!r}")
+                new.append(e)
+        dups = {} if a.force else duplicates([e for e in new if (e["finding_url"], e["title"]) not in existing], entries)
+        n = 0
+        for e in new:
+            if id(e) in dups:
+                score, other = dups[id(e)]
+                print(f"skipped likely duplicate ({score:.2f}): {e['title']!r} ~ {other}", file=sys.stderr)
+                continue
+            e["id"] = existing.get((e["finding_url"], e["title"]))
+            if not e["id"]:
+                base, i = f"pr{e['pr']}-{slug(e['title'])}", 1
+                e["id"] = base
+                while os.path.exists(os.path.join(ENTRIES, e["id"] + ".md")):
+                    i += 1
+                    e["id"] = f"{base}-{i}"
+                existing[(e["finding_url"], e["title"])] = e["id"]
+            e.setdefault("source_kind", "audit")
+            e.setdefault("added", str(datetime.date.today()))
+            write_entry(e)
+            n += 1
+        print(f"imported {n} entries" + (f", skipped {len(dups)} likely duplicates (re-run with --force to keep them)"
+              if dups else "") + "; next: `kb.py enrich`", file=sys.stderr)
     elif a.cmd == "enrich":
         enrich(a.lookup)
     elif a.cmd == "build":
         build()
     elif a.cmd == "harvest":
-        harvest(a.since, [int(x) for x in a.prs.split(",")] if a.prs else None, a.out)
+        harvest(a.since, [int(x) for x in a.prs.split(",")] if a.prs else None, a.out, a.base, a.all)
+    elif a.cmd == "mark-seen":
+        mark_seen(a.file)
+    elif a.cmd == "followups":
+        followups()
 
 
 if __name__ == "__main__":
