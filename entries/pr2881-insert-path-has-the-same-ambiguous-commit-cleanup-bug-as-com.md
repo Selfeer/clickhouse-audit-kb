@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "INSERT path has the same ambiguous-commit cleanup bug as compaction"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "datalake-catalog"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/Compaction.cpp", "src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
 keywords: ["INSERT path", "commit state unknown", "cleanup", "manifest compaction", "Glue", "REST catalog"]
+applies_to: ["antalya-26.8"]
 finding_source: "qa-review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2881#issuecomment-7131008891"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2881#issuecomment-7131008891"
 decided_at: "2026-11-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

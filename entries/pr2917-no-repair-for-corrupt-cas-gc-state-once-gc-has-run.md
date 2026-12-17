@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "No repair for corrupt CAS GC state once GC has run"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["GC REBUILD", "cas-gc-rebuild", "corrupt GC state", "lease", "another GC leader"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2917"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2917"
 decided_at: "2026-11-23"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

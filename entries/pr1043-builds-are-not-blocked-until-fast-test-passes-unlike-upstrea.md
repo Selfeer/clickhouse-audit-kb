@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "closed"
 title: "Builds are not blocked until fast-test passes, unlike upstream"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci"]
 paths: []
 settings: []
 keywords: ["fast-test", "build gating", "pull request workflow", "pipeline"]
+applies_to: ["antalya-25.8"]
 finding_source: "description"
 auditor: "strtgbb"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1043"
 responder: "strtgbb"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1043"
 decided_at: "2025-10-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

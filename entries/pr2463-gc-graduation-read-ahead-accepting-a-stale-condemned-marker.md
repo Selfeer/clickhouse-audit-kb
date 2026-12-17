@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "GC graduation read-ahead accepting a stale Condemned marker is not a new loss"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Gc/CasGc.cpp"]
 settings: ["cas_gc_io_concurrency"]
 keywords: ["graduation", "read-ahead", "condemn marker", "delete_pending", "reconcileMetaClean", "stale marker"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2486"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2486#issuecomment-6046240890"
 decided_at: "2026-10-07"
+last_verified_at: null
 followup: null
 documented_in: "docs/superpowers/specs/2026-09-30-cas-gc-meta-delete-names-its-condemnation-design.md"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

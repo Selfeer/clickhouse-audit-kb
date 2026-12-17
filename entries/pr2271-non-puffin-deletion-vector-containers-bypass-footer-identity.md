@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Non-Puffin deletion vector containers bypass footer identity checks"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "delta-lake"]
 paths: ["src/Storages/ObjectStorage/DataLakes/PuffinDeletionVectorReader.cpp"]
 settings: []
 keywords: ["detectIcebergDeletionVectorContainer", "non-Puffin", "deletion-vector-v1 envelope", "fail-closed", "UniForm"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2271#issuecomment-5477798886"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2271#issuecomment-5478323004"
 decided_at: "2026-08-31"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Token exp claim read as double"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["oauth", "token-auth"]
 paths: ["src/Access/TokenProcessorsOpaque.cpp"]
 settings: []
 keywords: ["exp claim", "picojson", "double", "time_t", "token expiry"]
+applies_to: ["antalya-26.1"]
 finding_source: "review"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1606#discussion_r3020764152"
 responder: "BorisTyshkevich"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1606#discussion_r3021459992"
 decided_at: "2026-04-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

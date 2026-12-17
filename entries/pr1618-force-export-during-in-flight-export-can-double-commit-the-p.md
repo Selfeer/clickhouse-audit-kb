@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "force_export during in-flight export can double-commit the partition"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "iceberg"]
 paths: []
 settings: []
 keywords: ["force_export", "double commit", "in-flight export", "duplicate data"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "vzakaznikov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269318321"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269627054"
 decided_at: "2026-04-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Valid large microsecond timestamp bounds (>= 1e18) divided by 1000"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergFieldParseHelpers.cpp"]
 settings: ["allow_experimental_iceberg_read_optimization"]
 keywords: ["nanoseconds", "1e18", "timestamp bounds", "deserializeDateTime64MinMaxRanges", "manifest-list pruning", "divide by 1000"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2777#discussion_r4480611349"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2777#discussion_r4480701447"
 decided_at: "2026-11-05"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

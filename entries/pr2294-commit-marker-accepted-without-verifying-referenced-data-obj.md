@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Commit marker accepted without verifying referenced data objects exist"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-part", "export-partition", "s3"]
 paths: ["src/Storages/ObjectStorage/MultiFileStorageObjectStorageSink.cpp"]
 settings: ["export_merge_tree_part_file_already_exists_policy"]
 keywords: ["commit marker", "skip policy", "missing object", "FILE_ALREADY_EXISTS", "multi file export", "COMPLETED"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2294#discussion_r3896914329"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2294#discussion_r3917285985"
 decided_at: "2026-09-02"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

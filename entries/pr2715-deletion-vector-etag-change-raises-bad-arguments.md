@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Deletion vector ETag change raises BAD_ARGUMENTS"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "s3"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergDeletionVector.cpp"]
 settings: []
 keywords: ["deletion vector", "puffin", "ETag", "BAD_ARGUMENTS", "immutable object", "retry"]
+applies_to: ["antalya-26.8"]
 finding_source: "review"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2715#discussion_r4629817610"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2715#discussion_r4630378364"
 decided_at: "2026-11-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

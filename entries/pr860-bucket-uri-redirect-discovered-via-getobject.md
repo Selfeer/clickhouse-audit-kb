@@ -6,20 +6,25 @@ base: "antalya-25.3"
 pr_state: "merged"
 title: "Bucket URI redirect discovered via GetObject"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["s3", "iceberg", "datalake-catalog"]
 paths: ["src/IO/S3/Client.cpp"]
 settings: []
 keywords: ["301 redirect", "HeadObject", "ListObjects", "GetObject", "S3 Tables", "region endpoint"]
+applies_to: ["antalya-25.3"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/860#discussion_r2161548147"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/860#discussion_r2163290394"
 decided_at: "2025-06-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

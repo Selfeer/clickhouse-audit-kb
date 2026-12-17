@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "open"
 title: "Probe deadline not enforced across a single iterator call"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "s3"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageCluster.cpp"]
 settings: ["object_storage_cluster_local_read_probe_ms", "object_storage_cluster_local_read_max_tasks"]
 keywords: ["probe deadline", "local read", "iterator next", "planning latency", "time budget"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2808#discussion_r4493975978"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2808#discussion_r4495823861"
 decided_at: "2026-11-06"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

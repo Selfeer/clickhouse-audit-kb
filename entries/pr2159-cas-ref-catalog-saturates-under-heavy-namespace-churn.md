@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "CAS ref_catalog saturates under heavy namespace churn"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["cas", "s3"]
 paths: []
 settings: []
 keywords: ["ref_catalog", "namespace churn", "saturation", "S3 timeout", "catalog reclamation"]
+applies_to: ["antalya-26.6"]
 finding_source: "qa-review"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2159#issuecomment-5424064984"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2159#issuecomment-5424064984"
 decided_at: "2026-08-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Late roots delete can hit a rejoined member's identical bytes"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["decommission", "roots delete", "rejoin", "late delete", "epoch", "frozen format"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2567#issuecomment-6362597801"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2567#issuecomment-6618553652"
 decided_at: "2026-11-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

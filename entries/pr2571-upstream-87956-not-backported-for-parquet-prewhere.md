@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Upstream #87956 not backported for Parquet PREWHERE"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["parquet", "formats"]
 paths: []
 settings: []
 keywords: ["PREWHERE", "non-UInt8 filter", "Parquet v3", "getBool"]
+applies_to: ["antalya-25.8"]
 finding_source: "description"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2571"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2571"
 decided_at: "2026-10-22"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

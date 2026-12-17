@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "closed"
 title: "CAS whole-file blobs miss deduplication across merges"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["cas", "s3"]
 paths: []
 settings: ["cas_chunking_enabled", "cas_chunk_min_bytes"]
 keywords: ["content-defined chunking", "FastCDC", "deduplication", "whole-file blob", "merge", "PUT count"]
+applies_to: ["antalya-26.6"]
 finding_source: "review"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2370#issuecomment-5682816648"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2370#issuecomment-5699639844"
 decided_at: "2026-09-16"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

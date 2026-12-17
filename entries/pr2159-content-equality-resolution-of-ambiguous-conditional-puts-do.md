@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "Content-equality resolution of ambiguous conditional PUTs does not lead to data loss"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Backend/CasRequestControl.cpp", "src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Pool/CasRefLedger.cpp"]
 settings: []
 keywords: ["conditional write", "ambiguous outcome", "putOverwriteControlled", "resolveByExactGet", "etag", "deleteExact"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2207"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2207#issuecomment-5356134324"
 decided_at: "2026-08-20"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

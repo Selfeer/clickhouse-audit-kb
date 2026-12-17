@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Service identity validated only when the setting is explicitly set"
 verdict: "expected"
+status: "active"
 agreed: false
 source_kind: "review"
 components: ["oauth", "token-auth", "datalake-catalog", "export-partition"]
 paths: ["src/Databases/DataLake/DatabaseDataLake.cpp"]
 settings: ["oauth_background_service_identity"]
 keywords: ["service identity", "token forwarding", "changed flag", "background jobs", "validation at create"]
+applies_to: ["antalya-26.8"]
 finding_source: "review"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2985#discussion_r4783853693"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2985#discussion_r4787190200"
 decided_at: "2026-12-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

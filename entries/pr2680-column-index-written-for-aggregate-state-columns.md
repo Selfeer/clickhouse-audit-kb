@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Column index written for aggregate-state columns"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["parquet", "aggregate-states", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/Write.cpp"]
 settings: []
 keywords: ["column index", "page statistics", "offset index", "aggregate state", "min/max", "footer"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4707391974"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4707509082"
 decided_at: "2026-11-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

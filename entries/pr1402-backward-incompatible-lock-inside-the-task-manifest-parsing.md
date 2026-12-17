@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Backward-incompatible lock_inside_the_task manifest parsing"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
 keywords: ["manifest", "lock_inside_the_task", "backward compatibility", "metadata.json", "mixed version"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1402#issuecomment-4030786598"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1402#issuecomment-4030823846"
 decided_at: "2026-03-10"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

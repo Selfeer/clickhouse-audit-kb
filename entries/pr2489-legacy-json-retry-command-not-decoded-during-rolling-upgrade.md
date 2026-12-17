@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Legacy JSON retry command not decoded during rolling upgrade"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["swarm", "object-storage-cluster"]
 paths: ["src/Disks/DiskObjectStorage/ObjectStorages/IObjectStorage.h"]
 settings: ["lock_object_storage_task_distribution_ms"]
 keywords: ["rolling upgrade", "retry_after_us", "Antalya protocol", "legacy JSON", "initiator", "backward compatibility"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2489#discussion_r4194386758"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2489#discussion_r4195059046"
 decided_at: "2026-10-06"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

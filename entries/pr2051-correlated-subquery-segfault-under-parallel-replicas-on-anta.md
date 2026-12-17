@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: null
 title: "Correlated-subquery segfault under parallel replicas on antalya-26.1 will not be fixed"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["analyzer", "parallel-replicas"]
 paths: ["src/Planner/PlannerCorrelatedSubqueries.cpp"]
 settings: ["optimize_using_constraints", "convert_query_to_cnf", "optimize_substitute_columns", "enable_parallel_replicas"]
 keywords: ["correlated subquery", "ReadFromPreparedSource", "parallel replicas", "decorrelateQueryPlan", "segfault", "getColumnSource"]
+applies_to: ["antalya-26.1"]
 finding_source: "issue"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2051"
 responder: "CarlosFelipeOR"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2051#issuecomment-5097922371"
 decided_at: "2026-07-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

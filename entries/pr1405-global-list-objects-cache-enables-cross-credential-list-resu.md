@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Global list objects cache enables cross-credential list result reuse"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cache", "s3", "rbac"]
 paths: ["src/Storages/Cache/ObjectStorageListObjectsCache.cpp", "src/Storages/ObjectStorage/StorageObjectStorageSource.cpp"]
 settings: ["use_object_storage_list_objects_cache"]
 keywords: ["list objects cache", "KeyHasher", "credential scope", "authorization bypass", "tenant isolation"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1405#issuecomment-4008066658"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1405#issuecomment-4008100263"
 decided_at: "2026-03-05"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

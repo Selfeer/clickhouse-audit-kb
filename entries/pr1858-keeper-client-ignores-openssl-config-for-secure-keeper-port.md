@@ -6,20 +6,25 @@ base: ""
 pr_state: null
 title: "keeper-client ignores <openSSL> config for secure Keeper port"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["keeper"]
 paths: []
 settings: []
 keywords: ["keeper-client", "9281", "secure port", "CERTIFICATE_VERIFY_FAILED", "openSSL", "tls-ca-file"]
+applies_to: []
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/1858"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/issues/1858#issuecomment-4637840382"
 decided_at: "2026-06-06"
+last_verified_at: null
 followup: "https://github.com/ClickHouse/ClickHouse/issues/71275"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Exporting outdated parts does not work for partition export"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "export-part"]
 paths: []
 settings: []
 keywords: ["outdated parts", "export partition", "export part", "setting ignored"]
+applies_to: ["antalya-25.8"]
 finding_source: "description"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1294#issuecomment-3750716367"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1294#issuecomment-3750716367"
 decided_at: "2026-01-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

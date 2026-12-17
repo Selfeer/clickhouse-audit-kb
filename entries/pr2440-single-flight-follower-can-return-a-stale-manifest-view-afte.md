@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Single-flight follower can return a stale manifest view after repoint"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas", "cache"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/ContentAddressedMetadataStorage.cpp", "src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Parts/PartFolderAccess.cpp"]
 settings: []
 keywords: ["single-flight", "CachedForLoad", "ForceFresh", "manifest id", "repoint", "stale view", "existsDirectory"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2440#issuecomment-5867885153"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2440#issuecomment-5907110482"
 decided_at: "2026-09-30"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

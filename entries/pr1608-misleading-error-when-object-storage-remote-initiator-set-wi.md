@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Misleading error when object_storage_remote_initiator set without cluster"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "settings"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["object_storage_remote_initiator", "object_storage_remote_initiator_cluster", "object_storage_cluster"]
 keywords: ["remote initiator", "error message", "misleading", "object_storage_cluster"]
+applies_to: ["antalya-26.1"]
 finding_source: "qa-review"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1608#issuecomment-4305350174"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1608#issuecomment-4305605108"
 decided_at: "2026-04-23"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

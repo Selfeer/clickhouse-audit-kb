@@ -6,20 +6,25 @@ base: "antalya-25.6.5"
 pr_state: "merged"
 title: "Lost replica tasks are not rescheduled after partial results"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageStableTaskDistributor.cpp"]
 settings: []
 keywords: ["connection lost", "replica lost", "reschedule", "processed_files", "partial result", "task distributor"]
+applies_to: ["antalya-25.6.5"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/780#pullrequestreview-2862105907"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/780#issuecomment-2909349746"
 decided_at: "2025-05-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

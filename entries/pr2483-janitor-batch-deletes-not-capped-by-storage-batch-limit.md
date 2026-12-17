@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Janitor batch deletes not capped by storage batch limit"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas", "s3"]
 paths: []
 settings: ["cas_gc_io_concurrency", "objects_chunk_size_to_delete"]
 keywords: ["namespace janitor", "batch delete", "DeleteObjects", "chunk size"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2483"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2483"
 decided_at: "2026-10-08"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/2484"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

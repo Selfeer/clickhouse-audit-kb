@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Scheduler can enqueue an export for a task killed between status check and enqueue"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: ["src/Storages/MergeTree/ExportPartitionTaskScheduler.cpp"]
 settings: []
 keywords: ["KILL EXPORT PARTITION", "MultiVersion", "scheduler race", "KILLED status", "exportPartToTable", "commit lock"]
+applies_to: ["antalya-26.3"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1912#discussion_r3481565027"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1912#discussion_r3481578138"
 decided_at: "2026-06-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

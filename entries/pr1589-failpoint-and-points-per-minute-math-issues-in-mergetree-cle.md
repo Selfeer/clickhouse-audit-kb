@@ -6,20 +6,25 @@ base: "stable-25.8"
 pr_state: "merged"
 title: "Failpoint and points-per-minute math issues in MergeTree cleanup thread backport"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["merge-tree", "replication"]
 paths: ["src/Storages/StorageMergeTree.cpp", "src/Storages/MergeTree/IMergeTreeCleanupThread.cpp"]
 settings: []
 keywords: ["cleanup thread", "failpoint", "storage_merge_tree_background_schedule_merge_fail", "points per minute", "backport", "scheduleDataProcessingJob"]
+applies_to: ["stable-25.8"]
 finding_source: "ai-audit"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1589#issuecomment-4915166087"
 responder: "ilejn"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1589#issuecomment-4915311605"
 decided_at: "2026-07-08"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

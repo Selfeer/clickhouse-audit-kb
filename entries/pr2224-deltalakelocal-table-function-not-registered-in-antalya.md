@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "deltaLakeLocal table function not registered in Antalya"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["delta-lake", "object-storage-cluster", "functions"]
 paths: []
 settings: []
 keywords: ["deltaLakeLocal", "TableFunctionObjectStorageClusterFallback", "icebergLocal", "UNKNOWN_FUNCTION", "table function"]
+applies_to: ["antalya-25.8"]
 finding_source: "commit"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2224/commits/04f6f265a75ff22eb5bcb8e23681ce01cf167906"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2224/commits/04f6f265a75ff22eb5bcb8e23681ce01cf167906"
 decided_at: "2026-08-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

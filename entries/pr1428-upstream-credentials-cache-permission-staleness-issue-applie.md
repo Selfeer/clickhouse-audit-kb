@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Upstream credentials-cache permission staleness issue applied to Glue backport"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["datalake-catalog", "s3"]
 paths: []
 settings: ["aws_role_arn", "aws_role_session_name"]
 keywords: ["Glue", "AssumeRole", "CredentialsProviderCache", "STS", "role-based access", "stale permissions"]
+applies_to: ["antalya-25.8"]
 finding_source: "qa-review"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1428#issuecomment-3965058952"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1428#issuecomment-3965753017"
 decided_at: "2026-02-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

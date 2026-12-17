@@ -6,20 +6,25 @@ base: "antalya-25.6.5"
 pr_state: "merged"
 title: "Global join mode for s3Cluster not implemented"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["object-storage-cluster", "swarm"]
 paths: []
 settings: ["object_storage_cluster_join_mode"]
 keywords: ["s3Cluster", "join", "global mode", "swarm"]
+applies_to: ["antalya-25.6.5"]
 finding_source: "description"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/972"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/972"
 decided_at: "2025-09-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "SimSIMD disabled in ARM sanitizer builds"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["build", "ci"]
 paths: []
 settings: []
 keywords: ["SimSIMD", "SVE", "SIGILL", "arm_tsan", "sanitizer", "_simsimd_capabilities_arm"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2341/commits/b315734b2ac3df90be5d03c72b381e4ae9b51983"
 responder: "CarlosFelipeOR"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2341/commits/b315734b2ac3df90be5d03c72b381e4ae9b51983"
 decided_at: "2026-09-10"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

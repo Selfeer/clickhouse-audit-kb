@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "UInt32 bounds width on Iceberg insert follows the Iceberg schema"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "export-part"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
 keywords: ["bounds", "UInt32", "int vs long", "sample_block", "Iceberg schema", "PyIceberg"]
+applies_to: ["antalya-26.8"]
 finding_source: "review"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2878#discussion_r4613724652"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2878#discussion_r4615101069"
 decided_at: "2026-11-18"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

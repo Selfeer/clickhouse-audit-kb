@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "closed"
 title: "Puffin cache key omits declared cardinality"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "cache"]
 paths: ["src/Storages/ObjectStorage/DataLakes/PuffinFilesCache.cpp"]
 settings: []
 keywords: ["PuffinFilesCacheKey", "expected_cardinality", "cache key", "deletion vector cache", "record_count"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672389843"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672506401"
 decided_at: "2026-07-29"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

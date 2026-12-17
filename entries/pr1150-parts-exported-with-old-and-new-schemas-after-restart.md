@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Parts exported with old and new schemas after restart"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-part"]
 paths: []
 settings: []
 keywords: ["schema change", "replica restart", "export part", "metadata snapshot", "mixed schema"]
+applies_to: ["antalya-25.8"]
 finding_source: "review"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1150#pullrequestreview-3491677346"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1150#issuecomment-3562298799"
 decided_at: "2025-11-21"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

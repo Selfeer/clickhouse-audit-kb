@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Shutdown race skips decommission farewell"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["decommission", "farewell", "shutdown race", "member_retired", "renewal"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2567"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2567"
 decided_at: "2026-11-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

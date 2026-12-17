@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "export_merge_tree_partition_max_retries removed"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["export-partition", "settings"]
 paths: []
 settings: ["export_merge_tree_partition_max_retries"]
 keywords: ["max retries", "backoff", "task timeout", "retryable errors"]
+applies_to: ["antalya-26.3"]
 finding_source: "description"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1984"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1984"
 decided_at: "2026-07-08"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

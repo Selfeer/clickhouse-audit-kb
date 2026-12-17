@@ -6,20 +6,25 @@ base: "releases/25.3.8-fips"
 pr_state: "merged"
 title: "FIPS build drops postgres SHA-2/MD5 sources"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["build", "fips"]
 paths: ["contrib/postgres-cmake/CMakeLists.txt"]
 settings: []
 keywords: ["FIPS", "postgres", "sha2.c", "cryptohash_openssl", "AWS-LC", "SHA256_Transform"]
+applies_to: ["releases/25.3.8-fips"]
 finding_source: "review"
 auditor: "Enmk"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1444#discussion_r2847821912"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1444#discussion_r2847909483"
 decided_at: "2026-02-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "stable-26.8"
 pr_state: "merged"
 title: "Some Antalya CI fixes not ported to stable-26.8"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci", "cas"]
 paths: []
 settings: []
 keywords: ["stable-26.8", "CI port", "CAS log", "replica macro"]
+applies_to: ["stable-26.8"]
 finding_source: "description"
 auditor: "strtgbb"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/3010"
 responder: "strtgbb"
 response_url: "https://github.com/Altinity/ClickHouse/pull/3010"
 decided_at: "2026-12-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

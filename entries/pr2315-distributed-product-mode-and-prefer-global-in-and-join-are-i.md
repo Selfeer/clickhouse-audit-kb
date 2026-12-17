@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "distributed_product_mode and prefer_global_in_and_join are inconsistent"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["distributed", "analyzer", "settings"]
 paths: ["src/Planner/PlannerJoinTree.cpp"]
 settings: ["distributed_product_mode", "prefer_global_in_and_join"]
 keywords: ["global join", "right join", "JoinLocality", "rewriteJoinToGlobalJoinIfNeeded", "distributed_product_mode"]
+applies_to: ["antalya-26.6"]
 finding_source: "review"
 auditor: "ilejn"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2315#discussion_r4209195027"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2315#discussion_r4231112270"
 decided_at: "2026-10-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

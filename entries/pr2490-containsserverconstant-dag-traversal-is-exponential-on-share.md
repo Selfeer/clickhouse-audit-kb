@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "containsServerConstant DAG traversal is exponential on shared nodes"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["analyzer", "object-storage-cluster", "s3"]
 paths: ["src/Interpreters/ExpressionAnalyzer.cpp"]
 settings: ["max_expanded_ast_elements", "enable_analyzer"]
 keywords: ["containsServerConstant", "ActionsDAG", "exponential traversal", "alias chain", "TOO_BIG_AST", "visited nodes"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2490#discussion_r4197754462"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2490#discussion_r4231998622"
 decided_at: "2026-10-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

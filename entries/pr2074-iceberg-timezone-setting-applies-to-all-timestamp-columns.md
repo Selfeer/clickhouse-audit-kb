@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Iceberg timezone setting applies to all timestamp columns"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "iceberg", "settings"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
 keywords: ["timezone", "iceberg timestamp", "UTC", "per-column timezone", "export manifest"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3829039631"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3829959266"
 decided_at: "2026-08-21"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

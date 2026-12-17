@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "open"
 title: "WindowStep serialization has no version guard"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["distributed"]
 paths: []
 settings: ["make_distributed_plan"]
 keywords: ["WindowStep", "serialization", "version guard", "distributed plan", "window functions"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "UnamedRus"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2181/commits/9ab3e8eb46b8c37d8b5c8a4fa4a07ca25be9d4b9"
 responder: "UnamedRus"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2181/commits/9ab3e8eb46b8c37d8b5c8a4fa4a07ca25be9d4b9"
 decided_at: "2026-08-21"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

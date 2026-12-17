@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Shredded Parquet variants not supported"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["parquet", "formats"]
 paths: []
 settings: []
 keywords: ["VARIANT", "shredded", "Dynamic", "Parquet", "Spark 4.0"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "subkanthi"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2666"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2666"
 decided_at: "2026-10-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

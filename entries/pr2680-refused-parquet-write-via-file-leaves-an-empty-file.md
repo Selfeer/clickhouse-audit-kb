@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Refused Parquet write via file() leaves an empty file"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["parquet", "formats", "aggregate-states"]
 paths: []
 settings: []
 keywords: ["empty file", "zero-byte", "file()", "SUPPORT_IS_DISABLED", "failed write"]
+applies_to: ["antalya-26.8"]
 finding_source: "qa-review"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315121924"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315450399"
 decided_at: "2026-12-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

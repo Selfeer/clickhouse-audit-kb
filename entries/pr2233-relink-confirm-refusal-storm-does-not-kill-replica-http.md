@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "Relink confirm refusal storm does not kill replica HTTP"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas", "replication"]
 paths: []
 settings: []
 keywords: ["relink", "confirmExactRef", "refusal storm", "NETWORK_ERROR", "soak", "HTTP death"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2233"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2233#issuecomment-5358030577"
 decided_at: "2026-08-20"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/issues/2219"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

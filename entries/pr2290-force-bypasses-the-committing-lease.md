@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "force bypasses the committing lease"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition"]
 paths: []
 settings: []
 keywords: ["force", "committing lease", "export partition", "bypass", "unsafe"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2290#issuecomment-5664302321"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2290#issuecomment-5664302321"
 decided_at: "2026-09-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

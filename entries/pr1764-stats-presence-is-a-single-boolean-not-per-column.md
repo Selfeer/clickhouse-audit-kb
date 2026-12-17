@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "closed"
 title: "Stats presence is a single boolean, not per column"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/ManifestFile.cpp"]
 settings: []
 keywords: ["any_stats_field_present", "stats-less manifest", "NULLs", "read optimization", "schema evolution"]
+applies_to: ["antalya-26.1"]
 finding_source: "description"
 auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1764"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1764"
 decided_at: "2026-05-20"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

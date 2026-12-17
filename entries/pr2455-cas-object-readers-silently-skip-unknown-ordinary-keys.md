@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "CAS object readers silently skip unknown ordinary keys"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["CAS", "KeyStrictness", "skipUnknown", "unknown keys", "forward compatibility", "codec"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2455/commits/a61b9a1a46bc9ecc50cc211e790b464d71f8c2bc"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2455/commits/a61b9a1a46bc9ecc50cc211e790b464d71f8c2bc"
 decided_at: "2026-09-30"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

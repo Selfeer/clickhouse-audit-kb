@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "S3 Tables credential refresh fails open on empty IAM credentials"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["datalake-catalog", "s3", "iceberg"]
 paths: ["src/Databases/DataLake/S3TablesCredentialRefresh.cpp", "src/Databases/DataLake/S3TablesCatalog.cpp"]
 settings: []
 keywords: ["getCatalogIAMCredentials", "credential refresh", "stale credentials", "S3TablesCatalog", "nullptr"]
+applies_to: ["antalya-26.3"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1808#issuecomment-4593778059"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1808#issuecomment-4615866642"
 decided_at: "2026-06-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

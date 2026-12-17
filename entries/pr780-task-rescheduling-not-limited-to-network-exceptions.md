@@ -6,20 +6,25 @@ base: "antalya-25.6.5"
 pr_state: "merged"
 title: "Task rescheduling not limited to network exceptions"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["swarm", "object-storage-cluster"]
 paths: ["src/QueryPipeline/RemoteQueryExecutorReadContext.cpp"]
 settings: []
 keywords: ["connection lost", "reschedule task", "network exception", "replica error", "retry"]
+applies_to: ["antalya-25.6.5"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/780#discussion_r2101043193"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/780#discussion_r2102225844"
 decided_at: "2025-05-22"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

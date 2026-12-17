@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "`file_meta_data.value()` called without `has_value()` check"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "parquet"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageSource.cpp"]
 settings: []
 keywords: ["file_meta_data", "has_value", "std::optional", "columns_info", "stats-less manifests"]
+applies_to: ["antalya-26.3"]
 finding_source: "qa-review"
 auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1991#discussion_r3503242269"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1991#discussion_r3503879945"
 decided_at: "2026-07-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

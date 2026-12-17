@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Extended table hints may still point to another database"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["datalake-catalog"]
 paths: []
 settings: []
 keywords: ["UNKNOWN_TABLE", "typo hints", "getExtendedHintForTable", "getHintForTable"]
+applies_to: ["antalya-26.3"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1675"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1675"
 decided_at: "2026-04-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

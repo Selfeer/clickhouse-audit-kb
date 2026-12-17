@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Single-attempt S3 client failures logged below Error"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas", "s3"]
 paths: []
 settings: []
 keywords: ["getSingleAttemptClient", "SingleAttemptRetryStrategy", "log level", "Error", "conditional write"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/438e063e7d79002997d600847b0a94c37e13fc9c"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/438e063e7d79002997d600847b0a94c37e13fc9c"
 decided_at: "2026-09-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

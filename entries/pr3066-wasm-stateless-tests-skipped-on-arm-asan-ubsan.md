@@ -6,20 +6,25 @@ base: "stable-26.8"
 pr_state: "merged"
 title: "WASM stateless tests skipped on arm_asan_ubsan"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci", "functions"]
 paths: []
 settings: []
 keywords: ["WASM", "wasmtime", "ASan", "aarch64", "skipped tests"]
+applies_to: ["stable-26.8"]
 finding_source: "description"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/3066"
 responder: "CarlosFelipeOR"
 response_url: "https://github.com/Altinity/ClickHouse/pull/3066"
 decided_at: "2026-12-10"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

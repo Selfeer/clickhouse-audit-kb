@@ -6,20 +6,25 @@ base: "stable-25.8"
 pr_state: "merged"
 title: "DDL worker context no longer SECONDARY_QUERY for *Cluster table functions"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["distributed", "s3", "object-storage-cluster"]
 paths: ["src/Interpreters/DDLTask.cpp", "src/TableFunctions/TableFunctionFileCluster.cpp", "src/TableFunctions/TableFunctionURLCluster.cpp"]
 settings: []
 keywords: ["SECONDARY_QUERY", "isDDLOrOnClusterInternal", "makeQueryContext", "s3Cluster", "CTAS ON CLUSTER", "DDL worker"]
+applies_to: ["stable-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1875#discussion_r3363353212"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1875#discussion_r3371584117"
 decided_at: "2026-06-08"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

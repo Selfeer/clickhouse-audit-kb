@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Empty cluster name raises LOGICAL_ERROR instead of BAD_ARGUMENTS"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageCluster.cpp"]
 settings: []
 keywords: ["LOGICAL_ERROR", "BAD_ARGUMENTS", "empty cluster", "make_cluster_function", "remote initiator"]
+applies_to: ["antalya-25.8"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1638#discussion_r3100148710"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1638#discussion_r3100368480"
 decided_at: "2026-04-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

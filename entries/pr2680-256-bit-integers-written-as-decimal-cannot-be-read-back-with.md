@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "256-bit integers written as DECIMAL cannot be read back with annotations"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["parquet", "aggregate-states", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/PrepareForWrite.cpp"]
 settings: ["output_format_parquet_wide_integer_as_decimal"]
 keywords: ["UInt256", "Int256", "DECIMAL(78, 0)", "wide integer", "schema inference", "FixedString(32)"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4731526947"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4737189302"
 decided_at: "2026-11-30"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

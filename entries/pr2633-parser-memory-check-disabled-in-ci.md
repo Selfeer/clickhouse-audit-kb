@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "parser_memory_check disabled in CI"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci"]
 paths: []
 settings: []
 keywords: ["parser_memory_check", "disabled job", "clickhouse-examples", "upstream S3"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "strtgbb"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2633"
 responder: "strtgbb"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2633"
 decided_at: "2026-10-22"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

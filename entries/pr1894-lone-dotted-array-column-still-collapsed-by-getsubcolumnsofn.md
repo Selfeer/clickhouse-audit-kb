@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Lone dotted Array column still collapsed by getSubcolumnsOfNested"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["iceberg", "parquet"]
 paths: []
 settings: []
 keywords: ["getSubcolumnsOfNested", "dotted column", "Nested", "Array", "SIGSEGV"]
+applies_to: ["antalya-26.3"]
 finding_source: "commit"
 auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1894/commits/b0b731ee88ab58155222b8ae519c06391f403db8"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1894/commits/b0b731ee88ab58155222b8ae519c06391f403db8"
 decided_at: "2026-06-10"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

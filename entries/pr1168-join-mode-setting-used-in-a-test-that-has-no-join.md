@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Join-mode setting used in a test that has no JOIN"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "object-storage-cluster"]
 paths: ["tests/integration/test_database_iceberg/test.py"]
 settings: ["object_storage_cluster_join_mode"]
 keywords: ["IN subquery", "join mode", "Iceberg", "local table", "cluster join"]
+applies_to: ["antalya-25.8"]
 finding_source: "qa-review"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1168#discussion_r2612328495"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1168#discussion_r2612360907"
 decided_at: "2025-12-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

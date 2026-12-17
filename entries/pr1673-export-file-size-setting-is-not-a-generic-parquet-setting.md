@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Export file-size setting is not a generic Parquet setting"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-part", "export-partition", "settings", "parquet"]
 paths: ["antalya/docs/design/alter-table-export-part-partition.md"]
 settings: ["export_merge_tree_part_max_bytes_per_file", "output_format_parquet_file_size_bytes"]
 keywords: ["max bytes per file", "file splitting", "parquet setting", "export setting precedence"]
+applies_to: ["antalya-26.1"]
 finding_source: "review"
 auditor: "hodgesrm"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1673#discussion_r3134602726"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1673#discussion_r3137599613"
 decided_at: "2026-04-24"
+last_verified_at: null
 followup: null
 documented_in: "antalya/docs/design/alter-table-export-part-partition.md"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

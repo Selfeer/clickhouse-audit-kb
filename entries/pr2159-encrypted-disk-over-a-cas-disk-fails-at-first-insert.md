@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Encrypted disk over a CAS disk fails at first INSERT"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas", "s3"]
 paths: []
 settings: []
 keywords: ["encrypted disk", "content-addressed", "CAS", "known limitation", "INSERT fails"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2159/commits/8779adc897774b252250b849df4a01f295ecfcb3"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2159/commits/8779adc897774b252250b849df4a01f295ecfcb3"
 decided_at: "2026-08-25"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

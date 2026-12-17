@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Hybrid tables do not need to know the export column policy"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "hybrid", "distributed"]
 paths: ["src/Core/SettingsEnums.h"]
 settings: ["export_merge_tree_part_schema_mismatch_mode"]
 keywords: ["Hybrid", "export policy", "segment schema", "missing column", "extra columns"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2111#discussion_r3664085101"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2111#discussion_r3720287774"
 decided_at: "2026-08-05"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "CAS GC I/O pool jobs ignore stop requests"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["cas", "s3"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Gc/CasGcReadAhead.cpp"]
 settings: []
 keywords: ["GC", "read-ahead", "HEAD", "stop request", "KILL QUERY", "thread pool"]
+applies_to: ["antalya-26.8"]
 finding_source: "review"
 auditor: "lizardoluis"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/3000#discussion_r4829239413"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/3000#discussion_r4862605586"
 decided_at: "2026-12-09"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/2974"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

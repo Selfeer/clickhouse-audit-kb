@@ -6,20 +6,25 @@ base: ""
 pr_state: null
 title: "Push-event changed-files list still capped at 300"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["ci"]
 paths: ["ci/praktika/gh.py", "ci/praktika/job.py"]
 settings: []
 keywords: ["get_changed_files", "pagination", "changed files truncated", "enable_job_filtering_by_changes", "is_affected_by", "300 files"]
+applies_to: []
 finding_source: "issue"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/1929"
 responder: "CarlosFelipeOR"
 response_url: "https://github.com/Altinity/ClickHouse/issues/1929#issuecomment-4759869479"
 decided_at: "2026-06-20"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Export task does not revalidate dropped destination table"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-part", "s3"]
 paths: ["src/Storages/MergeTree/ExportPartTask.cpp"]
 settings: []
 keywords: ["dropped table", "destination_storage_ptr", "is_dropped", "export after drop", "UNKNOWN_TABLE"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1320#discussion_r2704529944"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1320#discussion_r2704704999"
 decided_at: "2026-01-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

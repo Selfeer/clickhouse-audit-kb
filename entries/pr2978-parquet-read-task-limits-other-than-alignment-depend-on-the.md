@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "open"
 title: "Parquet read task limits other than alignment depend on the range that starts the task"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["parquet", "formats"]
 paths: []
 settings: ["input_format_parquet_read_alignment_bytes", "input_format_parquet_read_alignment_min_bytes"]
 keywords: ["Parquet v3", "read alignment", "Prefetcher", "min_bytes_for_seek", "bytes_per_read_task", "order-dependent"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2978/commits/92401447de5e4080022d4c0340e7e948a0eac810"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2978/commits/92401447de5e4080022d4c0340e7e948a0eac810"
 decided_at: "2026-12-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

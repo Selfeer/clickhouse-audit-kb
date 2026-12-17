@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "`IcebergS3` CREATE TABLE with timezone literal in temporal transform fails with BAD_GET"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "export-partition"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp", "src/Storages/ObjectStorage/DataLakes/Iceberg/Utils.cpp"]
 settings: ["iceberg_partition_timezone", "allow_experimental_insert_into_iceberg"]
 keywords: ["toRelativeDayNum", "timezone literal", "BAD_GET", "day transform UTC", "IcebergS3 PARTITION BY"]
+applies_to: ["antalya-26.3"]
 finding_source: "qa-review"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5104936953"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5109199381"
 decided_at: "2026-07-28"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

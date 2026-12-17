@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Old analyzer keeps server-constant GROUP BY keys in secondary queries"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["analyzer", "object-storage-cluster", "s3"]
 paths: []
 settings: []
 keywords: ["GROUP BY", "server constant", "hostName", "distributed_depth", "secondary query", "old analyzer", "Dynamic"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2575/commits/de846f87651f582609e740036d2a9ba9db179950"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2575/commits/de846f87651f582609e740036d2a9ba9db179950"
 decided_at: "2026-10-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

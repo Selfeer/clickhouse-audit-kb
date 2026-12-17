@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Direct inserts into cluster object storage tables are written from the initiator"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["object-storage-cluster", "iceberg"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageCluster.cpp"]
 settings: []
 keywords: ["StorageObjectStorageCluster::write", "pure_storage", "initiator", "INSERT", "async insert", "NOT_IMPLEMENTED"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2399/commits/1f53cdb561b23137efe22c14c18007f706602f3b"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2399/commits/1f53cdb561b23137efe22c14c18007f706602f3b"
 decided_at: "2026-09-23"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "clickhouse-disks exits 0 on failing non-CAS commands"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas", "tools"]
 paths: ["programs/disks/DisksApp.cpp"]
 settings: []
 keywords: ["clickhouse-disks", "exit code", "exits_nonzero_on_error", "cas-fsck", "DisksApp", "non-interactive"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2647/commits/c63ad7665b6059460037e18d60d025f7507fe103"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2647/commits/c63ad7665b6059460037e18d60d025f7507fe103"
 decided_at: "2026-10-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

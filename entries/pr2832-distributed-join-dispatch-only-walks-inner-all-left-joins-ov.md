@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Distributed JOIN dispatch only walks INNER ALL / LEFT joins over catalog tables"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["object-storage-cluster", "datalake-catalog", "iceberg"]
 paths: []
 settings: ["object_storage_cluster_join_mode", "allow_object_storage_cluster_distributed_join"]
 keywords: ["distributed join", "object_storage_cluster_join_mode", "findDistributedObjectStorageCandidate", "INNER ALL", "LEFT JOIN", "catalog table"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "VighneshPath"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2832/commits/5d0d31528181cee0eec67c526df13df33469b114"
 responder: "VighneshPath"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2832/commits/5d0d31528181cee0eec67c526df13df33469b114"
 decided_at: "2026-11-12"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

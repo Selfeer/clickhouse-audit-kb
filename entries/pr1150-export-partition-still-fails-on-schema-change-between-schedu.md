@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Export partition still fails on schema change between scheduling and execution"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "export-part", "alter"]
 paths: []
 settings: []
 keywords: ["schema mismatch", "metadata snapshot", "TOCTOU", "mutation", "export partition", "headers"]
+applies_to: ["antalya-25.8"]
 finding_source: "description"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1150#issuecomment-3554018534"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1150#issuecomment-3554018534"
 decided_at: "2025-11-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

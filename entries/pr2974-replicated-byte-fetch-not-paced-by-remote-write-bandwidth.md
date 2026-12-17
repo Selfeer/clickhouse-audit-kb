@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Replicated byte fetch not paced by remote write bandwidth"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas", "replication"]
 paths: ["src/Storages/MergeTree/DataPartsExchange.cpp"]
 settings: ["max_remote_write_network_bandwidth_for_server", "max_replicated_fetches_network_bandwidth", "max_replicated_sends_network_bandwidth"]
 keywords: ["bandwidth throttling", "replicated fetch", "WriteSettings", "pacing"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2974"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2974"
 decided_at: "2026-12-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "stable-26.3"
 pr_state: "merged"
 title: "Outbound TLS hostname verification backport (#126138) reverted"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["tls", "security"]
 paths: []
 settings: []
 keywords: ["TLS", "hostname verification", "server certificate", "126138", "outbound", "revert"]
+applies_to: ["stable-26.3"]
 finding_source: "commit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2840/commits/78cab508469c2298c2659ee83a0e8fc964d6065c"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2840/commits/78cab508469c2298c2659ee83a0e8fc964d6065c"
 decided_at: "2026-11-13"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

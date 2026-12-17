@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "engine_to_function and function_to_cluster_function maps out of sync"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageCluster.cpp"]
 settings: ["object_storage_cluster"]
 keywords: ["engine_to_function", "function_to_cluster_function", "DeltaLakeLocal", "gcs", "oss", "cosn", "paimon"]
+applies_to: ["antalya-26.3"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1640#issuecomment-4420907484"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1640#issuecomment-4430413445"
 decided_at: "2026-05-12"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

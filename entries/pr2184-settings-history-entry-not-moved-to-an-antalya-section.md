@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Settings history entry not moved to an Antalya section"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["settings"]
 paths: ["src/Core/SettingsChangesHistory.cpp"]
 settings: ["allow_experimental_database_s3_tables"]
 keywords: ["SettingsChangesHistory", "antalya section", "frontport", "settings history"]
+applies_to: ["antalya-26.6"]
 finding_source: "review"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2184#discussion_r3758512757"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2184#discussion_r3766204135"
 decided_at: "2026-08-12"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

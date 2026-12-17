@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "HTTPServerConnection stop flag is not atomic"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["build"]
 paths: ["base/poco"]
 settings: []
 keywords: ["HTTPServerConnection", "stopAll", "onServerStopped", "atomic", "data race", "Poco"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/47246154f62a5e931f1ea3dd6a608f43f8f04da1"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/47246154f62a5e931f1ea3dd6a608f43f8f04da1"
 decided_at: "2026-09-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "No cancellation mask for CAS finalizers"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas", "s3"]
 paths: []
 settings: []
 keywords: ["cancellation mask", "finalizer", "KILL QUERY", "404", "412", "tableRemovalResumesAfterRestart"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2970"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2970"
 decided_at: "2026-12-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Config-defined CAS disks still initialise under storage_policies_mutex"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas", "settings"]
 paths: []
 settings: []
 keywords: ["storage_policies_mutex", "custom disk", "config-defined disk", "stale mount", "startup lock"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2573#issuecomment-6363142539"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2573#issuecomment-6624227849"
 decided_at: "2026-11-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

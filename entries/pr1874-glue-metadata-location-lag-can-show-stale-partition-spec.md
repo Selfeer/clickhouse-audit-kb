@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Glue metadata_location lag can show stale partition spec"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg", "datalake-catalog", "system-tables"]
 paths: []
 settings: []
 keywords: ["Glue", "metadata_location", "partition_key", "sorting_key", "stale spec"]
+applies_to: ["antalya-26.3"]
 finding_source: "description"
 auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1874"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1874"
 decided_at: "2026-06-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

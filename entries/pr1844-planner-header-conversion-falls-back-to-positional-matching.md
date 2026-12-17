@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Planner header conversion falls back to positional matching"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["analyzer", "distributed"]
 paths: []
 settings: []
 keywords: ["makeConvertingActionsPreferNameThenPosition", "position fallback", "MatchColumnsMode", "__aliasMarker", "header conversion", "StorageMerge"]
+applies_to: ["antalya-26.3"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1844/commits/e7ae5150b045f9d943c49f73431a759aec34558a"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1844/commits/e7ae5150b045f9d943c49f73431a759aec34558a"
 decided_at: "2026-05-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

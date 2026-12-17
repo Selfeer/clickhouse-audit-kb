@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Failed schema commit on non-transactional catalog wedges ALTER"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "datalake-catalog", "alter"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/Mutations.cpp", "src/Storages/ObjectStorage/DataLakes/Iceberg/Utils.cpp"]
 settings: []
 keywords: ["Glue", "non-transactional catalog", "updateSchema", "orphan metadata.json", "ALTER retry", "concurrent modifications"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2157#issuecomment-5281402893"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2157#issuecomment-5282777762"
 decided_at: "2026-08-13"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

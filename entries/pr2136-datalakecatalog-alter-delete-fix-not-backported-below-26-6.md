@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: null
 title: "DataLakeCatalog ALTER DELETE fix not backported below 26.6"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["iceberg", "datalake-catalog", "alter"]
 paths: []
 settings: ["allow_insert_into_iceberg"]
 keywords: ["ALTER DELETE", "Metadata is not initialized", "DataLakeCatalog", "supportsDelete", "position deletes", "backport"]
+applies_to: ["antalya-26.3"]
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2136"
 responder: "DimensionWieldr"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2136#issuecomment-5370339667"
 decided_at: "2026-08-21"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/2157"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

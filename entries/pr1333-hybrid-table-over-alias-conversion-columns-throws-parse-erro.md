@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: null
 title: "Hybrid table over ALIAS conversion columns throws parse errors as expected"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["hybrid"]
 paths: []
 settings: ["allow_experimental_hybrid_table"]
 keywords: ["Hybrid", "ALIAS column", "toInt32", "toDate", "CANNOT_PARSE", "hybrid table"]
+applies_to: ["antalya-25.8"]
 finding_source: "issue"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/1333"
 responder: "alsugiliazova"
 response_url: "https://github.com/Altinity/ClickHouse/issues/1333#issuecomment-3786018835"
 decided_at: "2026-01-22"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

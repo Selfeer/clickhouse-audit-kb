@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Cluster protocol version jumps from 9 to 12"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg", "object-storage-cluster"]
 paths: []
 settings: []
 keywords: ["protocol version", "ICEBERG_ABSOLUTE_PATH", "version gap", "cluster processing"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2551"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2551"
 decided_at: "2026-10-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

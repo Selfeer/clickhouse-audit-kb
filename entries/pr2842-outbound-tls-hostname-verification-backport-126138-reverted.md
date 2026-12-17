@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Outbound TLS hostname verification backport (#126138) reverted"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["tls", "security"]
 paths: []
 settings: []
 keywords: ["TLS", "hostname verification", "server certificate", "126138", "outbound", "revert"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2842/commits/10e50a4b8acff26cfdbf8705eba932f4c6aebcf9"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2842/commits/10e50a4b8acff26cfdbf8705eba932f4c6aebcf9"
 decided_at: "2026-11-13"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

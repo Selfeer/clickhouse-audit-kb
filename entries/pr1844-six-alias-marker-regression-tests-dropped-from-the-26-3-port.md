@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Six alias-marker regression tests dropped from the 26.3 port"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["analyzer", "distributed"]
 paths: []
 settings: []
 keywords: ["alias marker", "dropped tests", "bucket D", "94644", "column order"]
+applies_to: ["antalya-26.3"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1844/commits/907d00cd8ba03d894c802d5c10e80b3856b6699c"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1844/commits/907d00cd8ba03d894c802d5c10e80b3856b6699c"
 decided_at: "2026-05-28"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

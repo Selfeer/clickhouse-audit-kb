@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Disk client errors under Expect404ResponseScope still say \"This error is expected\""
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["s3"]
 paths: []
 settings: []
 keywords: ["Expect404ResponseScope", "This error is expected for S3 disk", "error message", "loadChecksums", "getObjectInfo"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/3120/commits/4a34edcb41ae61e7707ccd64d47a8830d5df89cc"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/3120/commits/4a34edcb41ae61e7707ccd64d47a8830d5df89cc"
 decided_at: "2026-12-16"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

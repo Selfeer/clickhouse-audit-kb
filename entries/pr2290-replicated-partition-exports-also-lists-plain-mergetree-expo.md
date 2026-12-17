@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "replicated_partition_exports also lists plain MergeTree exports"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "system-tables"]
 paths: ["docs/en/antalya/partition_export.md"]
 settings: []
 keywords: ["replicated_partition_exports", "plain MergeTree", "system table alias", "deprecated system table"]
+applies_to: ["antalya-26.6"]
 finding_source: "review"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2290#discussion_r3995792228"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2290#discussion_r4007695725"
 decided_at: "2026-09-14"
+last_verified_at: null
 followup: null
 documented_in: "docs/en/antalya/partition_export.md"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

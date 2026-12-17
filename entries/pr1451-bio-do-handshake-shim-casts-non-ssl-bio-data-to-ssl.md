@@ -6,20 +6,25 @@ base: "releases/25.3.8-fips"
 pr_state: "merged"
 title: "BIO_do_handshake shim casts non-SSL BIO data to SSL"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["build", "fips"]
 paths: ["contrib/openssl-cmake/include/evp_API_shim.h"]
 settings: []
 keywords: ["BIO_do_handshake", "BIO_get_data", "SSL BIO", "aws-lc shim", "MongoDB", "FIPS"]
+applies_to: ["releases/25.3.8-fips"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1451#discussion_r2863514157"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1451#discussion_r2863553244"
 decided_at: "2026-02-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Batch delete probe expects Gone for an absent key on AWS"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["cas", "s3"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Backend/CasProbe.cpp"]
 settings: ["objects_chunk_size_to_delete"]
 keywords: ["DeleteObjects", "conditional delete", "ETag", "Gone", "batch probe", "GC"]
+applies_to: ["antalya-26.8"]
 finding_source: "review"
 auditor: "lizardoluis"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2534#discussion_r4842351766"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2534#discussion_r4898298391"
 decided_at: "2026-12-12"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

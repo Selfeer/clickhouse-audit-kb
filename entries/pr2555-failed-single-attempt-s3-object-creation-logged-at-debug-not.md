@@ -6,20 +6,25 @@ base: "antalya-26.6-20261008"
 pr_state: "merged"
 title: "Failed single-attempt S3 object creation logged at Debug, not Error"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas", "s3"]
 paths: ["src/IO/WriteBufferFromS3.cpp", "src/IO/S3/copyS3File.cpp"]
 settings: []
 keywords: ["single-attempt", "makeSinglepartUpload", "copyS3File", "log level", "Debug", "NO_SUCH_KEY"]
+applies_to: ["antalya-26.6-20261008"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2555/commits/95964caf9c4eea6306e85cb7aa800323df37fc84"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2555/commits/95964caf9c4eea6306e85cb7aa800323df37fc84"
 decided_at: "2026-10-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

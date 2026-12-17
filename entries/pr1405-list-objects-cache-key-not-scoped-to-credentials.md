@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "List objects cache key not scoped to credentials"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cache", "s3", "azure"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageSource.cpp", "src/Storages/Cache/ObjectStorageListObjectsCache.cpp"]
 settings: ["use_object_storage_list_objects_cache"]
 keywords: ["list objects cache", "cache key", "credentials", "cross-tenant", "ListObjects", "authorization"]
+applies_to: ["antalya-26.1"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1405#discussion_r2807796913"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1405#discussion_r2810347894"
 decided_at: "2026-02-16"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

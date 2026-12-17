@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Export partition ignores destination `DEFAULT` columns on column count check"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "s3"]
 paths: []
 settings: []
 keywords: ["DEFAULT column", "Number of columns doesn't match", "extra destination column", "column count", "EXPORT PARTITION"]
+applies_to: ["antalya-26.3"]
 finding_source: "qa-review"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5116914903"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5195149800"
 decided_at: "2026-08-05"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

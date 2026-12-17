@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "add_files name mapping not maintained or consulted"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "parquet", "alter"]
 paths: ["src/Processors/Formats/Impl/Parquet/SchemaConverter.cpp"]
 settings: ["allow_insert_into_iceberg"]
 keywords: ["add_files", "name mapping", "schema.name-mapping.default", "field IDs", "RENAME COLUMN", "Spark"]
+applies_to: ["antalya-26.8"]
 finding_source: "ai-audit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2753#pullrequestreview-5956491331"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2753#issuecomment-7018571621"
 decided_at: "2026-11-19"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/issues/2940"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

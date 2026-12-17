@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Commit retries forever after manifest-listed parts are cleaned up"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "iceberg", "replication"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
 keywords: ["old_parts_lifetime", "min/max index", "commit retry", "outdated parts", "representative partition values"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2253#discussion_r3844020625"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2253#discussion_r3846938721"
 decided_at: "2026-08-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

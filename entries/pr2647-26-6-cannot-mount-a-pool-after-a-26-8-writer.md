@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "26.6 cannot mount a pool after a 26.8 writer"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["min_reader_generation", "format generation", "downgrade", "ref-log Move", "mount refused"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2647"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2647"
 decided_at: "2026-10-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

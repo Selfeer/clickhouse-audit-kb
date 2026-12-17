@@ -6,8 +6,8 @@
 
 ## Files
 
-- [INDEX.md](https://selfeer.github.io/clickhouse-audit-kb/INDEX.md): one line per entry (id, verdict, guidance), grouped by component. Read only the sections you need.
-- [index.json](https://selfeer.github.io/clickhouse-audit-kb/index.json): every entry with all fields, including finding, dev_reasoning, dev_quote, guidance, paths, settings, links and related ids.
+- [INDEX.md](https://selfeer.github.io/clickhouse-audit-kb/INDEX.md): one line per active entry (id, verdict, guidance), grouped by component. Read only the sections you need.
+- [index.json](https://selfeer.github.io/clickhouse-audit-kb/index.json): every entry with all fields, including finding, dev_reasoning, dev_quote, guidance, paths, settings, status, links and related ids.
 - [kb.py](https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py): search tool, Python standard library only. Without a clone it reads index.json.
 
 ## Usage
@@ -18,7 +18,8 @@
     python3 /tmp/kb.py show <id-or-PR>
 
 A match means the same topic, not necessarily the same claim. Drop a finding only when the
-claim and the code the developer relied on are unchanged.
+claim and the code the developer relied on are unchanged, and the entry applies to the
+branch under review (`applies_to`).
 
 ## Verdicts
 
@@ -28,6 +29,13 @@ claim and the code the developer relied on are unchanged.
 - `out_of_scope`: Real, but belongs to another feature or PR.
 - `wont_fix`: Acknowledged and deliberately not fixed (rare, costly, or an accepted trade-off).
 - `deferred`: Acknowledged; fix postponed to a follow-up. Check whether it has landed.
+
+## Status
+
+- `active`: The decision stands.
+- `needs_review`: Something changed (a follow-up landed, the code moved); re-check before relying on it.
+- `resolved`: The concern was later fixed (see resolved_by). Kept for history; not used to suppress findings.
+- `superseded`: Replaced by a newer decision (see the entry whose supersedes field points here).
 
 ## Components
 

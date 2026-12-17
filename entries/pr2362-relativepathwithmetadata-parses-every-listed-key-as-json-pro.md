@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "RelativePathWithMetadata parses every listed key as JSON; proper removal deferred"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["object-storage-cluster", "swarm", "s3"]
 paths: ["src/Disks/DiskObjectStorage/ObjectStorages/IObjectStorage.h"]
 settings: []
 keywords: ["CommandInTaskResponse", "RelativePathWithMetadata", "JSON parse", "retry_after_us", "ASan fake stack", "listObjects"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2362"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2362#issuecomment-5713732095"
 decided_at: "2026-09-17"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/2393"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

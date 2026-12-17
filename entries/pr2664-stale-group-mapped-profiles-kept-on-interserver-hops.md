@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Stale group-mapped profiles kept on interserver hops"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["oauth", "token-auth", "distributed", "rbac"]
 paths: ["src/Access/TokenAccessStorage.cpp", "docs/en/antalya/oauth.md"]
 settings: []
 keywords: ["interserver", "AlwaysAllowCredentials", "settings profiles", "group mapping", "stale profile", "distributed query"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2664#discussion_r4370351275"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2664#discussion_r4370433472"
 decided_at: "2026-10-25"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

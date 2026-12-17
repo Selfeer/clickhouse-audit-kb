@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "MODIFY COLUMN ... FIRST/AFTER fails on Iceberg catalog tables"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "datalake-catalog", "alter"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/Mutations.cpp", "src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
 keywords: ["MODIFY COLUMN FIRST", "AFTER", "column reorder", "catalog commit failed", "Iceberg ALTER"]
+applies_to: ["antalya-26.3"]
 finding_source: "qa-review"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4741892430"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4746431570"
 decided_at: "2026-06-18"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

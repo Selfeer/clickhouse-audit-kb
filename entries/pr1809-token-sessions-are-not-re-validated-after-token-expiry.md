@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Token sessions are not re-validated after token expiry"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["token-auth", "oauth"]
 paths: []
 settings: []
 keywords: ["checkIfUserIsStillValid", "token expiry", "exp", "session re-validation", "M-28", "JWT session"]
+applies_to: ["antalya-26.3"]
 finding_source: "commit"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1809/commits/72274c20a8fa5458b1540978348088762adeeb9b"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1809/commits/72274c20a8fa5458b1540978348088762adeeb9b"
 decided_at: "2026-05-28"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

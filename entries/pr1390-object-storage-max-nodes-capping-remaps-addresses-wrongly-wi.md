@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "object_storage_max_nodes capping remaps addresses wrongly with replicas"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "distributed"]
 paths: ["src/Interpreters/Cluster.cpp"]
 settings: ["object_storage_max_nodes"]
 keywords: ["constrainShardInfoAndAddressesToMaxHosts", "ReplicasAsShardsTag", "shard_num", "addresses_with_failover", "max nodes"]
+applies_to: ["antalya-26.1"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1390#discussion_r2827587758"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1390#discussion_r2827728410"
 decided_at: "2026-02-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

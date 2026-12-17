@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Export partition manifest requires query_id key"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "keeper", "system-tables"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
 keywords: ["manifest", "query_id", "backward compatibility", "fromJsonString", "upgrade"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1330#discussion_r2717523641"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1330#discussion_r2717528402"
 decided_at: "2026-01-22"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

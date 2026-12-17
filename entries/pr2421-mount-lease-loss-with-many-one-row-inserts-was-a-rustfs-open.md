@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "Mount lease loss with many one-row inserts was a RustFS open-file limit in the harness"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["mount lease not held", "one-row inserts", "Code 210", "os error 24", "nofile", "RustFS"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2421"
 responder: "DimensionWieldr"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2421#issuecomment-5841336950"
 decided_at: "2026-09-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

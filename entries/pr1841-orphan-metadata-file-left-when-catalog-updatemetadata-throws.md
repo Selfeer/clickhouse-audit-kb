@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Orphan metadata file left when catalog updateMetadata throws"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "datalake-catalog", "alter"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/Mutations.cpp"]
 settings: []
 keywords: ["orphan metadata file", "updateMetadata throws", "removeObjectIfExists", "Iceberg::alter", "cleanup"]
+applies_to: ["antalya-26.3"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4623365008"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4754759918"
 decided_at: "2026-06-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

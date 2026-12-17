@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Fetch-by-relink selected by capability, not protocol version 11"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas", "replication"]
 paths: []
 settings: []
 keywords: ["fetch-by-relink", "relink_confirm", "replication protocol version", "capability", "mixed cluster"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2704"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2704"
 decided_at: "2026-11-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

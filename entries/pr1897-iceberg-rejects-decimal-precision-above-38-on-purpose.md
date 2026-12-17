@@ -6,20 +6,25 @@ base: ""
 pr_state: null
 title: "Iceberg rejects Decimal precision above 38 on purpose"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["iceberg"]
 paths: []
 settings: []
 keywords: ["Decimal", "precision 38", "Decimal256", "Iceberg decimal", "BAD_ARGUMENTS", "CREATE TABLE Iceberg"]
+applies_to: []
 finding_source: "issue"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/1897"
 responder: "DimensionWieldr"
 response_url: "https://github.com/Altinity/ClickHouse/issues/1897#issuecomment-7496772241"
 decided_at: "2026-12-07"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

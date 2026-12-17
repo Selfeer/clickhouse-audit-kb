@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "enable_url_encoding not passed through S3::URI question-mark reparse"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["s3", "azure", "iceberg"]
 paths: ["src/IO/S3/URI.cpp"]
 settings: []
 keywords: ["enable_url_encoding", "question mark", "%2F", "Poco::URI", "percent-encoding", "resolveObjectStorageForPath"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1537#discussion_r2951896244"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1537#discussion_r2952449149"
 decided_at: "2026-03-18"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

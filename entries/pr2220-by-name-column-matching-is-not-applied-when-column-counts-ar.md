@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "By-name column matching is not applied when column counts are equal"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "export-part", "settings"]
 paths: ["docs/en/antalya/part_export.md"]
 settings: ["export_merge_tree_part_schema_mismatch_mode"]
 keywords: ["match by name", "reorder columns", "equal column count", "ignore_extra_source_columns_by_name", "schema mismatch"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2220#discussion_r3812212100"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2220#discussion_r3819760535"
 decided_at: "2026-08-20"
+last_verified_at: null
 followup: null
 documented_in: "docs/en/antalya/part_export.md"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

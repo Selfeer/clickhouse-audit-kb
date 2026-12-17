@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Accepted CAS GC residuals and publisher writer rule"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["condemn marker", "Condemned", "Clean", "gc/state", "residual"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2463"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2463"
 decided_at: "2026-10-05"
+last_verified_at: null
 followup: null
 documented_in: "docs/superpowers/specs/2026-09-30-cas-gc-meta-delete-names-its-condemnation-design.md"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

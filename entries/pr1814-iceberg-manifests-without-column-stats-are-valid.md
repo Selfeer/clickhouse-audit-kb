@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Iceberg manifests without column stats are valid"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Common/AvroForIcebergDeserializer.cpp"]
 settings: []
 keywords: ["column stats", "manifest", "pyiceberg", "optional fields", "stats-less", "NULLs"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1814#discussion_r3288494749"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1814#discussion_r3301794483"
 decided_at: "2026-05-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

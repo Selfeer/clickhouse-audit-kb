@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Engine-clause SETTINGS on DataLakeCatalog CREATE lost after restart"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["datalake-catalog", "iceberg", "settings"]
 paths: ["src/Interpreters/InterpreterCreateQuery.cpp", "src/Databases/DataLake/DatabaseDataLake.cpp"]
 settings: ["iceberg_use_version_hint"]
 keywords: ["engine SETTINGS", "restart", "findUnsupportedDatalakeStorageClause", "tryGetTableImpl", "version-hint.text", "Glue"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2305#issuecomment-5999014441"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2305#issuecomment-6012939313"
 decided_at: "2026-10-06"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

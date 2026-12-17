@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Infra-failure retry workflow omits the unresolved-review-threads suppression"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["ci"]
 paths: []
 settings: []
 keywords: ["retry infra failures", "workflow", "unresolved review threads", "result_pr.json", "Praktika"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "strtgbb"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2929/commits/b9c92bf44296068e4ae4089def4c013aba7d9669"
 responder: "strtgbb"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2929/commits/b9c92bf44296068e4ae4089def4c013aba7d9669"
 decided_at: "2026-11-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

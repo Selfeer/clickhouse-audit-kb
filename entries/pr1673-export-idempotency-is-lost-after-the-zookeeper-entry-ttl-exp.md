@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Export idempotency is lost after the ZooKeeper entry TTL expires"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "keeper", "iceberg"]
 paths: ["antalya/docs/design/alter-table-export-part-partition.md"]
 settings: []
 keywords: ["idempotency", "TTL", "re-export", "zookeeper manifest", "transaction id"]
+applies_to: ["antalya-26.1"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1673#discussion_r3124299576"
 responder: "hodgesrm"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1673#discussion_r3132957439"
 decided_at: "2026-04-23"
+last_verified_at: null
 followup: null
 documented_in: "antalya/docs/design/alter-table-export-part-partition.md"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

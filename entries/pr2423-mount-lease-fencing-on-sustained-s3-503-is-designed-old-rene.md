@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "Mount lease fencing on sustained S3 503 is designed; old renewal log lines were removed"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas"]
 paths: []
 settings: ["mount_lease_ttl_ms", "mount_renew_period_ms"]
 keywords: ["mount lease", "Code 210", "503", "CasMountLeaseRenewer", "watermark_renew", "fenced after"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2423"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2423#issuecomment-5812271867"
 decided_at: "2026-09-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

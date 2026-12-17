@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Pre-change RMT export znodes invisible to duplicate protection"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: []
 settings: []
 keywords: ["export partition", "znode", "duplicate protection", "upgrade", "backward compatibility", "experimental"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2290#issuecomment-5664302321"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2290#issuecomment-5664302321"
 decided_at: "2026-09-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

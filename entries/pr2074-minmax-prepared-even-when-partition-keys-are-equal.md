@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Minmax prepared even when partition keys are equal"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
 keywords: ["minmax", "verifyOutputMapsToSinglePartition", "optimization", "partition key equal"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3829987211"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3830060807"
 decided_at: "2026-08-21"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

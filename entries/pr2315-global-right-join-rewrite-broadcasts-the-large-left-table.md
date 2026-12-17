@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "GLOBAL RIGHT JOIN rewrite broadcasts the large left table"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["distributed", "analyzer"]
 paths: []
 settings: ["distributed_product_mode"]
 keywords: ["GLOBAL RIGHT JOIN", "swap", "broadcast", "tryRewriteGlobalRightJoinAsLeftJoin", "performance"]
+applies_to: ["antalya-26.6"]
 finding_source: "review"
 auditor: "ilejn"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2315#issuecomment-6047157709"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2315#issuecomment-6060897578"
 decided_at: "2026-10-08"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

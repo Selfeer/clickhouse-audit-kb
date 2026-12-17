@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Exception after Iceberg commit does not break the export commit"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "iceberg", "keeper"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
 keywords: ["commit info", "exception after commit", "pending export", "scheduler retry", "already committed"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1832#discussion_r3309979666"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1832#discussion_r3310766938"
 decided_at: "2026-05-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

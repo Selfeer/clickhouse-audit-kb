@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Export partition manifest parsing not backward compatible with new fields"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
 keywords: ["manifest", "backward compatibility", "fromJsonString", "paths_in_destination", "max_bytes_per_file", "upgrade"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1229#discussion_r2627300040"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1229#discussion_r2627308396"
 decided_at: "2025-12-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

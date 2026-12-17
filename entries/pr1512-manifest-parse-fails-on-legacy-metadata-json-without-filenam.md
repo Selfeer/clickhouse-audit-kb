@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Manifest parse fails on legacy metadata.json without filename_pattern"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h", "src/Storages/MergeTree/ExportPartitionManifestUpdatingTask.cpp", "src/Storages/StorageReplicatedMergeTree.cpp"]
 settings: ["export_merge_tree_part_filename_pattern"]
 keywords: ["filename_pattern", "metadata.json", "legacy manifest", "upgrade", "backward compatibility"]
+applies_to: ["antalya-25.8"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1512#issuecomment-4082883263"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1512#issuecomment-4083187169"
 decided_at: "2026-03-18"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

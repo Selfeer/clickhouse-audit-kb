@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Partition value from minmax range ignores range inclusivity"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-part", "merge-tree"]
 paths: ["src/Storages/MergeTree/IMergeTreeDataPart.cpp"]
 settings: []
 keywords: ["minmax index", "left_included", "right_included", "shrinkToIncludedIfPossible", "partition value"]
+applies_to: ["antalya-25.8"]
 finding_source: "review"
 auditor: "Enmk"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1083#discussion_r2433637492"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1083#discussion_r2433854767"
 decided_at: "2025-10-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

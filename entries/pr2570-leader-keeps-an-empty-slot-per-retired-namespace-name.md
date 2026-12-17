@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "closed"
 title: "Leader keeps an empty slot per retired namespace name"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["ref_name_slots", "retired name", "empty slot", "memory growth", "cold admission", "retirement record"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2570#issuecomment-6363072159"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2570#issuecomment-6624226727"
 decided_at: "2026-11-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Removing the dot filter from getAllRegisteredNames does not break hints"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "analyzer"]
 paths: ["src/Storages/ColumnsDescription.cpp"]
 settings: []
 keywords: ["getAllRegisteredNames", "dotted column", "hints", "Nested subcolumns", "Maybe you meant"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1894#discussion_r3395256436"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1894#discussion_r3395820892"
 decided_at: "2026-06-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

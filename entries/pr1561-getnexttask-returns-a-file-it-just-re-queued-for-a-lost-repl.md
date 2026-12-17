@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "getNextTask returns a file it just re-queued for a lost replica"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageStableTaskDistributor.cpp"]
 settings: []
 keywords: ["getNextTask", "rescheduleTasksFromReplica", "duplicate processing", "replica lost", "task distributor", "processPacket"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1561#discussion_r2966435353"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1561#discussion_r2967097328"
 decided_at: "2026-03-20"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

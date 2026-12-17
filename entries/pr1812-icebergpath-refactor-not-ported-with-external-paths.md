@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "IcebergPath refactor not ported with external paths"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg"]
 paths: []
 settings: []
 keywords: ["external paths", "IcebergPath", "path_resolver", "backport", "raw String"]
+applies_to: ["antalya-26.3"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1812"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1812"
 decided_at: "2026-05-30"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

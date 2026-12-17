@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Iceberg prefetch uses global context copy instead of background context"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "settings"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergMetadata.cpp"]
 settings: ["iceberg_metadata_async_prefetch_period_ms"]
 keywords: ["getBackgroundContext", "createCopy", "global context", "background profile", "prefetch"]
+applies_to: ["antalya-26.1"]
 finding_source: "description"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1575#issuecomment-4125130996"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1575#issuecomment-4125130996"
 decided_at: "2026-03-25"
+last_verified_at: null
 followup: "https://github.com/ClickHouse/ClickHouse/pull/93905"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Parallel re-deletes do not span shard boundaries"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Gc/CasGc.cpp"]
 settings: ["cas_gc_shards", "cas_gc_redelete_concurrency", "cas_gc_redelete_min_batch_size"]
 keywords: ["GC shards", "redelete", "parallel delete", "concurrency", "sequential", "batch"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2351#discussion_r3988763912"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2351#discussion_r3988836935"
 decided_at: "2026-09-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

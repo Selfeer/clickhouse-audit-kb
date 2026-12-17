@@ -6,20 +6,25 @@ base: "releases/25.8.16"
 pr_state: "open"
 title: "Nullable cross-type ALTER fix differs from upstream workaround"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["alter"]
 paths: []
 settings: ["use_variant_as_common_type"]
 keywords: ["ALTER MODIFY COLUMN", "Nullable", "NO_COMMON_TYPE", "backport"]
+applies_to: ["releases/25.8.16"]
 finding_source: "description"
 auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1612"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1612"
 decided_at: "2026-04-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Shared /v1/config across forwarded user identities"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["datalake-catalog", "token-auth", "oauth", "iceberg"]
 paths: ["src/Databases/DataLake/RestCatalog.cpp"]
 settings: ["oauth_forward_user_token"]
 keywords: ["/v1/config", "config_loaded", "per-user config", "token forwarding", "prefix", "loadConfigIfNeeded"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2329#discussion_r4142663974"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2329#discussion_r4184070743"
 decided_at: "2026-10-05"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

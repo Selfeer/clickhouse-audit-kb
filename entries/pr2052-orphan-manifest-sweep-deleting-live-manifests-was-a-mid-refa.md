@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "Orphan-manifest sweep deleting live manifests was a mid-refactor transient"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Gc/CasOrphanManifestSweep.cpp"]
 settings: []
 keywords: ["orphan-manifest sweep", "dangling", "fsck", "manifest_delete", "ref snapshot log", "eligible unowned"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2052"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2052#issuecomment-5004257885"
 decided_at: "2026-07-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

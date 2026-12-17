@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Auth token event counted on successful use, not on cache hit"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["datalake-catalog", "token-auth"]
 paths: ["src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
 keywords: ["profile events", "auth token", "cache hits", "revoked token", "used_cache"]
+applies_to: ["antalya-26.3"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2010#discussion_r3614355600"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2010#discussion_r3757747912"
 decided_at: "2026-08-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

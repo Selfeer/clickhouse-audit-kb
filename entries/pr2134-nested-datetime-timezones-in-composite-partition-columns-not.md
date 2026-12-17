@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Nested DateTime timezones in composite partition columns not compared"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "hive-partitioning"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
 keywords: ["Tuple DateTime", "nested timezone", "getDateTimeTimeZoneName", "canBeSafelyCast", "WildcardPartitionStrategy"]
+applies_to: ["antalya-26.3"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2134#discussion_r3730593541"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2134#discussion_r3735268773"
 decided_at: "2026-08-07"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

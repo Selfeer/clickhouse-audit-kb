@@ -6,20 +6,25 @@ base: "antalya-25.6.5"
 pr_state: "merged"
 title: "Partition strategy no longer generates file paths"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-part", "s3", "hive-partitioning"]
 paths: ["src/Storages/IPartitionStrategy.cpp"]
 settings: []
 keywords: ["IPartitionStrategy", "ObjectStorageFilePathGenerator", "part name", "file path", "decouple"]
+applies_to: ["antalya-25.6.5"]
 finding_source: "review"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1009#discussion_r2340756179"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1009#discussion_r2341976925"
 decided_at: "2025-09-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

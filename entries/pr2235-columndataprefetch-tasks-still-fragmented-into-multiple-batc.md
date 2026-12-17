@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "`ColumnDataPrefetch` tasks still fragmented into multiple batches"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["parquet", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/ReadManager.cpp"]
 settings: ["input_format_parquet_decode_thread_fraction"]
 keywords: ["ColumnDataPrefetch", "tasks_per_batch", "parsing_threads", "batch fragmentation", "thread pool dispatch"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2235#issuecomment-5425852051"
 responder: "UnamedRus"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2235#issuecomment-5428465612"
 decided_at: "2026-08-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "CAS stress lane dumps system logs through the live server"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["ci", "cas"]
 paths: ["tests/ci/stress_runner.sh", "tests/ci/clickhouse_proc.py"]
 settings: ["cas_gc_interval_sec"]
 keywords: ["stress test", "log dump", "clickhouse-local", "readonly", "pipefail", "final.log"]
+applies_to: ["antalya-26.6"]
 finding_source: "qa-review"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2292#issuecomment-5547561840"
 responder: "alsugiliazova"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2292#issuecomment-5570592214"
 decided_at: "2026-09-07"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

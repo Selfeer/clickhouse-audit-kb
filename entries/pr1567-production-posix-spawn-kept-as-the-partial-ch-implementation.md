@@ -6,20 +6,25 @@ base: "releases/25.3.8-fips"
 pr_state: "merged"
 title: "Production posix_spawn kept as the partial CH implementation"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["build", "fips"]
 paths: []
 settings: []
 keywords: ["posix_spawn", "posix_spawn_2", "musl", "ACVP", "ssl-shim", "FIPS"]
+applies_to: ["releases/25.3.8-fips"]
 finding_source: "commit"
 auditor: "Enmk"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1567/commits/0d84455ceab10bb8ad26e57fb2d1a5078e26b303"
 responder: "DimensionWieldr"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1567/commits/0d84455ceab10bb8ad26e57fb2d1a5078e26b303"
 decided_at: "2026-03-16"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

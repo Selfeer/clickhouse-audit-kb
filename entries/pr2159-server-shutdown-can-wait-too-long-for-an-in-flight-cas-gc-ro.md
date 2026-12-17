@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Server shutdown can wait too long for an in-flight CAS GC round"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["CAS GC", "shutdown", "Server died", "liveness", "MSan"]
+applies_to: ["antalya-26.6"]
 finding_source: "qa-review"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2159#issuecomment-5424064984"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2159#issuecomment-5424064984"
 decided_at: "2026-08-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

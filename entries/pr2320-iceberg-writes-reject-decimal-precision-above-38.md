@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Iceberg writes reject Decimal precision above 38"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["iceberg"]
 paths: []
 settings: []
 keywords: ["getIcebergType", "Decimal256", "precision 38", "Iceberg decimal", "type mapping"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2320/commits/e3edda0f5eeb7d024cb97097287c0359eb35b67d"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2320/commits/e3edda0f5eeb7d024cb97097287c0359eb35b67d"
 decided_at: "2026-09-08"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

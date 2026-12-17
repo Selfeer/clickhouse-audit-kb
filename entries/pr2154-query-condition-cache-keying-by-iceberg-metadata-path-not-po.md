@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Query condition cache keying by Iceberg metadata path not ported"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg", "query-cache"]
 paths: []
 settings: []
 keywords: ["query condition cache", "makeQueryConditionCacheKey", "external paths", "ETag"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2154"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2154"
 decided_at: "2026-08-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

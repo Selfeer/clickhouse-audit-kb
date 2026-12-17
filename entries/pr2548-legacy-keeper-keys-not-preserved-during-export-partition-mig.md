@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Legacy Keeper keys not preserved during export partition migration"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "keeper", "merge-tree"]
 paths: []
 settings: []
 keywords: ["legacy Keeper keys", "migration", "forward port", "export partition", "plain merge tree"]
+applies_to: ["antalya-26.8"]
 finding_source: "ai-audit"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2548#issuecomment-6182280925"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2548#issuecomment-6191473685"
 decided_at: "2026-10-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

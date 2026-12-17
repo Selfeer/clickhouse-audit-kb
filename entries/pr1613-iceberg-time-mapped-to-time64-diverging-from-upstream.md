@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "closed"
 title: "Iceberg time mapped to Time64, diverging from upstream"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "formats"]
 paths: ["src/Processors/Formats/Impl/AvroRowInputFormat.cpp"]
 settings: []
 keywords: ["Time64", "iceberg time", "microseconds", "partition pruning", "Avro", "43200000000"]
+applies_to: ["antalya-26.1"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1613#issuecomment-4179905221"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1613#issuecomment-4197959802"
 decided_at: "2026-04-07"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/1761"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

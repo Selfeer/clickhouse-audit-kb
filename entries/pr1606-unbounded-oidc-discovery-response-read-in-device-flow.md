@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Unbounded OIDC discovery response read in device flow"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["oauth", "token-auth", "client"]
 paths: ["src/Client/OAuthProviderPolicy.cpp"]
 settings: []
 keywords: ["OIDC discovery", "openid-configuration", "copyToString", "unbounded", "memory exhaustion", "device flow"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1606#issuecomment-4313575887"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1606#issuecomment-4315089176"
 decided_at: "2026-04-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

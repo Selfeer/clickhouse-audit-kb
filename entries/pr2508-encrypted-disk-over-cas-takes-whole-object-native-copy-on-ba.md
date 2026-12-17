@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Encrypted disk over CAS takes whole-object native copy on BACKUP"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas", "backup", "s3"]
 paths: ["src/Backups/BackupIO_S3.cpp", "src/Disks/IDisk.h", "src/Disks/DiskEncrypted.h"]
 settings: ["decrypt_files_from_encrypted_disks"]
 keywords: ["DiskEncrypted", "isContentAddressed", "CopyObject", "CAS envelope", "native copy", "encrypted over CAS"]
+applies_to: ["antalya-26.8"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2508#issuecomment-6606169268"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2508#issuecomment-6629527936"
 decided_at: "2026-11-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

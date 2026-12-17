@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Iceberg data file entries lack value_counts statistics"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "export-partition"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergDataFileEntry.h"]
 settings: []
 keywords: ["value_counts", "file pruning", "manifest stats", "column statistics", "IcebergDataFileEntry"]
+applies_to: ["antalya-26.1"]
 finding_source: "qa-review"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#discussion_r3103396162"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#discussion_r3110467626"
 decided_at: "2026-04-20"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

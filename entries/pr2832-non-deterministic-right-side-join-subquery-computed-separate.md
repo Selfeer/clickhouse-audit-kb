@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Non-deterministic right-side JOIN subquery computed separately per worker"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "iceberg", "datalake-catalog"]
 paths: ["src/Planner/findDistributedObjectStorageCandidate.cpp"]
 settings: ["allow_object_storage_cluster_distributed_join", "parallel_replicas_prefer_local_join"]
 keywords: ["non-deterministic subquery", "any()", "distributed join", "partner table", "isSafeIntermediateSubquery", "wrong totals"]
+applies_to: ["antalya-26.8"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2832#issuecomment-7144548709"
 responder: "VighneshPath"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2832#issuecomment-7152953531"
 decided_at: "2026-11-25"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

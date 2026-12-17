@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "StorageMerge keeps use_column_identifier_as_action_node_name=false for child ALIAS columns"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["analyzer", "merge-tree"]
 paths: ["src/Storages/StorageMerge.cpp"]
 settings: []
 keywords: ["StorageMerge", "use_column_identifier_as_action_node_name", "ALIAS", "__aliasMarker", "PlannerActionsVisitor", "Merge table"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2409/commits/63e9fed077177b3a10365662137a671bdb1e6fde"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2409/commits/63e9fed077177b3a10365662137a671bdb1e6fde"
 decided_at: "2026-09-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

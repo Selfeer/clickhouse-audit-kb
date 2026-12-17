@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "lock_inside_the_task can crash if destination schema changes"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["export-partition"]
 paths: []
 settings: ["lock_inside_the_task"]
 keywords: ["lock_inside_the_task", "schema change", "destination table", "crash", "validation"]
+applies_to: ["antalya-26.1"]
 finding_source: "description"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1402"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1402"
 decided_at: "2026-03-07"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

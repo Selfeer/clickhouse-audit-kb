@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "closed"
 title: "Deletion vector positions beyond data file record_count not rejected"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergDeletionVector.cpp"]
 settings: []
 keywords: ["deletion vector", "out of range positions", "record_count", "roaring bitmap", "trivial count"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672389835"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672495959"
 decided_at: "2026-07-29"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

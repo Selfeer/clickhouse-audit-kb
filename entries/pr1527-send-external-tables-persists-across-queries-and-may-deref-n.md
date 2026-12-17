@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "send_external_tables persists across queries and may deref null planner_context"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "analyzer"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["object_storage_cluster_join_mode", "allow_experimental_analyzer"]
 keywords: ["send_external_tables", "GLOBAL JOIN", "planner_context", "old analyzer", "external tables", "cluster joins"]
+applies_to: ["antalya-26.1"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1527#discussion_r2932250663"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1527#discussion_r2932422211"
 decided_at: "2026-03-13"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "closed"
 title: "Antalya initiator with upstream replicas fails with Iceberg read optimization"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg", "object-storage-cluster", "swarm"]
 paths: []
 settings: ["allow_experimental_iceberg_read_optimization"]
 keywords: ["protocol version", "mixed cluster", "upstream replicas", "read optimization", "compatibility"]
+applies_to: ["antalya-25.8"]
 finding_source: "description"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1360"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1360"
 decided_at: "2026-02-25"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

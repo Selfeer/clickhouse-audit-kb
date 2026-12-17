@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Suggestion to exclude MATERIALIZED columns from Hybrid identity key"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["distributed", "hybrid"]
 paths: ["src/Storages/StorageDistributed.cpp", "src/Storages/HybridSegmentPruner.cpp"]
 settings: []
 keywords: ["HybridSegmentPruner", "MATERIALIZED", "identity key", "getAllPhysical", "segment pruning"]
+applies_to: ["antalya-26.3"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1788#issuecomment-4460122631"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1788#issuecomment-4460368527"
 decided_at: "2026-05-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "closed"
 title: "Antalya error codes moved to 10001+ without legacy numeric aliases"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["system-tables"]
 paths: ["src/Common/ErrorCodes.cpp"]
 settings: []
 keywords: ["error codes", "vendor registry", "10001", "numeric alias", "system.errors", "ErrorCodes"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2477/commits/2f2b1791dec3fa7a5c9838a4f1d99a859ddedf5e"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2477/commits/2f2b1791dec3fa7a5c9838a4f1d99a859ddedf5e"
 decided_at: "2026-10-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

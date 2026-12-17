@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "Disabling or slowing CAS GC in sanitizer stateless lanes was rejected"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas", "ci"]
 paths: ["tests/config/config.d/cas_s3_storage_policy_for_merge_tree_by_default.xml"]
 settings: ["cas_gc_interval_sec", "cas_gc_enabled"]
 keywords: ["MEMORY_LIMIT_EXCEEDED", "ASan", "disable GC", "gc_interval_sec", "sanitizer lane", "CAS-S3"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2299"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2299#issuecomment-5539546339"
 decided_at: "2026-09-04"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/2300"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

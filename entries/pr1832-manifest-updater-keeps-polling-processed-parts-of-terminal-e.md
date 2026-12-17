@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Manifest updater keeps polling processed parts of terminal exports"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "keeper", "system-tables"]
 paths: ["src/Storages/MergeTree/ExportPartitionManifestUpdatingTask.cpp"]
 settings: []
 keywords: ["processed parts", "terminal state", "Keeper reads", "manifest updater poll", "replicated_partition_exports"]
+applies_to: ["antalya-26.3"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1832#discussion_r3570550134"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1832#discussion_r3571148182"
 decided_at: "2026-07-13"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Annotation-only MODIFY COLUMN reuses the schema ID"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "aggregate-states", "datalake-catalog", "alter"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/MetadataGenerator.cpp", "src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
 keywords: ["schema id", "clickhouse.type", "SimpleAggregateFunction", "MODIFY COLUMN", "time travel", "annotation"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4422399700"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4441773861"
 decided_at: "2026-11-02"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

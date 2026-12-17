@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Forced re-export removes existing export znode before validation"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: ["src/Storages/StorageReplicatedMergeTree.cpp"]
 settings: ["export_merge_tree_partition_force_export"]
 keywords: ["force export", "tryRemoveRecursive", "znode", "exportPartitionToTable", "validation order"]
+applies_to: ["antalya-26.3"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5409803412"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5410005449"
 decided_at: "2026-08-25"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

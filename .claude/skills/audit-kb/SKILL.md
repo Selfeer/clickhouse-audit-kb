@@ -20,6 +20,13 @@ Verdicts: `expected` (by design), `invalid` (the finding was wrong), `upstream`
 (inherited ClickHouse behavior), `out_of_scope`, `wont_fix`, `deferred` (fix
 postponed; check whether it has landed since).
 
+Status says whether the decision still holds: `active`, `needs_review` (someone doubts
+it still applies), `resolved` (the code changed, e.g. the deferred fix landed;
+`resolved_by` links it), `superseded` (replaced by the entry in `supersedes` of a newer
+entry). `search`, `check`, `INDEX.md` and `llms.txt` show only `active` and
+`needs_review`; pass `--include-resolved` to see the rest. `applies_to` lists the
+branches the decision was made for (by default the PR's base).
+
 ## Getting the tool
 
 Use a local clone if there is one (usually a sibling of the ClickHouse or
@@ -68,6 +75,8 @@ Do this once per audit, before writing the report, not per sentence.
      finding, and cite the entry id and explain what changed.
    - `deferred`: check whether the follow-up landed. If it did not, mention it in one line
      as known and deferred, not as a new defect.
+   - The entry's `applies_to` does not include your branch: the reasoning may still carry
+     over, but say which entry you relied on.
 5. In the report, add one line listing the entries that suppressed findings, so a
    reader can see they were considered.
 
@@ -108,6 +117,20 @@ git add -A && git commit -m "Add rejected findings from PR #<n>" && git push
 }
 ```
 
+Optional fields: `applies_to` (list of branches, default `[base]`), `decided_at`,
+`last_verified_at`, `resolved_by`, `supersedes` (id of the entry this one replaces).
+`import` rejects unknown verdicts, wrong types and missing required fields.
+
+To change an entry, either import a corrected object with the same `finding_url` and
+`title` using `--update` (fields you leave out or set to null keep their current value;
+`id` and `added` never change), or set fields directly:
+
+```bash
+python3 $KB import /tmp/fixed.json --update
+python3 $KB set <id> verdict=wont_fix last_verified_at=today
+python3 $KB set <id> applies_to=antalya-26.8,stable-26.8
+```
+
 `agreed: false` means the auditor still disputes the explanation. Record it anyway,
 because the developer's position is what the next audit will hit.
 
@@ -118,8 +141,15 @@ claim and no broader: name the setting, function, or behavior.
 
 Run in a clone of the repository. The ledger `harvest/seen.txt` holds every comment,
 commit and description already reviewed, whether or not it produced an entry, and
-`harvest/state.json` holds the date of the last harvest. A thread comes back only when it
-gets a new message, so nothing is reviewed twice and no date has to be remembered.
+`harvest/state.json` holds the date of the last complete harvest. A thread comes back only
+when it gets a new message or a message in it is edited (keys include a hash of the text),
+so nothing is reviewed twice and no date has to be remembered.
+
+Checkpoints are kept per scope. A harvest without `--base` moves the global checkpoint; one
+with `--base` moves only the checkpoint for that exact regex and starts from it next time;
+`--prs` moves none. A harvest that hit API errors is marked `"complete": false` and moves
+none either, so the next run covers the gap. Comments, reviews, threads and commits are
+paginated to the end; commits beyond 1000 (giant merge PRs) are skipped with a note.
 
 1. Harvest. By default: PRs updated since the last harvest (minus 3 days of overlap) on any
    25.x+ base branch. Narrow it to the releases you care about with `--base`:
@@ -148,14 +178,22 @@ gets a new message, so nothing is reviewed twice and no date has to be remembere
    ```
 
 5. Review deferred entries. `followups` lists them with the state of their follow-up PR or
-   issue. When a follow-up merged and fixed the issue, delete the entry (the decision no
-   longer applies). When the follow-up was dropped, change the verdict to `wont_fix`.
+   issue. When a follow-up merged and fixed the issue, mark the entry resolved rather than
+   deleting it, so the history stays searchable. When the follow-up was dropped, change the
+   verdict to `wont_fix`.
+
+   ```bash
+   python3 kb.py set <id> status=resolved resolved_by=<follow-up URL> last_verified_at=today
+   python3 kb.py set <id> verdict=wont_fix last_verified_at=today
+   ```
+
+   The command that lists them:
 
    ```bash
    python3 kb.py followups
    ```
 
-6. `python3 kb.py build`, commit (entries, `harvest/`, generated files) and push. GitHub
+6. `python3 kb.py build`, run `python3 -m unittest discover -s tests`, commit (entries, `harvest/`, generated files) and push. GitHub
    Pages republishes the site.
 
 To change who counts as an auditor, edit `AUDITORS` in `kb.py`. To re-review everything

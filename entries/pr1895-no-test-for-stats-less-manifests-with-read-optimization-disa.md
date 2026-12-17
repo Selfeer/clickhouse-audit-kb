@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "No test for stats-less manifests with read optimization disabled"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["iceberg"]
 paths: []
 settings: ["allow_experimental_iceberg_read_optimization"]
 keywords: ["stats-less manifest", "columns_info", "read optimization", "NULLs", "pyiceberg"]
+applies_to: ["antalya-26.3"]
 finding_source: "commit"
 auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1895/commits/056eb1a3ec8926a0a1a9541cf767571b4e9219b5"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1895/commits/056eb1a3ec8926a0a1a9541cf767571b4e9219b5"
 decided_at: "2026-06-22"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

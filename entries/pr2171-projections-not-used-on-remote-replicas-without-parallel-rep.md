@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Projections not used on remote replicas without parallel_replicas_local_plan"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["merge-tree", "rbac"]
 paths: ["src/Processors/QueryPlan/Optimizations/projectionsCommon.cpp"]
 settings: ["parallel_replicas_local_plan", "force_optimize_projection", "enable_parallel_replicas"]
 keywords: ["PROJECTION_NOT_USED", "parallel replicas", "row policy", "03800", "projection"]
+applies_to: ["antalya-25.8"]
 finding_source: "commit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2171/commits/21a65c30e01781d3a36787e6b78bde0c151c588e"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2171/commits/3d2cfbda0026265cb66b21b6d8ecfc1df5791a54"
 decided_at: "2026-08-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

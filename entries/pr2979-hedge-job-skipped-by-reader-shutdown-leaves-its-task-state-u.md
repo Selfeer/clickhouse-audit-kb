@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "open"
 title: "Hedge job skipped by reader shutdown leaves its task state untouched"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["parquet", "formats"]
 paths: []
 settings: []
 keywords: ["hedged reads", "HedgeState", "ParquetPrefetcher", "shutdown", "hedge job", "hang"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2979/commits/1c536eaea44e6c17e45c476c55c73c7741086992"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2979/commits/1c536eaea44e6c17e45c476c55c73c7741086992"
 decided_at: "2026-12-02"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

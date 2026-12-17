@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "JSON still used with lock_object_storage_task_distribution_ms"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg", "swarm", "object-storage-cluster"]
 paths: []
 settings: ["lock_object_storage_task_distribution_ms"]
 keywords: ["Antalya protocol", "JSON", "task distribution", "Iceberg metadata"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2482"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2482"
 decided_at: "2026-10-06"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

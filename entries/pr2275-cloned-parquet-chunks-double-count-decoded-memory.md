@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "open"
 title: "Cloned Parquet chunks double-count decoded memory"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["parquet", "formats"]
 paths: []
 settings: []
 keywords: ["ChunkMemoryInfo", "memory accounting", "over-count", "clone", "CopyTransform", "Decoded pool"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "UnamedRus"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2275/commits/6359ea2a9f39450d7950a2dcdeee9619ca9257db"
 responder: "UnamedRus"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2275/commits/6359ea2a9f39450d7950a2dcdeee9619ca9257db"
 decided_at: "2026-08-28"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

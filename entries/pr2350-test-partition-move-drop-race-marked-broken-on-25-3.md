@@ -6,20 +6,25 @@ base: "releases/25.3.14"
 pr_state: "merged"
 title: "test_partition_move_drop_race marked broken on 25.3"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci", "merge-tree"]
 paths: []
 settings: []
 keywords: ["test_partition_move_drop_race", "broken test", "25.3", "backport"]
+applies_to: ["releases/25.3.14"]
 finding_source: "description"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2350"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2350"
 decided_at: "2026-09-15"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

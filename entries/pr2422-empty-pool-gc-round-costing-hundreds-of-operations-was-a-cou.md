@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: null
 title: "Empty-pool GC round costing hundreds of operations was a counting error"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["SYSTEM CAS GC RUN", "empty pool", "object-store operations", "CASRequestAttempt", "profile events", "GC cost"]
+applies_to: ["antalya-26.6"]
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2422"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2422#issuecomment-5812012061"
 decided_at: "2026-09-24"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

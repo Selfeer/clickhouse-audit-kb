@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "A CAS disk cannot be a backup destination"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["backup", "s3", "cas"]
 paths: []
 settings: []
 keywords: ["CAS", "BACKUP", "backup destination", "copyS3FileRange", "UploadPartCopy", "same endpoint"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2508/commits/a845af9d496b7fe70b253ccba5b6b80b6bb9e7ff"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2508/commits/a845af9d496b7fe70b253ccba5b6b80b6bb9e7ff"
 decided_at: "2026-10-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Iceberg commit cannot recover after exported source parts are cleaned up"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "iceberg", "replication"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
 keywords: ["NO_SUCH_DATA_PART", "commit retry", "outdated parts", "representative partition values", "backoff", "getPartitionSourceBlockForIcebergCommit"]
+applies_to: ["antalya-26.3"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3645546876"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3661414919"
 decided_at: "2026-07-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

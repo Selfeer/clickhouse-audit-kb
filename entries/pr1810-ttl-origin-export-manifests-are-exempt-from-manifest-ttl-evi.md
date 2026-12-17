@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "TTL-origin export manifests are exempt from manifest TTL eviction"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["export-partition", "ttl", "keeper"]
 paths: []
 settings: ["export_merge_tree_partition_mark_as_ttl"]
 keywords: ["export_origin", "TTL EXPORT", "manifest eviction", "replicated_partition_exports", "ttl manifest"]
+applies_to: ["antalya-26.3"]
 finding_source: "commit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1810/commits/0664ab8bfa5867d5594040796b84cf8ed71b88cb"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1810/commits/0664ab8bfa5867d5594040796b84cf8ed71b88cb"
 decided_at: "2026-05-20"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

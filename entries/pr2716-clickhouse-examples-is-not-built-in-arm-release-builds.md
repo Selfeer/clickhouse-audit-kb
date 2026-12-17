@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "clickhouse-examples is not built in ARM release builds"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["ci", "build"]
 paths: []
 settings: []
 keywords: ["clickhouse-examples", "arm_release", "ThinLTO", "link slots", "Parser memory check"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "strtgbb"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2716/commits/0d136eafa537f8101929d362e6bdc65712562378"
 responder: "strtgbb"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2716/commits/0d136eafa537f8101929d362e6bdc65712562378"
 decided_at: "2026-11-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

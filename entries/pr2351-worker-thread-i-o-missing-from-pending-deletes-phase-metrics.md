@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Worker-thread I/O missing from pending_deletes phase metrics"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas", "system-tables"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Gc/CasGc.cpp"]
 settings: ["cas_gc_redelete_concurrency"]
 keywords: ["GcPhaseTimer", "ProfileEvents", "cas_gc_log", "pending_deletes", "worker threads", "metrics"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2351#discussion_r3988763920"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2351#discussion_r3988848149"
 decided_at: "2026-09-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Row-number matching alternative for GLOBAL RIGHT/FULL JOIN not adopted"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["distributed"]
 paths: []
 settings: []
 keywords: ["GLOBAL RIGHT JOIN", "GLOBAL FULL JOIN", "row number", "unmatched rows", "initiator"]
+applies_to: ["antalya-26.6"]
 finding_source: "review"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2315#issuecomment-5712541556"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2315#issuecomment-5934530121"
 decided_at: "2026-10-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

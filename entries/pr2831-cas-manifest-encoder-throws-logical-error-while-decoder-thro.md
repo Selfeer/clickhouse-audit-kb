@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "CAS manifest encoder throws LOGICAL_ERROR while decoder throws CORRUPTED_DATA for bad paths"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["encodePartManifest", "validateManifestEntryPath", "LOGICAL_ERROR", "CORRUPTED_DATA", "LIMIT_EXCEEDED", "manifest"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2831/commits/d383d7d79c4f352fcaf8f0dc5a41ee7615f5adf1"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2831/commits/d383d7d79c4f352fcaf8f0dc5a41ee7615f5adf1"
 decided_at: "2026-11-16"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

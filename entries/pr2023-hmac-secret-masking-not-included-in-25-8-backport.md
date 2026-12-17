@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "HMAC secret masking not included in 25.8 backport"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["functions", "system-tables"]
 paths: ["src/Functions/HMAC.cpp"]
 settings: []
 keywords: ["HMAC", "findHMACSecretArguments", "secret masking", "encrypt", "decrypt", "query_log"]
+applies_to: ["antalya-25.8"]
 finding_source: "commit"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2023/commits/80a1883b19a51da15cf5e75b61005d5f3f23cf52"
 responder: "Algunenano"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2023/commits/80a1883b19a51da15cf5e75b61005d5f3f23cf52"
 decided_at: "2026-06-26"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

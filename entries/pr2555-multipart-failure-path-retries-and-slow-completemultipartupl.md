@@ -6,20 +6,25 @@ base: "antalya-26.6-20261008"
 pr_state: "merged"
 title: "Multipart failure-path retries and slow CompleteMultipartUpload"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas", "s3"]
 paths: []
 settings: []
 keywords: ["multipart upload", "retries", "CompleteMultipartUpload", "re-upload", "NoSuchUpload"]
+applies_to: ["antalya-26.6-20261008"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2555"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2555"
 decided_at: "2026-10-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

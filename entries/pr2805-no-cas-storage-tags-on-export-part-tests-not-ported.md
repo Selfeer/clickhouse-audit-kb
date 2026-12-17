@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "no-cas-storage tags on EXPORT PART tests not ported"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas", "export-part", "ci"]
 paths: []
 settings: []
 keywords: ["no-cas-storage", "EXPORT PART", "test tags", "CAS disk"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2805"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2805"
 decided_at: "2026-11-12"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Known gaps of backported upstream merge and S3 read changes"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["merge-tree", "s3", "cas"]
 paths: []
 settings: []
 keywords: ["unregistered mutation", "merge", "plain_rewritable", "object version", "soft limit"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2917"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2917"
 decided_at: "2026-11-23"
+last_verified_at: null
 followup: "https://github.com/ClickHouse/ClickHouse/pull/122934"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

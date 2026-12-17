@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Hybrid watermark cannot be removed or have its type changed without recreating the table"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["distributed", "alter", "settings"]
 paths: ["src/Storages/StorageDistributed.cpp"]
 settings: []
 keywords: ["RESET SETTING", "watermark type", "hybridParam", "recreate table", "Hybrid engine"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1659#issuecomment-4280950478"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1659#issuecomment-4295215211"
 decided_at: "2026-04-22"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

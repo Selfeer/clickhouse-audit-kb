@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Ignored source columns are still read from disk"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["export-partition"]
 paths: []
 settings: []
 keywords: ["position matching", "extra columns", "projection", "I/O", "decompression"]
+applies_to: ["antalya-26.3"]
 finding_source: "description"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2111"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2111"
 decided_at: "2026-08-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

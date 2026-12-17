@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Deduplication block id recorded before the CAS commit"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["cas", "merge-tree"]
 paths: []
 settings: ["non_replicated_deduplication_window"]
 keywords: ["deduplication", "block id", "ref-log commit", "retry", "lost rows", "precommit"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2577#issuecomment-6362633949"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2577#issuecomment-6624229034"
 decided_at: "2026-11-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

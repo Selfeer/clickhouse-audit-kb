@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Join rewrite only handles the cluster table on the left"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["object-storage-cluster", "iceberg", "analyzer"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: []
 keywords: ["join", "left table", "right table", "s3Cluster", "icebergCluster", "local join"]
+applies_to: ["antalya-25.8"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1082#discussion_r2527327299"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1082#discussion_r2527893949"
 decided_at: "2025-11-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Remote initiator cluster selection ignores object_storage_max_nodes"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "settings"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["object_storage_max_nodes", "object_storage_remote_initiator"]
 keywords: ["remote initiator", "object_storage_max_nodes", "random node", "cluster selection", "getCluster"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1576#discussion_r2987891589"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1576#discussion_r2988020852"
 decided_at: "2026-03-25"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "releases/25.8.16"
 pr_state: "merged"
 title: "Wide-part forcing triggered by non-physical Object columns"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["merge-tree"]
 paths: ["src/Storages/MergeTree/MergeTreeData.cpp"]
 settings: ["write_marks_for_substreams_in_compact_parts"]
 keywords: ["Wide part", "Object('json')", "hasDynamicSubcolumnsDeprecated", "alias column", "compact part"]
+applies_to: ["releases/25.8.16"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1416#discussion_r2818560779"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1416#discussion_r2819121355"
 decided_at: "2026-02-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

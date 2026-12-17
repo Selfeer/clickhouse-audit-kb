@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Thrift max message size not applied to TCompactProtocol"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["parquet", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/ThriftUtil.cpp"]
 settings: ["input_format_parquet_use_native_reader_v3"]
 keywords: ["thrift", "TConfiguration", "maxMessageSize", "TCompactProtocol", "TMemoryBuffer", "MaxMessageSize reached"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1198#discussion_r2599900570"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1198#discussion_r2603736970"
 decided_at: "2025-12-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

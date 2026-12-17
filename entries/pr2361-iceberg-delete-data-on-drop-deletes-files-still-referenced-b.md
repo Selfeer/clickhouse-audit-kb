@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "closed"
 title: "iceberg_delete_data_on_drop deletes files still referenced by older snapshots"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "alter"]
 paths: []
 settings: ["iceberg_delete_data_on_drop"]
 keywords: ["DROP PARTITION", "purge", "older snapshots", "time travel", "physical delete", "snapshot reachability"]
+applies_to: ["antalya-26.6"]
 finding_source: "ai-audit"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2361#issuecomment-5920193613"
 responder: "xieandrew"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2361#issuecomment-5994711660"
 decided_at: "2026-10-05"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

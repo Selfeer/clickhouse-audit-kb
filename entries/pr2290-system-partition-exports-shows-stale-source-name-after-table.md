@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "`system.partition_exports` shows stale source name after table rename"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition", "system-tables", "merge-tree"]
 paths: ["src/Storages/System/StorageSystemPartitionExports.cpp"]
 settings: []
 keywords: ["RENAME TABLE", "KILL EXPORT PARTITION", "stale source name", "system.partition_exports", "plain MergeTree"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2290#discussion_r3933817624"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2290#discussion_r3934216379"
 decided_at: "2026-09-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

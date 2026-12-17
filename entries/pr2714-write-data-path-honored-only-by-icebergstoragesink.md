@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "write.data.path honored only by IcebergStorageSink"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "export-partition", "export-part", "datalake-catalog"]
 paths: []
 settings: []
 keywords: ["write.data.path", "setDataLocation", "IcebergImportSink", "IcebergStorageSink", "Unity catalog", "EXPORT PARTITION"]
+applies_to: ["antalya-26.3"]
 finding_source: "ai-audit"
 auditor: "subkanthi"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2714#issuecomment-6585009068"
 responder: "xieandrew"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2714#issuecomment-6589002709"
 decided_at: "2026-11-02"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/issues/2757"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

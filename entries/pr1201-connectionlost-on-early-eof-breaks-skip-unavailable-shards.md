@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "ConnectionLost on early EOF breaks skip_unavailable_shards"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "distributed"]
 paths: ["src/QueryPipeline/RemoteQueryExecutorReadContext.cpp", "src/QueryPipeline/RemoteQueryExecutor.cpp"]
 settings: ["skip_unavailable_shards"]
 keywords: ["ConnectionLost", "ATTEMPT_TO_READ_AFTER_EOF", "reschedule", "partial data", "node shutdown"]
+applies_to: ["antalya-25.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1201#discussion_r2603201481"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1201#discussion_r2603226412"
 decided_at: "2025-12-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

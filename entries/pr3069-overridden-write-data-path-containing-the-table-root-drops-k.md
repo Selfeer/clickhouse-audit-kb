@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Overridden write.data.path containing the table root drops key prefix"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "export-partition", "s3"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
 keywords: ["write.data.path", "IcebergPathResolver", "path prefix", "table root substring", "manifest", "data location override"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/3069#discussion_r4913087746"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/3069#discussion_r4917682624"
 decided_at: "2026-12-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

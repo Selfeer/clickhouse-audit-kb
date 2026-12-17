@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Drop flow and upstream-only helpers differ in external paths port"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg"]
 paths: []
 settings: ["data_lake_delete_data_on_drop", "iceberg_delete_data_on_drop"]
 keywords: ["external paths", "prepareForDrop", "drop", "upstream-only", "backport"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2551"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2551"
 decided_at: "2026-10-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

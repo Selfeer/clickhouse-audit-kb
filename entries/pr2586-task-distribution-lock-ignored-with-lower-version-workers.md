@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Task distribution lock ignored with lower-version workers"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["swarm", "object-storage-cluster", "iceberg"]
 paths: []
 settings: ["lock_object_storage_task_distribution_ms"]
 keywords: ["protocol trailer", "retry_after_us", "task distribution lock", "ReadTaskResponse", "mixed versions"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2586"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2586"
 decided_at: "2026-10-18"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

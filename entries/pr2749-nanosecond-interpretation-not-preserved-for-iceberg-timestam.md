@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Nanosecond interpretation not preserved for Iceberg timestamp bounds below 1e16"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergFieldParseHelpers.cpp"]
 settings: ["use_iceberg_partition_pruning"]
 keywords: ["nanoseconds", "timestamp bounds", "1e16", "min/max pruning", "heuristic", "fail open"]
+applies_to: ["antalya-26.6"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2749#discussion_r4445394567"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2749#discussion_r4445626223"
 decided_at: "2026-11-02"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-25.6.5"
 pr_state: "merged"
 title: "EXPORT PART to a table function is not supported"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-part", "s3"]
 paths: ["src/Storages/MergeTree/MergeTreeData.cpp"]
 settings: []
 keywords: ["EXPORT PART TO s3", "table function", "destination schema", "inherit columns"]
+applies_to: ["antalya-25.6.5"]
 finding_source: "review"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1009#discussion_r2341042652"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1009#discussion_r2342011365"
 decided_at: "2025-09-11"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

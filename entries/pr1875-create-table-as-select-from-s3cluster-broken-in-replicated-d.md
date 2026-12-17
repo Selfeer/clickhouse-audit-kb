@@ -6,20 +6,25 @@ base: "stable-25.8"
 pr_state: "merged"
 title: "CREATE TABLE AS SELECT FROM s3Cluster broken in Replicated database"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["distributed", "s3", "replication"]
 paths: ["src/Interpreters/DDLTask.cpp", "src/TableFunctions/TableFunctionObjectStorageCluster.cpp"]
 settings: []
 keywords: ["DatabaseReplicated", "s3Cluster", "CREATE TABLE AS SELECT", "NOT_FOUND_COLUMN_IN_BLOCK", "SECONDARY_QUERY", "03579_create_table_populate_from_s3"]
+applies_to: ["stable-25.8"]
 finding_source: "ai-audit"
 auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1875#issuecomment-4670949227"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1875#issuecomment-4672546757"
 decided_at: "2026-06-10"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

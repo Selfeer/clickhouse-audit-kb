@@ -6,20 +6,25 @@ base: "antalya-25.3"
 pr_state: "merged"
 title: "Task distribution lock waits with sleep in thread"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["swarm", "object-storage-cluster", "settings"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageSource.cpp"]
 settings: ["lock_object_storage_task_distribution_ms"]
 keywords: ["sleep in thread", "async wait", "task distribution", "TODO", "lock"]
+applies_to: ["antalya-25.3"]
 finding_source: "review"
 auditor: "Enmk"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/866#discussion_r2179467851"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/866#discussion_r2180467282"
 decided_at: "2025-07-02"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

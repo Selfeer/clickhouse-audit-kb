@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "open"
 title: "query_plan_merge_filters merges row policy filter with user WHERE, throwIf leaks rows"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["swarm", "object-storage-cluster", "rbac", "analyzer"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["query_plan_merge_filters", "additional_table_filters"]
 keywords: ["row policy", "tryMergeFilters", "throwIf", "short-circuit", "filter merge", "PREWHERE"]
+applies_to: ["antalya-26.8"]
 finding_source: "copilot"
 auditor: "copilot-pull-request-reviewer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4798737628"
 responder: "lizardoluis"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4798856649"
 decided_at: "2026-12-04"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

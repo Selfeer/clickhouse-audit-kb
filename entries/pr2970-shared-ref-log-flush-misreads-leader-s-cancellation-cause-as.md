@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Shared ref-log flush misreads leader's cancellation cause as store answer"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["cas", "s3"]
 paths: []
 settings: []
 keywords: ["isQueryStoredCause", "OwnerScope::shared", "ref-log", "QueryCancellationBlocker", "settling read", "READONLY"]
+applies_to: ["antalya-26.8"]
 finding_source: "review"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2970#pullrequestreview-6114600123"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2970#issuecomment-7286943593"
 decided_at: "2026-11-30"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/2974"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "CAS GC drops outcome audit rows above a per-shard size estimate"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["CAS GC", "outcome log", "outcome_rows_dropped", "256 MiB", "decoder cap", "pending_deletes"]
+applies_to: ["antalya-26.8"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2831/commits/9ece501b97e9fbc1b214eb88a4074d982e6bce81"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2831/commits/9ece501b97e9fbc1b214eb88a4074d982e6bce81"
 decided_at: "2026-11-13"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

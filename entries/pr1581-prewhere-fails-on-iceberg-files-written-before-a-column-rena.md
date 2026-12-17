@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "PREWHERE fails on Iceberg files written before a column rename"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["iceberg", "parquet"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageSource.cpp", "src/Storages/ObjectStorage/StorageObjectStorage.cpp"]
 settings: []
 keywords: ["prewhere", "schema evolution", "column rename", "Not found column", "initial_header"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1581#issuecomment-4133252928"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1581#issuecomment-4133252928"
 decided_at: "2026-03-26"
+last_verified_at: null
 followup: null
 documented_in: "src/Storages/ObjectStorage/StorageObjectStorage.cpp"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

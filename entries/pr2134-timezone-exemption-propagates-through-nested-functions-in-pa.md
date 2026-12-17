@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Timezone exemption propagates through nested functions in partition key"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["export-partition"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
 keywords: ["timezone exemption", "toDate", "toUnixTimestamp", "DateTime timezone mismatch", "allowlist"]
+applies_to: ["antalya-26.3"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2134#discussion_r3729935020"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2134#discussion_r3735270823"
 decided_at: "2026-08-07"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

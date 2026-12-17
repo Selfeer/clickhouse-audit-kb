@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "closed"
 title: "Custom Parquet key-value metadata key may collide with upstream"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["parquet", "aggregate-states", "iceberg"]
 paths: ["src/Processors/Formats/Impl/Parquet/ThriftUtil.h"]
 settings: []
 keywords: ["key-value metadata", "AggregateFunction", "parquet metadata key", "upstream collision"]
+applies_to: ["antalya-26.6"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2301#discussion_r4159725424"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2301#discussion_r4168412098"
 decided_at: "2026-10-02"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

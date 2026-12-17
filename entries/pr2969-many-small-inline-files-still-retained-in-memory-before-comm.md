@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Many small inline files still retained in memory before commit"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["cas"]
 paths: []
 settings: []
 keywords: ["inline files", "manifest", "memory", "transaction budget", "spill"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2969"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2969"
 decided_at: "2026-12-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

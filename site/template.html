@@ -69,6 +69,8 @@
   .tag { font-size:12px; padding:1px 8px; border-radius:10px; background:var(--chip); cursor:pointer; }
   .tag.setting { font-family:ui-monospace, monospace; font-size:11.5px; }
   .warn { color:var(--deferred); font-weight:600; }
+  .badge.st { background:var(--chip); color:var(--fg); }
+  .card.inactive { opacity:.7; }
   details { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
   summary { cursor:pointer; color:var(--accent); font-size:13px; user-select:none; }
   .sec { margin:10px 0; }
@@ -136,10 +138,13 @@ $("help").innerHTML = `
     <li>The <b>title</b> is the claim as it was raised. The blue box is the <b>guidance for auditors</b>: the one line to remember.</li>
     <li><b>Details</b> shows the original finding, the developer's reasoning, a verbatim quote, the files and settings involved, and links to both comments.</li>
     <li><span class="warn">Still disputed</span> means the auditor did not accept the explanation; the developer's position is what the next audit will hit.</li>
-    <li>A decision is about one PR. Check that its reasoning still applies to the code you are reviewing.</li>
+    <li>A decision is about one PR. Check that its reasoning still applies to the code you are reviewing, and to your branch (<b>Applies to</b> in Details).</li>
   </ul>
   <h2>Verdicts</h2>
   <dl>${Object.entries(META.verdicts || {}).map(([k, v]) => `<dt><span class="badge" style="${vstyle(k)}">${VLABEL[k] || k}</span></dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  <h2>Status</h2>
+  <dl>${Object.entries(META.statuses || {}).map(([k, v]) => `<dt>${esc(k.replace("_", " "))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  <p class="meta">Resolved and superseded entries are hidden unless you turn on "Include resolved / superseded".</p>
   <h2>Sources</h2>
   <dl>${Object.entries(META.source_kinds || {}).map(([k, v]) => `<dt>${SLABEL[k] || k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
   <h2>Searching</h2>
@@ -173,7 +178,8 @@ function fillSelect(sel, counts, label = k => k) {
 }
 fillSelect($("component"), count(e => e.components));
 fillSelect($("base"), count(e => e.base || "(none)"));
-const sel = { verdict: new Set(), source: new Set(), disputed: false };
+const sel = { verdict: new Set(), source: new Set(), disputed: false, resolved: false };
+const isActive = e => !e.status || e.status === "active" || e.status === "needs_review";
 function chips(box, counts, labels, key, style) {
   Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => {
     const c = document.createElement("span");
@@ -192,6 +198,13 @@ if (disputed) {
   c.title = "The auditor did not accept the developer's explanation";
   c.onclick = () => { sel.disputed = !sel.disputed; update(); };
   c.id = "disputedChip"; $("sourceChips").append(c);
+}
+const inactive = DATA.filter(e => !isActive(e)).length;
+if (inactive) {
+  const c = document.createElement("span"); c.className = "chip"; c.innerHTML = `Include resolved / superseded<b>${inactive}</b>`;
+  c.title = "Hidden by default: these decisions no longer suppress findings";
+  c.onclick = () => { sel.resolved = !sel.resolved; update(); };
+  c.id = "resolvedChip"; $("sourceChips").append(c);
 }
 
 // ---- search
@@ -224,7 +237,7 @@ function render() {
   let rows = DATA.filter(e =>
     (!c || (e.components || []).includes(c)) && (!b || (e.base || "(none)") === b)
     && (!sel.verdict.size || sel.verdict.has(e.verdict)) && (!sel.source.size || sel.source.has(e.source_kind || "audit"))
-    && (!sel.disputed || e.agreed === false)
+    && (!sel.disputed || e.agreed === false) && (sel.resolved || isActive(e))
     && q.inc.every(t => e._all.includes(t)) && !q.exc.some(t => e._all.includes(t)));
   const date = e => e.decided_at || "";
   if (sort === "relevance" && q.inc.length) rows.forEach(e => e._s = score(e, q.inc)), rows.sort((x, y) => y._s - x._s || date(y).localeCompare(date(x)));
@@ -232,12 +245,13 @@ function render() {
   else if (sort === "pr") rows.sort((x, y) => (+y.pr || 0) - (+x.pr || 0));
   else rows.sort((x, y) => date(y).localeCompare(date(x)));
 
-  const filtered = q.inc.length || q.exc.length || c || b || sel.verdict.size || sel.source.size || sel.disputed;
+  const filtered = q.inc.length || q.exc.length || c || b || sel.verdict.size || sel.source.size || sel.disputed || sel.resolved;
   $("count").textContent = `${rows.length} of ${DATA.length} entries` + (rows.length > shown ? `, showing ${shown}` : "");
   $("clear").hidden = !filtered;
   document.querySelectorAll("#verdictChips .chip").forEach(x => x.classList.toggle("on", sel.verdict.has(x.dataset.k)));
   document.querySelectorAll("#sourceChips .chip[data-k]").forEach(x => x.classList.toggle("on", sel.source.has(x.dataset.k)));
   $("disputedChip")?.classList.toggle("on", sel.disputed);
+  $("resolvedChip")?.classList.toggle("on", sel.resolved);
   $("list").innerHTML = rows.length ? rows.slice(0, shown).map(card).join("")
     : `<div class="empty">No entries match. That is a good sign for your finding, but try fewer or broader words, or <a href="#" onclick="clearAll();return false">clear the filters</a>.</div>`;
   $("more").hidden = rows.length <= shown;
@@ -257,11 +271,11 @@ function card(e) {
   const prLabel = String(e.pr_title || "").startsWith("Issue:") ? `Issue #${e.pr}` : `PR #${e.pr}`;
   const prUrl = String(e.pr_title || "").startsWith("Issue:") ? `https://github.com/Altinity/ClickHouse/issues/${e.pr}` : `https://github.com/Altinity/ClickHouse/pull/${e.pr}`;
   const rel = (e.related || []).filter(r => byId[r]);
-  return `<article class="card" id="${esc(e.id)}">
-    <h3><span class="badge" style="${vstyle(e.verdict)}" title="${esc(META.verdicts?.[e.verdict])}">${VLABEL[e.verdict] || esc(e.verdict)}</span>${hl(e.title)}</h3>
+  return `<article class="card${isActive(e) ? "" : " inactive"}" id="${esc(e.id)}">
+    <h3><span class="badge" style="${vstyle(e.verdict)}" title="${esc(META.verdicts?.[e.verdict])}">${VLABEL[e.verdict] || esc(e.verdict)}</span>${e.status && e.status !== "active" ? `<span class="badge st" title="${esc(META.statuses?.[e.status])}">${esc(e.status.replace("_", " "))}</span>` : ""}${hl(e.title)}</h3>
     <div class="meta"><span><a href="${prUrl}" target="_blank">${prLabel}</a> ${hl(String(e.pr_title || "").replace(/^Issue: /, ""))}</span>
       ${e.base ? `<span>${esc(e.base)}</span>` : ""}${e.pr_state ? `<span>PR ${esc(e.pr_state)}</span>` : ""}
-      ${e.decided_at ? `<span>${esc(e.decided_at)}</span>` : ""}<span>${SLABEL[src] || src}, ${who}</span>
+      ${e.decided_at ? `<span title="Date of the decision">${esc(e.decided_at)}</span>` : ""}${e.last_verified_at ? `<span title="Last time someone checked the decision still holds">verified ${esc(e.last_verified_at)}</span>` : ""}<span>${SLABEL[src] || src}, ${who}</span>
       ${e.agreed === false ? `<span class="warn">Still disputed</span>` : ""}</div>
     <div class="guide"><span class="lbl">Guidance for auditors</span>${hl(e.guidance)}
       <button class="btn copy" data-copy="${esc(e.guidance)}" title="Copy guidance">Copy</button></div>
@@ -273,6 +287,9 @@ function card(e) {
         ${e.dev_quote ? `<blockquote>${hl(e.dev_quote)}</blockquote>` : ""}</div>
       ${(e.paths || []).length ? `<div class="sec"><h4>Files</h4><p>${e.paths.map(p => `<code>${hl(p)}</code>`).join(" ")}</p></div>` : ""}
       ${(e.keywords || []).length ? `<div class="sec"><h4>Keywords</h4><p>${e.keywords.map(k => `<span class="tag" data-q="${esc(k)}">${esc(k)}</span>`).join(" ")}</p></div>` : ""}
+      ${(e.applies_to || []).length ? `<div class="sec"><h4>Applies to</h4><p>${e.applies_to.map(b => `<code>${esc(b)}</code>`).join(" ")}</p></div>` : ""}
+      ${e.resolved_by ? `<div class="sec"><h4>Resolved by</h4><p><a href="${esc(e.resolved_by)}" target="_blank">${esc(e.resolved_by)}</a></p></div>` : ""}
+      ${e.supersedes ? `<div class="sec"><h4>Supersedes</h4><p><a href="#e=${esc(e.supersedes)}" data-goto="${esc(e.supersedes)}">${esc(e.supersedes)}</a></p></div>` : ""}
       ${e.followup ? `<div class="sec"><h4>Follow-up</h4><p><a href="${esc(e.followup)}" target="_blank">${esc(e.followup)}</a></p></div>` : ""}
       ${e.documented_in ? `<div class="sec"><h4>Documented in</h4><p>${esc(e.documented_in)}</p></div>` : ""}
       ${rel.length ? `<div class="sec"><h4>Related entries</h4><p>${rel.map(r => `<a href="#e=${esc(r)}" data-goto="${esc(r)}">PR #${esc(byId[r].pr)}: ${esc(byId[r].title)}</a>`).join("<br>")}</p></div>` : ""}
@@ -292,23 +309,30 @@ function saveHash() {
   if (sel.verdict.size) p.set("verdict", [...sel.verdict].join(","));
   if (sel.source.size) p.set("source", [...sel.source].join(","));
   if (sel.disputed) p.set("disputed", "1");
+  if (sel.resolved) p.set("resolved", "1");
   history.replaceState(null, "", p.toString() ? "#" + p : location.pathname);
 }
 function loadHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   const e = p.get("e");
-  if (e && byId[e]) { clearAll(false); $("q").value = ""; render(); focusEntry(e); return; }
+  if (e && byId[e]) { clearAll(false); if (!isActive(byId[e])) sel.resolved = true; render(); focusEntry(e); return; }
   $("q").value = p.get("q") || "";
   for (const k of ["component", "base"]) $(k).value = p.get(k) || "";
   $("sort").value = p.get("sort") || "relevance";
   sel.verdict = new Set((p.get("verdict") || "").split(",").filter(Boolean));
   sel.source = new Set((p.get("source") || "").split(",").filter(Boolean));
   sel.disputed = p.get("disputed") === "1";
+  sel.resolved = p.get("resolved") === "1";
   render();
 }
 function focusEntry(id) {
-  const rows = [...document.querySelectorAll(".card")];
-  if (!rows.some(r => r.id === id)) { shown = DATA.length; render(); }
+  if (!document.getElementById(id)) { shown = DATA.length; render(); }
+  if (!document.getElementById(id)) {
+    clearAll(false);
+    if (!isActive(byId[id] || {})) sel.resolved = true;
+    shown = DATA.length; render(); saveHash();
+    history.replaceState(null, "", "#e=" + id);
+  }
   const el = document.getElementById(id);
   if (!el) return;
   document.querySelectorAll(".card.target").forEach(x => x.classList.remove("target"));
@@ -317,7 +341,7 @@ function focusEntry(id) {
 }
 function clearAll(doRender = true) {
   $("q").value = ""; $("component").value = ""; $("base").value = ""; $("sort").value = "relevance";
-  sel.verdict.clear(); sel.source.clear(); sel.disputed = false;
+  sel.verdict.clear(); sel.source.clear(); sel.disputed = false; sel.resolved = false;
   if (doRender) update();
 }
 

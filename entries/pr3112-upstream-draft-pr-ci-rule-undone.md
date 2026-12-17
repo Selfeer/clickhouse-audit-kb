@@ -6,20 +6,25 @@ base: "antalya-26.11"
 pr_state: "merged"
 title: "Upstream draft-PR CI rule undone"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci"]
 paths: []
 settings: []
 keywords: ["draft PR", "full CI", "upstream rule", "revert"]
+applies_to: ["antalya-26.11"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/3112"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/3112"
 decided_at: "2026-12-14"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

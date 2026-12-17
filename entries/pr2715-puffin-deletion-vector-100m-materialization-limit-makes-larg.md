@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Puffin deletion vector 100M materialization limit makes large-delete tables unreadable"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "s3"]
 paths: ["src/Processors/Formats/Impl/PuffinBlockInputFormat.cpp"]
 settings: ["use_puffin_files_cache"]
 keywords: ["Puffin", "deletion vector", "PUFFIN_DV_MAX_MATERIALIZED_POSITIONS", "100M", "cardinality limit", "BAD_ARGUMENTS"]
+applies_to: ["antalya-26.8"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2715#issuecomment-7009756518"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2715#issuecomment-7011603565"
 decided_at: "2026-11-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

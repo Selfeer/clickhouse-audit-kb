@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Flaky-fix backport workflow runs only on the default branch"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["ci"]
 paths: []
 settings: []
 keywords: ["flaky test", "backport workflow", "matrix", "default branch", "cron"]
+applies_to: ["antalya-26.3"]
 finding_source: "qa-review"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2092#issuecomment-5091393936"
 responder: "strtgbb"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2092#issuecomment-5091976066"
 decided_at: "2026-07-27"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

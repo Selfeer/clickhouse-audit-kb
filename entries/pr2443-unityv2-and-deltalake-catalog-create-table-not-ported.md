@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "UnityV2 and DeltaLake catalog CREATE TABLE not ported"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["datalake-catalog", "delta-lake"]
 paths: []
 settings: []
 keywords: ["CREATE TABLE", "UnityV2", "DeltaLake catalog", "DataLakeCatalog", "backport"]
+applies_to: ["antalya-26.8"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2443"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2443"
 decided_at: "2026-10-12"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-26.6-20261008"
 pr_state: "merged"
 title: "90-second CAS write deadline is not a wall-clock bound"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["cas", "s3"]
 paths: []
 settings: ["request_timeout_ms"]
 keywords: ["90 seconds", "deadline", "wall-clock", "retry", "object-creating request"]
+applies_to: ["antalya-26.6-20261008"]
 finding_source: "ai-audit"
 auditor: "k-morozov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2555#pullrequestreview-5549865728"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2555#issuecomment-6225304523"
 decided_at: "2026-10-16"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

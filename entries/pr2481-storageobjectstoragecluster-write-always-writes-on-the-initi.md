@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "StorageObjectStorageCluster::write always writes on the initiator"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["object-storage-cluster", "iceberg"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageCluster.cpp"]
 settings: []
 keywords: ["StorageObjectStorageCluster::write", "initiator", "cluster insert", "parallel replicas", "Iceberg write"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2481/commits/9a5a9d4e77c708989fcc941774f36abbf06a366b"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2481/commits/9a5a9d4e77c708989fcc941774f36abbf06a366b"
 decided_at: "2026-10-06"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

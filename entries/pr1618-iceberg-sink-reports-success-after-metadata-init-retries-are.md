@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Iceberg sink reports success after metadata-init retries are exhausted"
 verdict: "out_of_scope"
+status: "active"
 agreed: false
 source_kind: "audit"
 components: ["iceberg", "export-partition"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
 keywords: ["MAX_TRANSACTION_RETRIES", "initializeMetadata", "retry exhausted", "silent success", "IcebergStorageSink", "metadata conflict"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "vzakaznikov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269318321"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269627054"
 decided_at: "2026-04-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

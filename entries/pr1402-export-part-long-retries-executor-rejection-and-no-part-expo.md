@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: null
 title: "EXPORT PART long retries, executor rejection and no part-export cancel"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["export-part", "s3"]
 paths: []
 settings: ["s3_retry_attempts"]
 keywords: ["EXPORT PART", "S3 unreachable", "retries", "background executor", "cancel export", "s3_retry_attempts"]
+applies_to: ["antalya-26.1"]
 finding_source: "issue"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/1559"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/issues/1559#issuecomment-4092927093"
 decided_at: "2026-03-19"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

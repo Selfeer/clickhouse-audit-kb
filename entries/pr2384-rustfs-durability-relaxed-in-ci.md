@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "RustFS durability relaxed in CI"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci", "s3"]
 paths: []
 settings: []
 keywords: ["RustFS", "durability", "fsync", "CAS-S3", "CI"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2384"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2384"
 decided_at: "2026-09-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

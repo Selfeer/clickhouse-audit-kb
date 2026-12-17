@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "merged"
 title: "Authentication chain stops at first storage that finds the user"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["token-auth", "rbac"]
 paths: ["src/Access/IAccessStorage.cpp", "src/Access/MultipleAccessStorage.cpp"]
 settings: []
 keywords: ["H-12", "MultipleAccessStorage", "authentication chain", "Invalid credentials", "WRONG_PASSWORD"]
+applies_to: ["antalya-26.3"]
 finding_source: "ai-audit"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1777#issuecomment-4510311808"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1777#issuecomment-4510554700"
 decided_at: "2026-05-21"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

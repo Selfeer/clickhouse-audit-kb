@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: null
 title: "Iceberg ALTER catalog commit failure fix not backported below 26.6"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["iceberg", "datalake-catalog", "alter"]
 paths: []
 settings: []
 keywords: ["catalog commit failed", "Iceberg ALTER", "REST catalog", "metadata.json", "DATALAKE_DATABASE_ERROR", "backport"]
+applies_to: ["antalya-26.3"]
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2090"
 responder: "DimensionWieldr"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2090#issuecomment-5370349008"
 decided_at: "2026-08-21"
+last_verified_at: null
 followup: "https://github.com/Altinity/ClickHouse/pull/2157"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

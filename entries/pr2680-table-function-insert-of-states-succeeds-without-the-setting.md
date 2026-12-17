@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Table-function INSERT of states succeeds without the setting"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "aggregate-states", "settings"]
 paths: []
 settings: ["allow_aggregate_function_states_in_open_formats"]
 keywords: ["icebergLocal", "INSERT INTO FUNCTION", "String cast", "uniqState", "setting bypass"]
+applies_to: ["antalya-26.8"]
 finding_source: "qa-review"
 auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315121924"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315450399"
 decided_at: "2026-12-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

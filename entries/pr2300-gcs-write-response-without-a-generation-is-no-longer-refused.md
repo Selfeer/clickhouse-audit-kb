@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "GCS write response without a generation is no longer refused"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas", "gcs"]
 paths: []
 settings: []
 keywords: ["generation", "ETag", "ambiguous attempt", "writeLoop", "conditional write"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/9abc940fa88955da7258dedbefea7e85a9819599"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/9abc940fa88955da7258dedbefea7e85a9819599"
 decided_at: "2026-09-07"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

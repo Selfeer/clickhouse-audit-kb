@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Partial port of upstream lldb changes"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["ci"]
 paths: []
 settings: []
 keywords: ["lldb", "stacktrace", "timeout budget", "partial port"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2385"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2385"
 decided_at: "2026-09-18"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

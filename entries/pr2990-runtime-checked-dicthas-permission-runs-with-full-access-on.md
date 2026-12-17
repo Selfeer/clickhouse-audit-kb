@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "open"
 title: "Runtime-checked dictHas permission runs with full access on stateless swarm workers"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["swarm", "object-storage-cluster", "rbac"]
 paths: ["src/Storages/IStorageCluster.cpp", "src/Functions/FunctionsExternalDictionaries.h"]
 settings: []
 keywords: ["dictHas", "dictGet", "initial_user", "stateless swarm", "runtime access check", "cluster secret"]
+applies_to: ["antalya-26.8"]
 finding_source: "copilot"
 auditor: "copilot-pull-request-reviewer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4787930528"
 responder: "lizardoluis"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4788309595"
 decided_at: "2026-12-03"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

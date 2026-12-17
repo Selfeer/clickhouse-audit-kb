@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Antalya protocol version carried as ServerHello name suffix"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["distributed"]
 paths: []
 settings: []
 keywords: ["ServerHello", "protocol version", "suffix", "Antalya protocol", "compatibility"]
+applies_to: ["antalya-26.6"]
 finding_source: "description"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2378"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2378"
 decided_at: "2026-09-29"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

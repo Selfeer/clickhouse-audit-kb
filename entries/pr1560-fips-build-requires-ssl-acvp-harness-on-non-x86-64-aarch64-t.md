@@ -6,20 +6,25 @@ base: "releases/25.3.8-fips"
 pr_state: "merged"
 title: "FIPS build requires SSL/ACVP harness on non-x86_64/aarch64 targets"
 verdict: "out_of_scope"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["build", "fips"]
 paths: ["contrib/openssl-cmake/CMakeLists.txt"]
 settings: []
 keywords: ["FIPS", "ACVP", "ssl-shim", "posix_spawn_2.c", "ppc64le", "s390x", "riscv64", "aws-lc"]
+applies_to: ["releases/25.3.8-fips"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1560#discussion_r2965544838"
 responder: "Enmk"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1560#discussion_r2968427361"
 decided_at: "2026-03-20"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

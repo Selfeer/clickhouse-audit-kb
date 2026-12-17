@@ -22,6 +22,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test
+        run: python3 -m unittest discover -s tests
       - name: Build
         run: |
           python3 kb.py build

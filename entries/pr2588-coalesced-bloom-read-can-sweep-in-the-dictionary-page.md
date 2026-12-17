@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Coalesced bloom read can sweep in the dictionary page"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["parquet", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/Reader.cpp", "src/Processors/Formats/Impl/Parquet/ReadManager.cpp", "src/Processors/Formats/Impl/Parquet/Prefetcher.cpp"]
 settings: []
 keywords: ["coalesce_group", "dictionary page", "bloom filter", "likely_to_be_used", "prefetch", "coalescing"]
+applies_to: ["antalya-26.8"]
 finding_source: "qa-review"
 auditor: "minguyen9988"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2588#issuecomment-7438120877"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2588#issuecomment-7546793088"
 decided_at: "2026-12-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "Iceberg partition timezone write path is not tested"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["iceberg"]
 paths: []
 settings: []
 keywords: ["timezone", "partitioning", "iceberg write", "untested"]
+applies_to: ["antalya-25.8"]
 finding_source: "description"
 auditor: "ianton-ru"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1349"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1349"
 decided_at: "2026-03-17"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

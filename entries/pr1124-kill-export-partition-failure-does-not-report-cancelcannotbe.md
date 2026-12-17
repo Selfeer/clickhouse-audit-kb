@@ -6,20 +6,25 @@ base: "antalya-25.8"
 pr_state: "merged"
 title: "KILL EXPORT PARTITION failure does not report CancelCannotBeSent"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "system-tables"]
 paths: ["src/Interpreters/InterpreterKillQueryQuery.cpp"]
 settings: []
 keywords: ["KILL", "CancelCannotBeSent", "kill export", "res_columns", "consistency"]
+applies_to: ["antalya-25.8"]
 finding_source: "review"
 auditor: "Enmk"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1124#discussion_r2524575834"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1124#discussion_r2524581653"
 decided_at: "2025-11-13"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

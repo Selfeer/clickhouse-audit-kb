@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: null
 title: "Experimental transactions: shared Keeper tail_ptr ahead of a node's oldest snapshot throws LOGICAL_ERROR"
 verdict: "upstream"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["transactions", "keeper"]
 paths: []
 settings: ["allow_experimental_transactions"]
 keywords: ["tail_ptr", "Got unexpected tail_ptr", "transaction log", "LOGICAL_ERROR", "atomic_insert", "oldest snapshot"]
+applies_to: ["antalya-26.8"]
 finding_source: "issue"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/2989"
 responder: "CarlosFelipeOR"
 response_url: "https://github.com/Altinity/ClickHouse/issues/2989#issuecomment-7518346864"
 decided_at: "2026-12-08"
+last_verified_at: null
 followup: "https://github.com/ClickHouse/ClickHouse/pull/117822"
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

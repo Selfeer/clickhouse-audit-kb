@@ -6,20 +6,25 @@ base: "antalya-26.8"
 pr_state: "merged"
 title: "Property-only ALTERs lack a changing optimistic-concurrency token"
 verdict: "invalid"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["iceberg", "datalake-catalog", "aggregate-states", "alter"]
 paths: ["src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
 keywords: ["assert-current-schema-id", "set-properties", "concurrent ALTER", "lost update", "REST catalog", "CAS token"]
+applies_to: ["antalya-26.8"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4695923923"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4697146103"
 decided_at: "2026-11-25"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

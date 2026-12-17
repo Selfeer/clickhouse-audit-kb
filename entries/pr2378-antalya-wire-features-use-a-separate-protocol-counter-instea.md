@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Antalya wire features use a separate protocol counter instead of DBMS_TCP_PROTOCOL_VERSION"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["protocol", "distributed"]
 paths: []
 settings: []
 keywords: ["DBMS_ANTALYA_PROTOCOL_VERSION", "DBMS_TCP_PROTOCOL_VERSION", "protocol version", "ServerHello", "rebase"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "zvonand"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2378/commits/4ab65aef5baddda8d80061dce966e3d65d3f09af"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2378/commits/4ab65aef5baddda8d80061dce966e3d65d3f09af"
 decided_at: "2026-09-15"
+last_verified_at: null
 followup: null
 documented_in: "docs/en/antalya/protocol.md"
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

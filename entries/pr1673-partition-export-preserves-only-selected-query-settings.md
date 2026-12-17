@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "Partition export preserves only selected query settings"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "review"
 components: ["export-partition", "settings", "keeper"]
 paths: ["antalya/docs/design/alter-table-export-part-partition.md"]
 settings: ["export_merge_tree_part_max_bytes_per_file", "iceberg_insert_max_bytes_in_data_file", "iceberg_insert_max_rows_in_data_file"]
 keywords: ["settings preservation", "zookeeper manifest", "partition export", "background task", "serialize settings"]
+applies_to: ["antalya-26.1"]
 finding_source: "review"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1673#discussion_r3124473932"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1673#discussion_r3132532597"
 decided_at: "2026-04-23"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

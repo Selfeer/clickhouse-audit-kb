@@ -6,20 +6,25 @@ base: ""
 pr_state: null
 title: "Export system tables do not show full endpoint URIs"
 verdict: "deferred"
+status: "active"
 agreed: true
 source_kind: "issue"
 components: ["export-partition", "export-part", "system-tables"]
 paths: []
 settings: []
 keywords: ["export observability", "endpoint URI", "replicated_partition_exports", "export paths", "debug exports"]
+applies_to: []
 finding_source: "issue"
 auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/issues/1824"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/issues/1824#issuecomment-6741559781"
 decided_at: "2026-11-09"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

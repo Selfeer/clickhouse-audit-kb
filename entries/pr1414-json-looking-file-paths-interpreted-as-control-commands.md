@@ -6,20 +6,25 @@ base: "antalya-26.1"
 pr_state: "merged"
 title: "JSON-looking file paths interpreted as control commands"
 verdict: "wont_fix"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Interpreters/ClusterFunctionReadTask.cpp"]
 settings: []
 keywords: ["CommandInTaskResponse", "JSON path", "control command", "protocol", "task response", "RelativePathWithMetadata"]
+applies_to: ["antalya-26.1"]
 finding_source: "ai-audit"
 auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1414#issuecomment-4009305244"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1414#issuecomment-4012164667"
 decided_at: "2026-03-06"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

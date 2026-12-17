@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "Remote-initiator deferral sends plain `s3()` instead of `*Cluster` rewrite"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "s3"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["object_storage_remote_initiator", "object_storage_remote_initiator_cluster", "object_storage_cluster", "object_storage_cluster_fallback_to_local_if_empty"]
 keywords: ["remote initiator", "s3Cluster rewrite", "make_cluster_function", "rolling upgrade", "fallback to local", "deferral"]
+applies_to: ["antalya-26.3"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2028#discussion_r3621267457"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2028#discussion_r3623393680"
 decided_at: "2026-07-21"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

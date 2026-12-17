@@ -6,20 +6,25 @@ base: "antalya-26.3"
 pr_state: "closed"
 title: "TTL EXPORT destination validation skipped under allow_suspicious_ttl_expressions"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "audit"
 components: ["ttl", "export-partition", "merge-tree"]
 paths: ["src/Storages/TTLDescription.cpp"]
 settings: ["allow_suspicious_ttl_expressions"]
 keywords: ["TTL EXPORT", "EXPORT TO TABLE", "is_attach", "allow_suspicious_ttl_expressions", "DDL validation"]
+applies_to: ["antalya-26.3"]
 finding_source: "codex"
 auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1810#discussion_r3280007904"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1810#discussion_r3280052080"
 decided_at: "2026-05-21"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

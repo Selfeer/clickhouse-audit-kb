@@ -6,20 +6,25 @@ base: "antalya-26.6"
 pr_state: "merged"
 title: "Fetch-by-relink can lose the offer-to-confirm race"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "commit"
 components: ["cas", "replication"]
 paths: []
 settings: []
 keywords: ["relink", "offer confirm race", "NO_REPLICA_HAS_PART", "fail-closed", "fetch part"]
+applies_to: ["antalya-26.6"]
 finding_source: "commit"
 auditor: "filimonov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/bf77615fe0a2ae1cb1bc89ce25cdb82dab9c9f85"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2300/commits/bf77615fe0a2ae1cb1bc89ce25cdb82dab9c9f85"
 decided_at: "2026-09-01"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 

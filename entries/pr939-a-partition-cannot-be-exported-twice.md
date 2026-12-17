@@ -6,20 +6,25 @@ base: "antalya-25.6.5"
 pr_state: "closed"
 title: "A partition cannot be exported twice"
 verdict: "expected"
+status: "active"
 agreed: true
 source_kind: "description"
 components: ["export-partition"]
 paths: []
 settings: []
 keywords: ["re-export", "export twice", "duplicate data", "partition export"]
+applies_to: ["antalya-25.6.5"]
 finding_source: "description"
 auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/939"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/939"
 decided_at: "2025-09-08"
+last_verified_at: null
 followup: null
 documented_in: null
+resolved_by: null
+supersedes: null
 added: "2026-12-17"
 ---
 
