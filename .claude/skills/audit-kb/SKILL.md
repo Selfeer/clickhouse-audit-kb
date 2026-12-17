@@ -1,0 +1,121 @@
+---
+name: audit-kb
+description: Check the audit knowledge base of findings that Altinity/ClickHouse developers already rejected (by design, invalid, upstream behavior, out of scope, won't fix, deferred) before reporting an audit finding on a PR, and record new rejections afterwards. Use during any PR audit or review (audit-review, distributed-systems-audit, usability-audit, pr-issue-repro, a Codex/AI review), when a developer answers "this is expected", or when asked to update or refresh the audit knowledge base.
+---
+
+# Audit knowledge base
+
+The repository [`Selfeer/clickhouse-audit-kb`](https://github.com/Selfeer/clickhouse-audit-kb)
+holds audit findings on `Altinity/ClickHouse` PRs that a developer rejected, with the
+developer's reasoning. Its purpose: do not re-raise a point that has already been
+answered, and do not spend tokens re-deriving it. Browse it at
+<https://selfeer.github.io/clickhouse-audit-kb/>.
+
+Each entry is `entries/<id>.md`: JSON-valued frontmatter (pr, base, verdict,
+components, paths, settings, keywords, links) and sections Finding, Developer
+response, Quote, Guidance for auditors.
+
+Verdicts: `expected` (by design), `invalid` (the finding was wrong), `upstream`
+(inherited ClickHouse behavior), `out_of_scope`, `wont_fix`, `deferred` (fix
+postponed; check whether it has landed since).
+
+## Getting the tool
+
+Use a local clone if there is one (usually a sibling of the ClickHouse or
+clickhouse-regression checkout); otherwise download the script, which then reads the
+published `index.json`:
+
+```bash
+KB=../clickhouse-audit-kb/kb.py
+[ -f "$KB" ] || { curl -fsSL https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py -o /tmp/kb.py; KB=/tmp/kb.py; }
+```
+
+Adding entries needs a clone: `git clone https://github.com/Selfeer/clickhouse-audit-kb`.
+
+## Before reporting findings
+
+Do this once per audit, before writing the report, not per sentence.
+
+1. List the entries for the components the PR touches. Read only those sections of
+   `INDEX.md` (one line per entry, with the guidance sentence), not the whole
+   file, or run:
+
+   ```bash
+   python3 $KB search --component export-partition --limit 200
+   ```
+2. For each candidate finding, search by its specific terms: the setting, the file,
+   the function, the behavior.
+
+   ```bash
+   python3 $KB search <terms> [--component iceberg] [--path StorageObjectStorageCluster.cpp] [--setting <name>]
+   python3 $KB search <terms> --full     # whole entries for the top hits
+   python3 $KB show <id-or-PR-number>
+   ```
+
+   In a clone, plain `rg -i <term> entries` works too.
+3. When an entry matches:
+   - Same claim, and the code it relied on is unchanged: drop the finding.
+   - Similar, but the new PR changes the premise the developer relied on: keep the
+     finding, and cite the entry id and explain what changed.
+   - `deferred`: check whether the follow-up landed. If it did not, mention it in one line
+     as known and deferred, not as a new defect.
+4. In the report, add one line listing the entries that suppressed findings, so a
+   reader can see they were considered.
+
+The knowledge base records developer opinions, not proofs. A rejection that only
+applied to one PR's design does not bind another PR. Judge whether the reasoning
+carries over.
+
+## After a developer rejects a finding
+
+Add an entry in a clone of the repository. Write a JSON array with one object per rejected finding, using the
+schema below, and import it:
+
+```bash
+python3 $KB import /tmp/new-entries.json
+python3 $KB build      # regenerates INDEX.md, index.json, site/index.html
+git add -A && git commit -m "Add rejected findings from PR #<n>" && git push
+```
+
+```json
+{
+  "pr": 2808, "pr_title": "...", "base": "antalya-26.8",
+  "title": "Short name of the claim",
+  "finding": "1-3 sentences: what the audit claimed.",
+  "finding_source": "ai-audit | codex | copilot | qa-review",
+  "auditor": "github login", "finding_url": "https://github.com/...",
+  "verdict": "expected | invalid | upstream | out_of_scope | wont_fix | deferred",
+  "dev_reasoning": "1-3 sentences: why the developer says it is not a bug.",
+  "dev_quote": "Verbatim key sentence, at most 300 characters.",
+  "responder": "github login", "response_url": "https://github.com/...",
+  "agreed": true,
+  "guidance": "One imperative sentence for future auditors.",
+  "components": ["object-storage-cluster"], "paths": ["src/..."],
+  "settings": ["..."], "keywords": ["..."]
+}
+```
+
+`agreed: false` means the auditor still disputes the explanation. Record it anyway,
+because the developer's position is what the next audit will hit.
+
+`guidance` is the field agents read first. Make it specific enough to match the same
+claim and no broader: name the setting, function, or behavior.
+
+## Refreshing from GitHub
+
+`harvest` collects audit threads (from QA and AI reviewers) that have a human
+developer reply. It skips threads where every developer reply is already recorded.
+With `--since`, it keeps only threads with a developer reply on or after that date.
+Use the date of the last refresh, because threads where the developer agreed are
+never recorded and would otherwise come back every time.
+
+```bash
+python3 $KB harvest --since 2026-12-01 --out /tmp/candidates.json
+python3 $KB harvest --prs 2808,2912 --out /tmp/candidates.json
+```
+
+Read the candidates, keep only findings the developer rejected (skip ones they fixed or
+agreed with), write entries as above, then import and build. The extraction rules
+used for the initial load are in `EXTRACTION.md`.
+
+To change who counts as an auditor, edit `AUDITORS` in `kb.py`.

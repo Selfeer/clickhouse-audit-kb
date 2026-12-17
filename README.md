@@ -1,0 +1,34 @@
+# ClickHouse audit knowledge base
+
+Audit findings on [`Altinity/ClickHouse`](https://github.com/Altinity/ClickHouse) pull
+requests that a developer rejected, with the developer's reasoning. AI and QA audits
+check here before reporting, so the same point is not raised and argued twice.
+
+Browse: <https://selfeer.github.io/clickhouse-audit-kb/>
+
+- `entries/`: one Markdown file per rejected finding (the source of truth).
+- `INDEX.md`: one line per entry, grouped by component. Generated.
+- `index.json`: all entries as JSON. Generated.
+- `site/index.html`: searchable page with every entry embedded. Generated. Works when
+  opened directly from disk; published to GitHub Pages on every push to `main`.
+- `kb.py`: search, import, build and harvest. Python standard library only.
+- `EXTRACTION.md`: rules for deciding what counts as a rejected finding.
+
+```bash
+python3 kb.py search probe listing --component object-storage-cluster
+python3 kb.py show 2808
+python3 kb.py import new.json && python3 kb.py build
+python3 kb.py harvest --since 2026-12-01 --out /tmp/candidates.json
+```
+
+Without a clone, the script reads the published `index.json`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py -o /tmp/kb.py
+python3 /tmp/kb.py search <terms>
+```
+
+Agents: see the `audit-kb` skill in `.claude/skills/audit-kb/SKILL.md`.
+
+Initial load (2026-12-17): every PR in `Altinity/ClickHouse` whose base branch is 25.x
+or 26.x (Antalya, stable, releases, fips; 1,776 PRs), open and closed.

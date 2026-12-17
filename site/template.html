@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit knowledge base: rejected findings</title>
+<style>
+  :root { --fg:#1d2330; --muted:#667085; --line:#e4e7ec; --bg:#f8f9fb; --accent:#1f6feb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; z-index:1; }
+  h1 { font-size:18px; margin:0 0 8px; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; }
+  input, select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  input[type=search] { flex:1; min-width:260px; }
+  main { max-width:1100px; margin:0 auto; padding:16px 20px; }
+  .count { color:var(--muted); margin-bottom:8px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:10px; }
+  .card h2 { font-size:15px; margin:0 0 4px; }
+  .meta { color:var(--muted); font-size:12px; margin-bottom:6px; }
+  .tag { display:inline-block; padding:0 6px; border-radius:10px; background:#eef2f7; margin:0 4px 2px 0; font-size:12px; cursor:pointer; }
+  .v { font-weight:600; text-transform:uppercase; font-size:11px; padding:1px 6px; border-radius:4px; background:#e7f0ff; color:#0b4fb3; }
+  .v.invalid { background:#fde8e8; color:#a01818; } .v.deferred, .v.wont_fix { background:#fff4e0; color:#8a5300; }
+  .v.upstream, .v.out_of_scope { background:#eaf7ee; color:#1c6b33; }
+  .guide { border-left:3px solid var(--accent); padding-left:8px; margin:6px 0; }
+  details summary { cursor:pointer; color:var(--accent); }
+  blockquote { margin:6px 0; padding-left:10px; border-left:3px solid var(--line); color:#444; }
+  a { color:var(--accent); } code { background:#f2f4f7; padding:0 3px; border-radius:3px; }
+  .label { font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Audit knowledge base: findings rejected by developers</h1>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search findings, settings, files, keywords..." autofocus>
+    <select id="component"><option value="">All components</option></select>
+    <select id="verdict"><option value="">All verdicts</option></select>
+    <select id="base"><option value="">All branches</option></select>
+  </div>
+</header>
+<main>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</main>
+<script>
+const DATA = /*DATA*/[];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const code = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const fill = (sel, vals) => [...new Set(vals)].sort().forEach(v => sel.add(new Option(v, v)));
+fill($("component"), DATA.flatMap(e => e.components || []));
+fill($("verdict"), DATA.map(e => e.verdict));
+fill($("base"), DATA.map(e => e.base));
+const hay = e => [e.title, e.finding, e.dev_reasoning, e.dev_quote, e.guidance, e.pr_title, e.pr, e.base,
+  ...(e.keywords||[]), ...(e.settings||[]), ...(e.paths||[]), ...(e.components||[])].join(" ").toLowerCase();
+DATA.forEach(e => e._h = hay(e));
+
+function render() {
+  const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const c = $("component").value, v = $("verdict").value, b = $("base").value;
+  const rows = DATA.filter(e => (!c || (e.components||[]).includes(c)) && (!v || e.verdict === v)
+    && (!b || e.base === b) && terms.every(t => e._h.includes(t)));
+  $("count").textContent = `${rows.length} of ${DATA.length} entries`;
+  $("list").innerHTML = rows.map(e => `
+    <div class="card">
+      <h2><span class="v ${esc(e.verdict)}">${esc(e.verdict)}</span> ${code(e.title)}</h2>
+      <div class="meta"><a href="https://github.com/Altinity/ClickHouse/pull/${e.pr}">PR #${e.pr}</a>
+        ${esc(e.pr_title)} · ${esc(e.base)} · raised by ${esc(e.auditor)} (${esc(e.finding_source)}),
+        answered by ${esc(e.responder)}${e.agreed ? "" : " · <b>still disputed</b>"}</div>
+      <div class="guide">${code(e.guidance)}</div>
+      <div>${(e.components||[]).map(t => `<span class="tag" data-c="${esc(t)}">${esc(t)}</span>`).join("")}
+        ${(e.settings||[]).map(t => `<span class="tag" data-q="${esc(t)}">${esc(t)}</span>`).join("")}</div>
+      <details><summary>Details</summary>
+        <p><span class="label">Finding:</span> ${code(e.finding)} <a href="${esc(e.finding_url)}">source</a></p>
+        <p><span class="label">Developer response:</span> ${code(e.dev_reasoning)} <a href="${esc(e.response_url)}">source</a></p>
+        ${e.dev_quote ? `<blockquote>${code(e.dev_quote)}</blockquote>` : ""}
+        ${(e.paths||[]).length ? `<p><span class="label">Files:</span> ${e.paths.map(p => `<code>${esc(p)}</code>`).join(", ")}</p>` : ""}
+        <p class="meta">id: <code>${esc(e.id)}</code></p>
+      </details>
+    </div>`).join("");
+}
+["q","component","verdict","base"].forEach(id => $(id).addEventListener("input", render));
+$("list").addEventListener("click", ev => {
+  const t = ev.target.closest(".tag"); if (!t) return;
+  if (t.dataset.c) $("component").value = t.dataset.c; else $("q").value = t.dataset.q;
+  render();
+});
+render();
+</script>
+</body>
+</html>
