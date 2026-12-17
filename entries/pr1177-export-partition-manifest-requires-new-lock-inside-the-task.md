@@ -3,9 +3,11 @@ id: "pr1177-export-partition-manifest-requires-new-lock-inside-the-task"
 pr: 1177
 pr_title: "Improvements to partition export"
 base: "antalya-25.8"
+pr_state: "closed"
 title: "Export partition manifest requires new lock_inside_the_task key"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1177#discussion_r2611461521"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1177#discussion_r2611494217"
+decided_at: "2025-12-11"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

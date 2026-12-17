@@ -3,9 +3,11 @@ id: "pr1912-scheduler-can-enqueue-an-export-for-a-task-killed-between-st"
 pr: 1912
 pr_title: "Replace the export partition local manifests lock by a multiversion container"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Scheduler can enqueue an export for a task killed between status check and enqueue"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: ["src/Storages/MergeTree/ExportPartitionTaskScheduler.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1912#discussion_r3481565027"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1912#discussion_r3481578138"
+decided_at: "2026-06-26"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

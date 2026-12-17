@@ -3,9 +3,11 @@ id: "pr1416-wide-part-forcing-triggered-by-non-physical-object-columns"
 pr: 1416
 pr_title: "MergeTreeData: force Wide part format when the table has deprecated Object columns"
 base: "releases/25.8.16"
+pr_state: "merged"
 title: "Wide-part forcing triggered by non-physical Object columns"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["merge-tree"]
 paths: ["src/Storages/MergeTree/MergeTreeData.cpp"]
 settings: ["write_marks_for_substreams_in_compact_parts"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1416#discussion_r2818560779"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1416#discussion_r2819121355"
+decided_at: "2026-02-17"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

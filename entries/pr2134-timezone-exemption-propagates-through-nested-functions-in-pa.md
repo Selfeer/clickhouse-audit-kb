@@ -3,9 +3,11 @@ id: "pr2134-timezone-exemption-propagates-through-nested-functions-in-pa"
 pr: 2134
 pr_title: "Export partition - check name and pos of columns in partition key."
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Timezone exemption propagates through nested functions in partition key"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["export-partition"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2134#discussion_r3729935020"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2134#discussion_r3735270823"
+decided_at: "2026-08-07"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

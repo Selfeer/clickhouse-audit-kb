@@ -3,9 +3,11 @@ id: "pr1428-upstream-credentials-cache-permission-staleness-issue-applie"
 pr: 1428
 pr_title: "25.8 Antalya backport of #90825: Add role-based access to Glue catalog"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Upstream credentials-cache permission staleness issue applied to Glue backport"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["datalake-catalog", "s3"]
 paths: []
 settings: ["aws_role_arn", "aws_role_session_name"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1428#issuecomment-3965058952"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1428#issuecomment-3965753017"
+decided_at: "2026-02-26"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

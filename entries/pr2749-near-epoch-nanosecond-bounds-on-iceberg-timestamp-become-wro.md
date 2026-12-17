@@ -3,9 +3,11 @@ id: "pr2749-near-epoch-nanosecond-bounds-on-iceberg-timestamp-become-wro"
 pr: 2749
 pr_title: "Fix alias error in distributed calls, simplification for nanoseconds in Iceberg"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Near-epoch nanosecond bounds on Iceberg timestamp become wrong constants"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergFieldParseHelpers.cpp"]
 settings: ["allow_experimental_iceberg_read_optimization"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2749#discussion_r4445394546"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2749#discussion_r4445563756"
+decided_at: "2026-11-02"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

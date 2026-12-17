@@ -3,9 +3,11 @@ id: "pr2351-parallel-re-deletes-do-not-span-shard-boundaries"
 pr: 2351
 pr_title: "CAS: parallel delete blobs"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Parallel re-deletes do not span shard boundaries"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["cas"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Gc/CasGc.cpp"]
 settings: ["cas_gc_shards", "cas_gc_redelete_concurrency", "cas_gc_redelete_min_batch_size"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2351#discussion_r3988763912"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2351#discussion_r3988836935"
+decided_at: "2026-09-11"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

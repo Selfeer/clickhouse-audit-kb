@@ -3,9 +3,11 @@ id: "pr1324-export-output-includes-alias-columns-not-in-destination-phys"
 pr: 1324
 pr_title: "Allow merge tree materialized / alias columns to be exported through part export"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Export output includes ALIAS columns not in destination physical schema"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["export-part", "s3"]
 paths: ["src/Storages/MergeTree/ExportPartTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1324#discussion_r2706370510"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1324#discussion_r2708312800"
+decided_at: "2026-01-20"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

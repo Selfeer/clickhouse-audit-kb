@@ -3,9 +3,11 @@ id: "pr1810-ttl-export-destination-validation-skipped-under-allow-suspic"
 pr: 1810
 pr_title: "Antalya-26.3 Added support for TTL EXPORT"
 base: "antalya-26.3"
+pr_state: "closed"
 title: "TTL EXPORT destination validation skipped under allow_suspicious_ttl_expressions"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["ttl", "export-partition", "merge-tree"]
 paths: ["src/Storages/TTLDescription.cpp"]
 settings: ["allow_suspicious_ttl_expressions"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1810#discussion_r3280007904"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1810#discussion_r3280052080"
+decided_at: "2026-05-21"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1546-iceberg-time-bounds-not-rescaled-to-microseconds"
 pr: 1546
 pr_title: "Support for 'time' type in Iceberg, reading only"
 base: "antalya-25.8"
+pr_state: "closed"
 title: "Iceberg time bounds not rescaled to microseconds"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1546#discussion_r2961500570"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1546#discussion_r3000477690"
+decided_at: "2026-03-27"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1405-list-objects-cache-key-not-scoped-to-credentials"
 pr: 1405
 pr_title: "Antalya 26.1 - Forward port of list objects cache #1040"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "List objects cache key not scoped to credentials"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["cache", "s3", "azure"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageSource.cpp", "src/Storages/Cache/ObjectStorageListObjectsCache.cpp"]
 settings: ["use_object_storage_list_objects_cache"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1405#discussion_r2807796913"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1405#discussion_r2810347894"
+decided_at: "2026-02-16"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

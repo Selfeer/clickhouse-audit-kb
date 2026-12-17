@@ -3,9 +3,11 @@ id: "pr2446-arrow-uuid-reader-lacks-buffer-length-check"
 pr: 2446
 pr_title: "Antalya 25.8 - Backport of #99521 Parquet UUID support"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Arrow UUID reader lacks buffer-length check"
 verdict: "upstream"
 agreed: true
+source_kind: "audit"
 components: ["parquet", "formats"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2446#issuecomment-5900819672"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2446#issuecomment-5901192271"
+decided_at: "2026-09-29"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

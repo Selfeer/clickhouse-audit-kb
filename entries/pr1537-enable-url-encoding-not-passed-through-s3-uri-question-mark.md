@@ -3,9 +3,11 @@ id: "pr1537-enable-url-encoding-not-passed-through-s3-uri-question-mark"
 pr: 1537
 pr_title: "Fix wrong path encoding"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "enable_url_encoding not passed through S3::URI question-mark reparse"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["s3", "azure", "iceberg"]
 paths: ["src/IO/S3/URI.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1537#discussion_r2951896244"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1537#discussion_r2952449149"
+decided_at: "2026-03-18"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

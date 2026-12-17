@@ -3,9 +3,11 @@ id: "pr1618-lost-ack-on-ephemeral-per-part-lock-causes-self-deadlock-unt"
 pr: 1618
 pr_title: "Export partition to apache iceberg"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Lost ACK on ephemeral per-part lock causes self-deadlock until session expiry"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "vzakaznikov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269318321"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269627054"
+decided_at: "2026-04-17"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

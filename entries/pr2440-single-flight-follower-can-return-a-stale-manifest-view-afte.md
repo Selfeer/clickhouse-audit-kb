@@ -3,9 +3,11 @@ id: "pr2440-single-flight-follower-can-return-a-stale-manifest-view-afte"
 pr: 2440
 pr_title: "CAS: answer directory probes inside a part from the part manifest, no LIST per part file"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Single-flight follower can return a stale manifest view after repoint"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["cas", "cache"]
 paths: ["src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/ContentAddressedMetadataStorage.cpp", "src/Disks/DiskObjectStorage/MetadataStorages/ContentAddressed/Parts/PartFolderAccess.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2440#issuecomment-5867885153"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2440#issuecomment-5907110482"
+decided_at: "2026-09-30"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

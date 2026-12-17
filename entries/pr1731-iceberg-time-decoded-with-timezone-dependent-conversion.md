@@ -3,9 +3,11 @@ id: "pr1731-iceberg-time-decoded-with-timezone-dependent-conversion"
 pr: 1731
 pr_title: "Support for 'time' type in Iceberg, read and write"
 base: "antalya-26.1"
+pr_state: "closed"
 title: "Iceberg TIME decoded with timezone-dependent conversion"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "parquet"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/SchemaProcessor.cpp"]
 settings: ["input_format_parquet_local_time_as_utc"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1731#discussion_r3190614315"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1731#discussion_r3194141991"
+decided_at: "2026-05-06"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1777-authentication-chain-stops-at-first-storage-that-finds-the-u"
 pr: 1777
 pr_title: "Antalya 26.3: address OAuth security audit"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Authentication chain stops at first storage that finds the user"
 verdict: "upstream"
 agreed: true
+source_kind: "audit"
 components: ["token-auth", "rbac"]
 paths: ["src/Access/IAccessStorage.cpp", "src/Access/MultipleAccessStorage.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1777#issuecomment-4510311808"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1777#issuecomment-4510554700"
+decided_at: "2026-05-21"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

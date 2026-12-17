@@ -3,9 +3,11 @@ id: "pr1579-removed-reserve-for-partitioned-result-vector-in-chunkpartit"
 pr: 1579
 pr_title: "Antalya 26.1 Backport of #96620 - Iceberg partitioing fix"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Removed reserve() for partitioned result vector in ChunkPartitioner"
 verdict: "upstream"
 agreed: true
+source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/ChunkPartitioner.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1579#issuecomment-4142756336"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1579#issuecomment-4142811904"
+decided_at: "2026-03-27"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

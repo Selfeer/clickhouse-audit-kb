@@ -3,9 +3,11 @@ id: "pr2548-force-replacement-allowed-while-the-old-export-task-is-commi"
 pr: 2548
 pr_title: "Antalya 26.8 - Forward port of #2290 - Plain merge tree partition export"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Force replacement allowed while the old export task is committing"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2548#issuecomment-6182280925"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2548#issuecomment-6191473685"
+decided_at: "2026-10-15"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

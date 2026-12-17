@@ -3,9 +3,11 @@ id: "pr2294-skip-policy-overwrites-existing-data-files-when-no-commit-ma"
 pr: 2294
 pr_title: "Partition export - fix incomplete data on multi file export after restart"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Skip policy overwrites existing data files when no commit marker exists"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["export-part", "export-partition", "s3"]
 paths: ["src/Storages/ObjectStorage/MultiFileStorageObjectStorageSink.cpp", "src/Core/Settings.cpp"]
 settings: ["export_merge_tree_part_file_already_exists_policy"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2294#discussion_r3896914333"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2294#issuecomment-5585109240"
+decided_at: "2026-09-08"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

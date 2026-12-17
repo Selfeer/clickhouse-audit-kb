@@ -3,9 +3,11 @@ id: "pr1229-export-partition-manifest-parsing-not-backward-compatible-wi"
 pr: 1229
 pr_title: "split large parquet files on part export, preserve entire settings object in part export"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Export partition manifest parsing not backward compatible with new fields"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1229#discussion_r2627300040"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1229#discussion_r2627308396"
+decided_at: "2025-12-17"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

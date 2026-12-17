@@ -3,9 +3,11 @@ id: "pr2228-removejoin-keeps-distinct-so-shards-deduplicate-raw-scan-row"
 pr: 2228
 pr_title: "Remove object_storage_cluster_join_mode=local"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "`removeJoin` keeps DISTINCT so shards deduplicate raw scan rows"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "distributed"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["object_storage_cluster_join_mode", "allow_experimental_analyzer"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2228#discussion_r4340052210"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2228#discussion_r4340151392"
+decided_at: "2026-10-21"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

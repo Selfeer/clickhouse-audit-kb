@@ -3,9 +3,11 @@ id: "pr1832-manifest-updater-keeps-polling-processed-parts-of-terminal-e"
 pr: 1832
 pr_title: "Add commit info to partition exports table"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Manifest updater keeps polling processed parts of terminal exports"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper", "system-tables"]
 paths: ["src/Storages/MergeTree/ExportPartitionManifestUpdatingTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1832#discussion_r3570550134"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1832#discussion_r3571148182"
+decided_at: "2026-07-13"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

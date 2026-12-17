@@ -3,9 +3,11 @@ id: "pr2881-insert-path-has-the-same-ambiguous-commit-cleanup-bug-as-com"
 pr: 2881
 pr_title: " Antalya 26.8: Fix bug in iceberg manifest compaction when the catalog update fails"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "INSERT path has the same ambiguous-commit cleanup bug as compaction"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "datalake-catalog"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/Compaction.cpp", "src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "arthurpassos"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2881#issuecomment-7131008891"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2881#issuecomment-7131008891"
+decided_at: "2026-11-24"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr2074-partition-proof-uses-name-based-column-lookup-while-export-c"
 pr: 2074
 pr_title: "Export partition - allow non matching partition expressions in case we can prove the destination expression does not split the data"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Partition proof uses name-based column lookup while export converts by position"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "iceberg", "hive-partitioning"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp", "src/Storages/MergeTree/ExportPartTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3661470164"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#discussion_r3668895151"
+decided_at: "2026-07-28"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

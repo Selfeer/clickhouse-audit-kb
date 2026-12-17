@@ -6,8 +6,9 @@ description: Check the audit knowledge base of findings that Altinity/ClickHouse
 # Audit knowledge base
 
 The repository [`Selfeer/clickhouse-audit-kb`](https://github.com/Selfeer/clickhouse-audit-kb)
-holds audit findings on `Altinity/ClickHouse` PRs that a developer rejected, with the
-developer's reasoning. Its purpose: do not re-raise a point that has already been
+holds decisions on `Altinity/ClickHouse` PRs that an auditor would otherwise report as
+defects: rejected audit findings, intended behavior, known limitations, out-of-scope and
+deferred items, each with the developer's reasoning. Its purpose: do not re-raise a point that has already been
 answered, and do not spend tokens re-deriving it. Browse it at
 <https://selfeer.github.io/clickhouse-audit-kb/>.
 
@@ -36,14 +37,22 @@ Adding entries needs a clone: `git clone https://github.com/Selfeer/clickhouse-a
 
 Do this once per audit, before writing the report, not per sentence.
 
-1. List the entries for the components the PR touches. Read only those sections of
+1. Write the draft report to a file and check it. Each finding (a `##`/`###` heading or a
+   `High:`/`Medium:`/`Low:` line) is matched against the knowledge base; `strong` matches
+   are usually the same claim, `possible` ones the same topic:
+
+   ```bash
+   python3 $KB check draft-report.md
+   ```
+
+2. List the entries for the components the PR touches. Read only those sections of
    `INDEX.md` (one line per entry, with the guidance sentence), not the whole
    file, or run:
 
    ```bash
    python3 $KB search --component export-partition --limit 200
    ```
-2. For each candidate finding, search by its specific terms: the setting, the file,
+3. For a finding you are unsure about, search by its specific terms: the setting, the file,
    the function, the behavior.
 
    ```bash
@@ -53,13 +62,13 @@ Do this once per audit, before writing the report, not per sentence.
    ```
 
    In a clone, plain `rg -i <term> entries` works too.
-3. When an entry matches:
+4. When an entry matches (read it with `show` first):
    - Same claim, and the code it relied on is unchanged: drop the finding.
    - Similar, but the new PR changes the premise the developer relied on: keep the
      finding, and cite the entry id and explain what changed.
    - `deferred`: check whether the follow-up landed. If it did not, mention it in one line
      as known and deferred, not as a new defect.
-4. In the report, add one line listing the entries that suppressed findings, so a
+5. In the report, add one line listing the entries that suppressed findings, so a
    reader can see they were considered.
 
 The knowledge base records developer opinions, not proofs. A rejection that only
@@ -73,7 +82,8 @@ schema below, and import it:
 
 ```bash
 python3 $KB import /tmp/new-entries.json
-python3 $KB build      # regenerates INDEX.md, index.json, site/index.html
+python3 $KB enrich     # fills decided_at and pr_state from GitHub
+python3 $KB build      # regenerates INDEX.md, index.json, llms.txt, site/index.html
 git add -A && git commit -m "Add rejected findings from PR #<n>" && git push
 ```
 
@@ -91,7 +101,10 @@ git add -A && git commit -m "Add rejected findings from PR #<n>" && git push
   "agreed": true,
   "guidance": "One imperative sentence for future auditors.",
   "components": ["object-storage-cluster"], "paths": ["src/..."],
-  "settings": ["..."], "keywords": ["..."]
+  "settings": ["..."], "keywords": ["..."],
+  "source_kind": "audit | review | commit | description | issue",
+  "followup": "URL of the follow-up PR or issue, or null",
+  "documented_in": "docs path or URL, or null"
 }
 ```
 
@@ -103,8 +116,10 @@ claim and no broader: name the setting, function, or behavior.
 
 ## Refreshing from GitHub
 
-`harvest` collects audit threads (from QA and AI reviewers) that have a human
-developer reply. It skips threads where every developer reply is already recorded.
+`harvest` collects four kinds of candidates: audit conversations (QA and AI reviewers)
+with a developer reply, inline review threads with a reply from someone other than the
+opener, commits that revert or state a decision, and PR-description lines about
+limitations, scope or follow-ups. It skips what is already recorded.
 With `--since`, it keeps only threads with a developer reply on or after that date.
 Use the date of the last refresh, because threads where the developer agreed are
 never recorded and would otherwise come back every time.
@@ -115,7 +130,8 @@ python3 $KB harvest --prs 2808,2912 --out /tmp/candidates.json
 ```
 
 Read the candidates, keep only findings the developer rejected (skip ones they fixed or
-agreed with), write entries as above, then import and build. The extraction rules
-used for the initial load are in `EXTRACTION.md`.
+agreed with), write entries as above, then import, enrich and build. The extraction
+rules are in `EXTRACTION.md` (comment threads) and `EXTRACTION-other-sources.md`
+(review threads, commits, descriptions, issues). Most candidates contain nothing; be strict.
 
 To change who counts as an auditor, edit `AUDITORS` in `kb.py`.

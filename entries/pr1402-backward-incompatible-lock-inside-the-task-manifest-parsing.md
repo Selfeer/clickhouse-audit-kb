@@ -3,9 +3,11 @@ id: "pr1402-backward-incompatible-lock-inside-the-task-manifest-parsing"
 pr: 1402
 pr_title: "Improvements to partition export"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Backward-incompatible lock_inside_the_task manifest parsing"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1402#issuecomment-4030786598"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1402#issuecomment-4030823846"
+decided_at: "2026-03-10"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

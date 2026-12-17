@@ -3,9 +3,11 @@ id: "pr2329-shared-v1-config-across-forwarded-user-identities"
 pr: 2329
 pr_title: "Antalya 26.6: Forward auth tokens to data lake catalogs"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Shared /v1/config across forwarded user identities"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["datalake-catalog", "token-auth", "oauth", "iceberg"]
 paths: ["src/Databases/DataLake/RestCatalog.cpp"]
 settings: ["oauth_forward_user_token"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2329#discussion_r4142663974"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2329#discussion_r4184070743"
+decided_at: "2026-10-05"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

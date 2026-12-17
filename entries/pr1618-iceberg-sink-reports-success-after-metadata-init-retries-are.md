@@ -3,9 +3,11 @@ id: "pr1618-iceberg-sink-reports-success-after-metadata-init-retries-are"
 pr: 1618
 pr_title: "Export partition to apache iceberg"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Iceberg sink reports success after metadata-init retries are exhausted"
 verdict: "out_of_scope"
 agreed: false
+source_kind: "audit"
 components: ["iceberg", "export-partition"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "vzakaznikov"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269318321"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4269627054"
+decided_at: "2026-04-17"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

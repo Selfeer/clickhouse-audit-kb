@@ -3,9 +3,11 @@ id: "pr1912-cleanup-poll-republishes-stale-pending-status-without-re-arm"
 pr: 1912
 pr_title: "Replace the export partition local manifests lock by a multiversion container"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Cleanup-poll republishes stale PENDING status without re-arming watch"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/MergeTree/ExportPartitionManifestUpdatingTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1912#discussion_r3468734080"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1912#discussion_r3468875423"
+decided_at: "2026-06-24"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

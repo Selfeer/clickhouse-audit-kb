@@ -3,9 +3,11 @@ id: "pr1991-file-meta-data-value-called-without-has-value-check"
 pr: 1991
 pr_title: "Fix Iceberg read optimization returning NULLs for stats-less manifests"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "`file_meta_data.value()` called without `has_value()` check"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "parquet"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageSource.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1991#discussion_r3503242269"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1991#discussion_r3503879945"
+decided_at: "2026-07-01"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

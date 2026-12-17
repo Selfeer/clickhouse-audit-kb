@@ -3,9 +3,11 @@ id: "pr1201-connectionlost-on-early-eof-breaks-skip-unavailable-shards"
 pr: 1201
 pr_title: "Fix segfault on unexpected node shutdown"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "ConnectionLost on early EOF breaks skip_unavailable_shards"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "distributed"]
 paths: ["src/QueryPipeline/RemoteQueryExecutorReadContext.cpp", "src/QueryPipeline/RemoteQueryExecutor.cpp"]
 settings: ["skip_unavailable_shards"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1201#discussion_r2603201481"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1201#discussion_r2603226412"
+decided_at: "2025-12-09"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr2305-ctas-from-unkeyed-s3-tables-table-throws-logical-error-canno"
 pr: 2305
 pr_title: "Native `CREATE TABLE` / `DROP TABLE` for DataLakeCatalog; optionally prune on `DROP`"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "CTAS from unkeyed S3 Tables table throws LOGICAL_ERROR 'Cannot set engine'"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["datalake-catalog", "iceberg"]
 paths: ["src/Databases/DataLake/DatabaseDataLake.cpp", "src/Interpreters/InterpreterCreateQuery.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2305#issuecomment-5999014441"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2305#issuecomment-6012939313"
+decided_at: "2026-10-06"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

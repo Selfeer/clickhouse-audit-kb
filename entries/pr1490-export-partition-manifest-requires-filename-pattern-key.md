@@ -3,9 +3,11 @@ id: "pr1490-export-partition-manifest-requires-filename-pattern-key"
 pr: 1490
 pr_title: "add setting to define filename pattern for part exports"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Export partition manifest requires filename_pattern key"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "export-part", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1490#discussion_r2905545136"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1490#discussion_r2906783060"
+decided_at: "2026-03-09"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

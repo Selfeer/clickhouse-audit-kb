@@ -3,9 +3,11 @@ id: "pr1330-export-partition-manifest-requires-query-id-key"
 pr: 1330
 pr_title: "Add query id to `system.part_log`, `system_exports` and `system.replicated_partition_exports`"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Export partition manifest requires query_id key"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper", "system-tables"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1330#discussion_r2717523641"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1330#discussion_r2717528402"
+decided_at: "2026-01-22"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

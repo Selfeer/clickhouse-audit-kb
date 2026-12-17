@@ -3,9 +3,11 @@ id: "pr2664-stale-group-mapped-profiles-kept-on-interserver-hops"
 pr: 2664
 pr_title: "Map OAuth groups to settings profiles; move the token auth docs to the Antalya section"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Stale group-mapped profiles kept on interserver hops"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["oauth", "token-auth", "distributed", "rbac"]
 paths: ["src/Access/TokenAccessStorage.cpp", "docs/en/antalya/oauth.md"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2664#discussion_r4370351275"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2664#discussion_r4370433472"
+decided_at: "2026-10-25"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

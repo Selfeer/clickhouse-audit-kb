@@ -3,9 +3,11 @@ id: "pr2074-export-partition-ignores-destination-default-columns-on-colu"
 pr: 2074
 pr_title: "Export partition - allow non matching partition expressions in case we can prove the destination expression does not split the data"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Export partition ignores destination `DEFAULT` columns on column count check"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "s3"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5116914903"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5195149800"
+decided_at: "2026-08-05"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

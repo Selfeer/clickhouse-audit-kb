@@ -3,9 +3,11 @@ id: "pr2074-iceberg-commit-permanently-fails-when-no-exported-part-remai"
 pr: 2074
 pr_title: "Export partition - allow non matching partition expressions in case we can prove the destination expression does not split the data"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Iceberg commit permanently fails when no exported part remains locally"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "iceberg", "replication"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: ["export_merge_tree_partition_task_timeout_seconds"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5192401247"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5356326000"
+decided_at: "2026-08-20"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1813-deferred-export-commit-outside-mutex-can-overwrite-killed-st"
 pr: 1813
 pr_title: "dont commit while holding the lock on cleanup thread"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Deferred export commit outside mutex can overwrite KILLED status"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: ["src/Storages/MergeTree/ExportPartitionManifestUpdatingTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1813#discussion_r3274081585"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1813#discussion_r3274100373"
+decided_at: "2026-05-20"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

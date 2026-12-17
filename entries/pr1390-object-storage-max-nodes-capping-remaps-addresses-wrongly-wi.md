@@ -3,9 +3,11 @@ id: "pr1390-object-storage-max-nodes-capping-remaps-addresses-wrongly-wi"
 pr: 1390
 pr_title: "26.1 Antalya port - Alternative syntax for cluster functions"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "object_storage_max_nodes capping remaps addresses wrongly with replicas"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "distributed"]
 paths: ["src/Interpreters/Cluster.cpp"]
 settings: ["object_storage_max_nodes"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1390#discussion_r2827587758"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1390#discussion_r2827728410"
+decided_at: "2026-02-19"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

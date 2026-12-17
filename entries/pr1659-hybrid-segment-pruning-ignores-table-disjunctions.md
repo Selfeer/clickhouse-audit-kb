@@ -3,9 +3,11 @@ id: "pr1659-hybrid-segment-pruning-ignores-table-disjunctions"
 pr: 1659
 pr_title: "Antalya 26.1 - Add ALTER TABLE MODIFY SETTING support for Hybrid watermarks "
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Hybrid segment pruning ignores _table disjunctions"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["distributed"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1659#issuecomment-4280950478"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1659#issuecomment-4295215211"
+decided_at: "2026-04-22"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

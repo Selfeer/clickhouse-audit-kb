@@ -3,9 +3,11 @@ id: "pr1168-join-mode-setting-used-in-a-test-that-has-no-join"
 pr: 1168
 pr_title: "Fix IN with Iceberg table"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Join-mode setting used in a test that has no JOIN"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "object-storage-cluster"]
 paths: ["tests/integration/test_database_iceberg/test.py"]
 settings: ["object_storage_cluster_join_mode"]
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1168#discussion_r2612328495"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1168#discussion_r2612360907"
+decided_at: "2025-12-11"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1527-send-external-tables-persists-across-queries-and-may-deref-n"
 pr: 1527
 pr_title: "Cluster Joins part 2  - global mode"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "send_external_tables persists across queries and may deref null planner_context"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "analyzer"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["object_storage_cluster_join_mode", "allow_experimental_analyzer"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1527#discussion_r2932250663"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1527#discussion_r2932422211"
+decided_at: "2026-03-13"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

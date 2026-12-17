@@ -3,9 +3,11 @@ id: "pr1320-export-task-does-not-revalidate-dropped-destination-table"
 pr: 1320
 pr_title: "Accept table function as destination for part export"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Export task does not revalidate dropped destination table"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-part", "s3"]
 paths: ["src/Storages/MergeTree/ExportPartTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1320#discussion_r2704529944"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1320#discussion_r2704704999"
+decided_at: "2026-01-19"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

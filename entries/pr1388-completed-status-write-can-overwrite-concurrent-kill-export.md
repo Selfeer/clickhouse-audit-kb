@@ -3,9 +3,11 @@ id: "pr1388-completed-status-write-can-overwrite-concurrent-kill-export"
 pr: 1388
 pr_title: "Antalya 26.1 - Forward port of export part and partition"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "COMPLETED status write can overwrite concurrent KILL EXPORT PARTITION"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1388#discussion_r2788206569"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1388#discussion_r2789952146"
+decided_at: "2026-02-10"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

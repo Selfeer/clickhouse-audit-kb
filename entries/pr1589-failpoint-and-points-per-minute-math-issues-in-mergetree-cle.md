@@ -3,9 +3,11 @@ id: "pr1589-failpoint-and-points-per-minute-math-issues-in-mergetree-cle"
 pr: 1589
 pr_title: "25.8 Stable backport of #91574: Add cleanup thread to MergeTree to avoid cleanup starvation"
 base: "stable-25.8"
+pr_state: "merged"
 title: "Failpoint and points-per-minute math issues in MergeTree cleanup thread backport"
 verdict: "upstream"
 agreed: true
+source_kind: "audit"
 components: ["merge-tree", "replication"]
 paths: ["src/Storages/StorageMergeTree.cpp", "src/Storages/MergeTree/IMergeTreeCleanupThread.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1589#issuecomment-4915166087"
 responder: "ilejn"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1589#issuecomment-4915311605"
+decided_at: "2026-07-08"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

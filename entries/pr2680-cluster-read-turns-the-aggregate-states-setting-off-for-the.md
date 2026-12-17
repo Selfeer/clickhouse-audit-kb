@@ -3,9 +3,11 @@ id: "pr2680-cluster-read-turns-the-aggregate-states-setting-off-for-the"
 pr: 2680
 pr_title: "Support aggregate function states in Parquet and Iceberg"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Cluster read turns the aggregate-states setting off for the whole query"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "aggregate-states", "object-storage-cluster", "settings"]
 paths: []
 settings: ["allow_aggregate_function_states_in_open_formats", "object_storage_cluster"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315252949"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7316995062"
+decided_at: "2026-12-01"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

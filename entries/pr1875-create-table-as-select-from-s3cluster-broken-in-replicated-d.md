@@ -3,9 +3,11 @@ id: "pr1875-create-table-as-select-from-s3cluster-broken-in-replicated-d"
 pr: 1875
 pr_title: "Backport of #104881 to 25.8: Use explicit flag for secondary on cluster queries"
 base: "stable-25.8"
+pr_state: "merged"
 title: "CREATE TABLE AS SELECT FROM s3Cluster broken in Replicated database"
 verdict: "upstream"
 agreed: true
+source_kind: "audit"
 components: ["distributed", "s3", "replication"]
 paths: ["src/Interpreters/DDLTask.cpp", "src/TableFunctions/TableFunctionObjectStorageCluster.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1875#issuecomment-4670949227"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1875#issuecomment-4672546757"
+decided_at: "2026-06-10"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

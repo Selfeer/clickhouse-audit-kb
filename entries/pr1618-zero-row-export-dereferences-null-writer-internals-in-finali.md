@@ -3,9 +3,11 @@ id: "pr1618-zero-row-export-dereferences-null-writer-internals-in-finali"
 pr: 1618
 pr_title: "Export partition to apache iceberg"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Zero-row export dereferences null writer internals in finalize"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["export-part", "export-partition", "iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp", "src/Storages/ObjectStorage/DataLakes/Iceberg/MultipleFileWriter.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4309679661"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4309746358"
+decided_at: "2026-04-24"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1841-iceberg-alter-does-not-retry-on-rest-catalog-commit-failure"
 pr: 1841
 pr_title: "Fixed iceberg alter table modify rename"
 base: "antalya-26.3"
+pr_state: "closed"
 title: "Iceberg ALTER does not retry on REST catalog commit failure"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "datalake-catalog", "alter"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/Mutations.cpp", "src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4623365008"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4754759918"
+decided_at: "2026-06-19"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

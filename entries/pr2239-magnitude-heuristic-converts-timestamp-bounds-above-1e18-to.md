@@ -3,9 +3,11 @@ id: "pr2239-magnitude-heuristic-converts-timestamp-bounds-above-1e18-to"
 pr: 2239
 pr_title: "Fix iceberg partition pruning by nanoseconds"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Magnitude heuristic converts timestamp bounds above 1e18 to nanoseconds"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergFieldParseHelpers.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2239#discussion_r3811305235"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2239#discussion_r3811560483"
+decided_at: "2026-08-19"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

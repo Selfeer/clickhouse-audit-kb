@@ -3,9 +3,11 @@ id: "pr2990-query-plan-merge-filters-merges-row-policy-filter-with-user"
 pr: 2990
 pr_title: "Row policies and stateless auth for swarm reads of object storage tables"
 base: "antalya-26.8"
+pr_state: "open"
 title: "query_plan_merge_filters merges row policy filter with user WHERE, throwIf leaks rows"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["swarm", "object-storage-cluster", "rbac", "analyzer"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["query_plan_merge_filters", "additional_table_filters"]
@@ -15,6 +17,9 @@ auditor: "copilot-pull-request-reviewer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4798737628"
 responder: "lizardoluis"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4798856649"
+decided_at: "2026-12-04"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

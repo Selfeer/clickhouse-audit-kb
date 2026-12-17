@@ -3,9 +3,11 @@ id: "pr1229-part-export-always-appends-numeric-suffix-to-file-name"
 pr: 1229
 pr_title: "split large parquet files on part export, preserve entire settings object in part export"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Part export always appends numeric suffix to file name"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["export-part", "s3", "parquet"]
 paths: ["src/Storages/ObjectStorage/MultiFileStorageObjectStorageSink.cpp"]
 settings: ["export_merge_tree_part_max_bytes_per_file", "export_merge_tree_part_max_rows_per_file", "export_merge_tree_part_file_already_exists_policy"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1229#discussion_r2620818367"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1229#discussion_r2620899372"
+decided_at: "2025-12-15"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

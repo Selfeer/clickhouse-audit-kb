@@ -3,9 +3,11 @@ id: "pr2573-config-defined-cas-disks-still-initialise-under-storage-poli"
 pr: 2573
 pr_title: "Create custom disks outside storage_policies_mutex"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Config-defined CAS disks still initialise under storage_policies_mutex"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["cas", "settings"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2573#issuecomment-6363142539"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2573#issuecomment-6624227849"
+decided_at: "2026-11-04"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

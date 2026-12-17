@@ -3,9 +3,11 @@ id: "pr1529-iceberg-truncate-leaves-orphaned-files-on-catalog-commit-fai"
 pr: 1529
 pr_title: "Feature: Support TRUNCATE TABLE for Iceberg engine"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Iceberg TRUNCATE leaves orphaned files on catalog commit failure"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "datalake-catalog"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergMetadata.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1529#issuecomment-4127047805"
 responder: "il9ue"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1529#issuecomment-4159226619"
+decided_at: "2026-03-31"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

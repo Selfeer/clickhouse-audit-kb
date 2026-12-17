@@ -3,9 +3,11 @@ id: "pr2808-probe-deadline-not-enforced-across-a-single-iterator-call"
 pr: 2808
 pr_title: "Select plain or swarm mode for cluster query"
 base: "antalya-26.8"
+pr_state: "open"
 title: "Probe deadline not enforced across a single iterator call"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "s3"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageCluster.cpp"]
 settings: ["object_storage_cluster_local_read_probe_ms", "object_storage_cluster_local_read_max_tasks"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2808#discussion_r4493975978"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2808#discussion_r4495823861"
+decided_at: "2026-11-06"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

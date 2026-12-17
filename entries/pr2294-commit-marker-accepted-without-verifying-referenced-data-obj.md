@@ -3,9 +3,11 @@ id: "pr2294-commit-marker-accepted-without-verifying-referenced-data-obj"
 pr: 2294
 pr_title: "Partition export - fix incomplete data on multi file export after restart"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Commit marker accepted without verifying referenced data objects exist"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["export-part", "export-partition", "s3"]
 paths: ["src/Storages/ObjectStorage/MultiFileStorageObjectStorageSink.cpp"]
 settings: ["export_merge_tree_part_file_already_exists_policy"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2294#discussion_r3896914329"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2294#discussion_r3917285985"
+decided_at: "2026-09-02"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

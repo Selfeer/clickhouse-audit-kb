@@ -3,9 +3,11 @@ id: "pr1198-thrift-max-message-size-not-applied-to-tcompactprotocol"
 pr: 1198
 pr_title: "Set max message size on parquet v3 reader"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Thrift max message size not applied to TCompactProtocol"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["parquet", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/ThriftUtil.cpp"]
 settings: ["input_format_parquet_use_native_reader_v3"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1198#discussion_r2599900570"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1198#discussion_r2603736970"
+decided_at: "2025-12-09"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

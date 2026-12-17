@@ -3,9 +3,11 @@ id: "pr2680-table-function-insert-of-states-succeeds-without-the-setting"
 pr: 2680
 pr_title: "Support aggregate function states in Parquet and Iceberg"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Table-function INSERT of states succeeds without the setting"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "aggregate-states", "settings"]
 paths: []
 settings: ["allow_aggregate_function_states_in_open_formats"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315121924"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315450399"
+decided_at: "2026-12-01"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1779-partition-values-are-not-cast-to-destination-types-on-export"
 pr: 1779
 pr_title: "Auto cast values on export part and partition just like insert select"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Partition values are not cast to destination types on export"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["export-part", "export-partition", "iceberg"]
 paths: ["src/Storages/MergeTree/ExportPartTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1779#discussion_r3420114370"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1779#discussion_r3422559221"
+decided_at: "2026-06-16"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

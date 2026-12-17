@@ -3,9 +3,11 @@ id: "pr1490-manifest-parse-fails-on-legacy-metadata-json-without-filenam"
 pr: 1490
 pr_title: "add setting to define filename pattern for part exports"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Manifest parse fails on legacy metadata.json without filename_pattern"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: ["src/Storages/ExportReplicatedMergeTreePartitionManifest.h", "src/Storages/StorageReplicatedMergeTree.cpp", "src/Storages/MergeTree/ExportPartitionManifestUpdatingTask.cpp"]
 settings: ["export_merge_tree_part_filename_pattern"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1490#issuecomment-4031682060"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1490#issuecomment-4032004721"
+decided_at: "2026-03-10"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

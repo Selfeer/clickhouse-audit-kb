@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 kb.py build
           mkdir -p _site
-          cp site/index.html index.json INDEX.md _site/
+          cp site/index.html index.json INDEX.md llms.txt _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

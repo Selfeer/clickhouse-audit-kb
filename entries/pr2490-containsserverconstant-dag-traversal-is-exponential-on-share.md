@@ -3,9 +3,11 @@ id: "pr2490-containsserverconstant-dag-traversal-is-exponential-on-share"
 pr: 2490
 pr_title: "Fix GROUP BY server constants over s3Cluster and object_storage_cluster"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "containsServerConstant DAG traversal is exponential on shared nodes"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["analyzer", "object-storage-cluster", "s3"]
 paths: ["src/Interpreters/ExpressionAnalyzer.cpp"]
 settings: ["max_expanded_ast_elements", "enable_analyzer"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2490#discussion_r4197754462"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2490#discussion_r4231998622"
+decided_at: "2026-10-09"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

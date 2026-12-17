@@ -3,9 +3,11 @@ id: "pr1847-ephemeral-commit-lock-child-would-block-removal-of-export-en"
 pr: 1847
 pr_title: "Export partition - Introduce commit lock"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Ephemeral commit_lock child would block removal of export entry"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper", "replication"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "il9ue"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1847#issuecomment-4581125520"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1847#issuecomment-4583112866"
+decided_at: "2026-05-30"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

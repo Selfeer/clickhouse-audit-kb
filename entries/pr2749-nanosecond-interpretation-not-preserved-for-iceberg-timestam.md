@@ -3,9 +3,11 @@ id: "pr2749-nanosecond-interpretation-not-preserved-for-iceberg-timestam"
 pr: 2749
 pr_title: "Fix alias error in distributed calls, simplification for nanoseconds in Iceberg"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Nanosecond interpretation not preserved for Iceberg timestamp bounds below 1e16"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergFieldParseHelpers.cpp"]
 settings: ["use_iceberg_partition_pruning"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2749#discussion_r4445394567"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2749#discussion_r4445626223"
+decided_at: "2026-11-02"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr2489-legacy-json-retry-command-not-decoded-during-rolling-upgrade"
 pr: 2489
 pr_title: "Use Antalya protocol for `lock_object_storage_task_distribution_ms` instead of JSON"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Legacy JSON retry command not decoded during rolling upgrade"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["swarm", "object-storage-cluster"]
 paths: ["src/Disks/DiskObjectStorage/ObjectStorages/IObjectStorage.h"]
 settings: ["lock_object_storage_task_distribution_ms"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2489#discussion_r4194386758"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2489#discussion_r4195059046"
+decided_at: "2026-10-06"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

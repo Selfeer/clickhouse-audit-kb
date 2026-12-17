@@ -3,9 +3,11 @@ id: "pr2508-encrypted-disk-over-cas-takes-whole-object-native-copy-on-ba"
 pr: 2508
 pr_title: "Antalya 26.8 BACKUP of CAS tables to S3 on the same endpoint"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Encrypted disk over CAS takes whole-object native copy on BACKUP"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["cas", "backup", "s3"]
 paths: ["src/Backups/BackupIO_S3.cpp", "src/Disks/IDisk.h", "src/Disks/DiskEncrypted.h"]
 settings: ["decrypt_files_from_encrypted_disks"]
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2508#issuecomment-6606169268"
 responder: "k-morozov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2508#issuecomment-6629527936"
+decided_at: "2026-11-04"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr2680-256-bit-integers-written-as-decimal-cannot-be-read-back-with"
 pr: 2680
 pr_title: "Support aggregate function states in Parquet and Iceberg"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "256-bit integers written as DECIMAL cannot be read back with annotations"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["parquet", "aggregate-states", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/PrepareForWrite.cpp"]
 settings: ["output_format_parquet_wide_integer_as_decimal"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4731526947"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4737189302"
+decided_at: "2026-11-30"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr2680-refused-parquet-write-via-file-leaves-an-empty-file"
 pr: 2680
 pr_title: "Support aggregate function states in Parquet and Iceberg"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Refused Parquet write via file() leaves an empty file"
 verdict: "upstream"
 agreed: true
+source_kind: "audit"
 components: ["parquet", "formats", "aggregate-states"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315121924"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#issuecomment-7315450399"
+decided_at: "2026-12-01"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

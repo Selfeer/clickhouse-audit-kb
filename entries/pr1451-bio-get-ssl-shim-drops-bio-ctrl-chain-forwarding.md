@@ -3,9 +3,11 @@ id: "pr1451-bio-get-ssl-shim-drops-bio-ctrl-chain-forwarding"
 pr: 1451
 pr_title: "25.3.8-fips: openssl-cmake: shim fixes for MongoDB"
 base: "releases/25.3.8-fips"
+pr_state: "merged"
 title: "BIO_get_ssl shim drops BIO_ctrl chain forwarding"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["build", "fips"]
 paths: ["contrib/openssl-cmake/include/evp_API_shim.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1451#discussion_r2863514169"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1451#discussion_r2863544995"
+decided_at: "2026-02-27"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

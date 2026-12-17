@@ -3,9 +3,11 @@ id: "pr3069-overridden-write-data-path-containing-the-table-root-drops-k"
 pr: 3069
 pr_title: "Export partition write the correct path form in Iceberg metadata files"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Overridden write.data.path containing the table root drops key prefix"
 verdict: "upstream"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "export-partition", "s3"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergWrites.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/3069#discussion_r4913087746"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/3069#discussion_r4917682624"
+decided_at: "2026-12-14"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1646-join-rewrite-always-uses-left-table-expression"
 pr: 1646
 pr_title: "26.3 Antalya port - fixes for s3Cluster distributed calls"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Join rewrite always uses left table expression"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["object_storage_cluster_join_mode"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1646#discussion_r3080652916"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1646#discussion_r3081377428"
+decided_at: "2026-04-14"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

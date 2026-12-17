@@ -3,9 +3,11 @@ id: "pr2290-persist-then-apply-kills-a-completed-export-when-the-local-w"
 pr: 2290
 pr_title: "Plain merge tree partition exports"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Persist-then-apply kills a completed export when the local write fails"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "merge-tree"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "mkmkme"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2290#issuecomment-5664302321"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2290#issuecomment-5664302321"
+decided_at: "2026-09-14"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

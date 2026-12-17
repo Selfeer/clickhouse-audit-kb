@@ -3,9 +3,11 @@ id: "pr2074-forced-re-export-removes-existing-export-znode-before-valida"
 pr: 2074
 pr_title: "Export partition - allow non matching partition expressions in case we can prove the destination expression does not split the data"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Forced re-export removes existing export znode before validation"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "replication", "keeper"]
 paths: ["src/Storages/StorageReplicatedMergeTree.cpp"]
 settings: ["export_merge_tree_partition_force_export"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5409803412"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2074#issuecomment-5410005449"
+decided_at: "2026-08-25"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr1788-alias-column-expression-cannot-throw-in-hybridsegmentpruner"
 pr: 1788
 pr_title: "Antalya 26.3 Hybrid: added support for segment pruning"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "ALIAS column expression cannot throw in HybridSegmentPruner constructor"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["distributed", "hybrid"]
 paths: ["src/Storages/StorageDistributed.cpp", "src/Storages/HybridSegmentPruner.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1788#issuecomment-4460122631"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1788#issuecomment-4460368527"
+decided_at: "2026-05-15"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

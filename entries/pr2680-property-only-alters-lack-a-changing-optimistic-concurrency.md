@@ -3,9 +3,11 @@ id: "pr2680-property-only-alters-lack-a-changing-optimistic-concurrency"
 pr: 2680
 pr_title: "Support aggregate function states in Parquet and Iceberg"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Property-only ALTERs lack a changing optimistic-concurrency token"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "datalake-catalog", "aggregate-states", "alter"]
 paths: ["src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4695923923"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4697146103"
+decided_at: "2026-11-25"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

@@ -3,9 +3,11 @@ id: "pr2570-leader-keeps-an-empty-slot-per-retired-namespace-name"
 pr: 2570
 pr_title: "CAS: refuse to republish a namespace life retired during a cold admission"
 base: "antalya-26.6"
+pr_state: "closed"
 title: "Leader keeps an empty slot per retired namespace name"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["cas"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2570#issuecomment-6363072159"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2570#issuecomment-6624226727"
+decided_at: "2026-11-04"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

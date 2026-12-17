@@ -3,9 +3,11 @@ id: "pr1730-missing-last-exception-parent-node-for-legacy-in-flight-expo"
 pr: 1730
 pr_title: "improve observability over exceptions"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "Missing last_exception parent node for legacy in-flight exports"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1730#discussion_r3185290598"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1730#discussion_r3252547726"
+decided_at: "2026-05-16"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

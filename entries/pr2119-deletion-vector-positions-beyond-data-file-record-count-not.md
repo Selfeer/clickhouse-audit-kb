@@ -3,9 +3,11 @@ id: "pr2119-deletion-vector-positions-beyond-data-file-record-count-not"
 pr: 2119
 pr_title: "Iceberg deletion vector support"
 base: "antalya-26.6"
+pr_state: "closed"
 title: "Deletion vector positions beyond data file record_count not rejected"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["iceberg"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergDeletionVector.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672389835"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672495959"
+decided_at: "2026-07-29"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

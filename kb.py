@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Knowledge base of audit findings that developers rejected on Altinity/ClickHouse PRs.
+"""Knowledge base of decisions on Altinity/ClickHouse PRs that an auditor would otherwise
+report as defects: rejected audit findings, intended behavior, known limitations,
+out-of-scope and deferred items.
 
 Each entry is one Markdown file in entries/ with a JSON-valued YAML frontmatter.
 
-    kb.py search <terms...> [--path P] [--component C] [--setting S] [--pr N] [--limit N] [--full]
+    kb.py search <terms...> [--path P] [--component C] [--setting S] [--pr N] [--verdict V] [--limit N] [--full]
+    kb.py check <report.md|->        match each finding of a draft audit report against the knowledge base
     kb.py show <id-or-pr>
-    kb.py import <entries.json>...    write entries from a JSON array (see SCHEMA)
-    kb.py build                       regenerate INDEX.md, index.json and site/index.html
+    kb.py stats
+    kb.py import <entries.json>...   write entries from a JSON array (schema in the audit-kb skill)
+    kb.py enrich [--lookup F]        fill decided_at and pr_state from GitHub for entries missing them
+    kb.py build                      regenerate INDEX.md, index.json, llms.txt and site/index.html
     kb.py harvest [--since YYYY-MM-DD] [--prs N,N] [--out candidates.json]
-                                      collect audit threads with developer replies, for an
-                                      agent to turn into entries
+                                     collect audit threads with developer replies, for an
+                                     agent to turn into entries
+
+Without an entries/ directory next to the script, read-only commands use the published index.json.
 """
 import argparse, datetime, glob, json, math, os, re, subprocess, sys
 from collections import Counter
@@ -18,16 +25,33 @@ ROOT = os.environ.get("AUDIT_KB") or os.path.dirname(os.path.abspath(
     __file__ if os.path.exists(__file__) else "."))
 ENTRIES = os.path.join(ROOT, "entries")
 REMOTE_INDEX = os.environ.get("AUDIT_KB_INDEX") or "https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/index.json"
+SITE_URL = "https://selfeer.github.io/clickhouse-audit-kb/"
 REPO = "Altinity/ClickHouse"
 
-FIELDS = ["id", "pr", "pr_title", "base", "title", "verdict", "agreed", "components", "paths",
-          "settings", "keywords", "finding_source", "auditor", "finding_url", "responder",
-          "response_url", "added"]
+FIELDS = ["id", "pr", "pr_title", "base", "pr_state", "title", "verdict", "agreed", "source_kind",
+          "components", "paths", "settings", "keywords", "finding_source", "auditor", "finding_url",
+          "responder", "response_url", "decided_at", "followup", "documented_in", "added"]
 BODY = [("finding", "Finding"), ("dev_reasoning", "Developer response"),
         ("dev_quote", "Quote"), ("guidance", "Guidance for auditors")]
-VERDICTS = ["expected", "invalid", "upstream", "out_of_scope", "wont_fix", "deferred"]
+VERDICTS = {
+    "expected": "Intended behavior, by design.",
+    "invalid": "The finding was wrong: misread code, impossible scenario, or incorrect comparison.",
+    "upstream": "Behavior inherited from upstream ClickHouse; not changed by this fork or PR.",
+    "out_of_scope": "Real, but belongs to another feature or PR.",
+    "wont_fix": "Acknowledged and deliberately not fixed (rare, costly, or an accepted trade-off).",
+    "deferred": "Acknowledged; fix postponed to a follow-up. Check whether it has landed.",
+}
+SOURCE_KINDS = {
+    "audit": "Finding posted by a QA engineer or an AI reviewer, answered by a developer.",
+    "review": "Concern raised by a human code reviewer, declined or postponed by the author.",
+    "commit": "Decision recorded in a commit message or a deliberate revert.",
+    "description": "Limitation or design choice stated in the PR description.",
+    "issue": "Issue closed as not planned or answered as expected behavior.",
+}
 WEIGHTS = {"title": 3, "guidance": 3, "keywords": 3, "settings": 3, "paths": 2, "components": 2,
            "finding": 1.5, "dev_reasoning": 1, "dev_quote": 1, "pr_title": 1}
+STOP = set("a an and are as at be but by can do does for from has have if in into is it its not of on or "
+           "so that the then there this to was were when which while will with without".split())
 
 
 # ---------------------------------------------------------------- storage
@@ -38,7 +62,6 @@ def slug(s, n=60):
 
 
 def write_entry(e):
-    e.setdefault("id", f"pr{e['pr']}-{slug(e['title'])}")
     lines = ["---"] + [f"{k}: {json.dumps(e.get(k), ensure_ascii=False)}" for k in FIELDS] + ["---", ""]
     lines.append(f"# PR #{e['pr']}: {e['title']}\n")
     for k, h in BODY:
@@ -48,52 +71,73 @@ def write_entry(e):
         if k == "dev_quote":
             v = "\n".join("> " + l for l in v.splitlines())
         lines += [f"## {h}\n", v, ""]
-    path = os.path.join(ENTRIES, e["id"] + ".md")
-    with open(path, "w") as f:
+    with open(os.path.join(ENTRIES, e["id"] + ".md"), "w") as f:
         f.write("\n".join(lines))
-    return path
 
 
 def read_entry(path):
-    text = open(path).read()
-    _, fm, body = text.split("---\n", 2)
+    _, fm, body = open(path).read().split("---\n", 2)
     e = {}
     for line in fm.splitlines():
         k, _, v = line.partition(": ")
         e[k] = json.loads(v)
-    sections = re.split(r"^## (.+)\n", body, flags=re.M)
     names = {h: k for k, h in BODY}
+    sections = re.split(r"^## (.+)\n", body, flags=re.M)
     for h, content in zip(sections[1::2], sections[2::2]):
         content = content.strip()
         if names.get(h) == "dev_quote":
-            content = "\n".join(l[2:] if l.startswith("> ") else l for l in content.splitlines())
+            content = "\n".join(l[2:] if l.startswith("> ") else l.lstrip(">") for l in content.splitlines())
         e[names.get(h, h)] = content
     return e
 
 
+def local():
+    return os.path.isdir(ENTRIES)
+
+
 def load():
-    if os.path.isdir(ENTRIES):
+    if local():
         return [read_entry(p) for p in sorted(glob.glob(os.path.join(ENTRIES, "*.md")))]
     import urllib.request
     with urllib.request.urlopen(REMOTE_INDEX, timeout=30) as r:
         return json.load(r)
 
 
-def render(e):
-    path = os.path.join(ENTRIES, e["id"] + ".md")
-    if os.path.exists(path):
-        return open(path).read()
+def render(e, related=None):
     out = [f"# PR #{e['pr']}: {e['title']}", "",
-           f"{e['verdict']} | {e['base']} | {', '.join(e.get('components', []))}",
-           f"finding: {e['finding_url']}", f"response: {e['response_url']}", ""]
+           f"{e['verdict']} | {e.get('source_kind', 'audit')} | {e['base']} | PR {e.get('pr_state') or '?'}"
+           f" | decided {e.get('decided_at') or '?'} | {', '.join(e.get('components', []))}",
+           f"finding: {e['finding_url']}", f"response: {e['response_url']}"]
+    for k in ("followup", "documented_in"):
+        if e.get(k):
+            out.append(f"{k}: {e[k]}")
+    if e.get("paths"):
+        out.append("files: " + ", ".join(e["paths"]))
+    if e.get("settings"):
+        out.append("settings: " + ", ".join(e["settings"]))
+    out.append("")
     out += [f"## {h}\n\n{e[k]}\n" for k, h in BODY if e.get(k)]
+    if related:
+        out.append("## Related\n\n" + "\n".join(f"- `{r}`" for r in related) + "\n")
     return "\n".join(out)
 
 
-# ---------------------------------------------------------------- search
+def brief(e):
+    extra = []
+    if e.get("settings"):
+        extra.append("settings: " + ", ".join(e["settings"]))
+    if e.get("decided_at"):
+        extra.append("decided " + e["decided_at"])
+    return (f"[{e['id']}] PR #{e['pr']} ({e['base']}) {e['verdict']}: {e['title']}\n"
+            f"  guidance: {e.get('guidance', '')}\n"
+            f"  components: {', '.join(e.get('components', []))}" + "".join(" | " + x for x in extra)
+            + f"\n  source: {e['finding_url']}" + (f" -> {e['response_url']}" if e['response_url'] != e['finding_url'] else ""))
+
+
+# ---------------------------------------------------------------- scoring
 
 def tokens(s):
-    return re.findall(r"[a-z0-9_]+", s.lower())
+    return [t for t in re.findall(r"[a-z0-9_]+", s.lower()) if t not in STOP and len(t) > 1]
 
 
 def field_text(e, k):
@@ -101,10 +145,38 @@ def field_text(e, k):
     return " ".join(v) if isinstance(v, list) else str(v or "")
 
 
-def search(entries, terms, path=None, component=None, setting=None, pr=None):
-    res = []
+def doc_vector(e, df, n):
+    tf = Counter()
+    for k, w in WEIGHTS.items():
+        for t in tokens(field_text(e, k)):
+            tf[t] += w
+    vec = {t: (1 + math.log(c)) * math.log(1 + n / (1 + df[t])) for t, c in tf.items()}
+    norm = math.sqrt(sum(v * v for v in vec.values())) or 1
+    return {t: v / norm for t, v in vec.items()}
+
+
+def query_vector(text, df, n):
+    tf = Counter(tokens(text))
+    vec = {t: (1 + math.log(c)) * math.log(1 + n / (1 + df[t])) for t, c in tf.items() if df[t]}
+    norm = math.sqrt(sum(v * v for v in vec.values())) or 1
+    return {t: v / norm for t, v in vec.items()}
+
+
+def cosine(a, b):
+    if len(a) > len(b):
+        a, b = b, a
+    return sum(v * b.get(t, 0) for t, v in a.items())
+
+
+def doc_freq(entries):
+    return Counter(t for e in entries for t in set(tokens(" ".join(field_text(e, k) for k in WEIGHTS))))
+
+
+def filtered(entries, path=None, component=None, setting=None, pr=None, verdict=None):
     for e in entries:
         if pr and e["pr"] != pr:
+            continue
+        if verdict and e["verdict"] != verdict:
             continue
         if component and component not in e.get("components", []):
             continue
@@ -112,12 +184,16 @@ def search(entries, terms, path=None, component=None, setting=None, pr=None):
             continue
         if path and not any(path in p or os.path.basename(p) in path for p in e.get("paths", [])):
             continue
-        res.append(e)
-    q = [t for t in tokens(" ".join(terms))]
+        yield e
+
+
+def search(entries, terms, **flt):
+    res = list(filtered(entries, **flt))
+    q = tokens(" ".join(terms))
     if not q:
-        return [(0, e) for e in res]
-    df = Counter(t for e in entries for t in set(tokens(" ".join(field_text(e, k) for k in WEIGHTS))))
-    n = len(entries)
+        return [(0, e) for e in sorted(res, key=lambda e: e.get("decided_at") or "", reverse=True)]
+    df, n = doc_freq(entries), len(entries)
+    phrase = " ".join(terms).lower()
     scored = []
     for e in res:
         score = 0.0
@@ -126,7 +202,6 @@ def search(entries, terms, path=None, component=None, setting=None, pr=None):
             for t in q:
                 if tf[t]:
                     score += w * (1 + math.log(tf[t])) * math.log(1 + n / (1 + df[t]))
-        phrase = " ".join(terms).lower()
         if len(terms) > 1 and phrase in " ".join(field_text(e, k) for k in WEIGHTS).lower():
             score *= 1.5
         if score:
@@ -134,19 +209,66 @@ def search(entries, terms, path=None, component=None, setting=None, pr=None):
     return sorted(scored, key=lambda x: -x[0])
 
 
-def brief(e):
-    return (f"[{e['id']}] PR #{e['pr']} ({e['base']}) {e['verdict']}: {e['title']}\n"
-            f"  guidance: {e.get('guidance', '')}\n"
-            f"  components: {', '.join(e.get('components', []))}"
-            + (f" | settings: {', '.join(e['settings'])}" if e.get("settings") else "")
-            + f"\n  source: {e['finding_url']} -> {e['response_url']}")
+def related_map(entries, k=3, threshold=0.22):
+    df, n = doc_freq(entries), len(entries)
+    vecs = [doc_vector(e, df, n) for e in entries]
+    rel = {}
+    for i, e in enumerate(entries):
+        sims = sorted(((cosine(vecs[i], vecs[j]), entries[j]["id"]) for j in range(len(entries)) if j != i),
+                      reverse=True)
+        rel[e["id"]] = [rid for s, rid in sims[:k] if s >= threshold]
+    return rel
+
+
+# ---------------------------------------------------------------- check
+
+FINDING_STARTS = [
+    re.compile(r"^\s*(?:#{2,4}\s+\S|[-*]?\s*\**\s*(?:Critical|High|Medium|Low)\b\s*[:\-\u2014*])", re.M),
+    re.compile(r"^\s*\d+\.\s+\*\*", re.M),
+]
+
+
+def split_findings(text):
+    for rx in FINDING_STARTS:
+        starts = [m.start() for m in rx.finditer(text)]
+        if starts:
+            chunks = [text[a:b] for a, b in zip(starts, starts[1:] + [len(text)])]
+            return [c for c in chunks if len(tokens(c)) >= 5]
+    return [p for p in re.split(r"\n\s*\n", text) if len(tokens(p)) >= 5]
+
+
+def check(entries, text, threshold, limit):
+    df, n = doc_freq(entries), len(entries)
+    vecs = {e["id"]: doc_vector(e, df, n) for e in entries}
+    byid = {e["id"]: e for e in entries}
+    found = 0
+    for chunk in split_findings(text):
+        q = query_vector(chunk, df, n)
+        hits = sorted(((cosine(q, v), i) for i, v in vecs.items()), reverse=True)
+        hits = [(s, i) for s, i in hits[:limit] if s >= threshold]
+        head = chunk.strip().splitlines()[0][:110]
+        print(f"### {head}")
+        if not hits:
+            print("  no known decision matches\n")
+            continue
+        found += 1
+        for s, i in hits:
+            e = byid[i]
+            tier = "strong  " if s >= 0.4 else "possible"
+            print(f"  {tier} {s:.2f} [{i}] {e['verdict']}: {e['title']}\n       guidance: {e.get('guidance', '')}")
+        print()
+    print(f"{found} finding(s) with possible matches. Read the entries (kb.py show <id>) before dropping anything:"
+          " a match means the same topic, not necessarily the same claim.")
 
 
 # ---------------------------------------------------------------- build
 
 def build():
     entries = load()
-    entries.sort(key=lambda e: (-e["pr"], e["id"]))
+    entries.sort(key=lambda e: (-(int(e["pr"]) if str(e["pr"]).isdigit() else 0), e["id"]))
+    rel = related_map(entries)
+    for e in entries:
+        e["related"] = rel[e["id"]]
     with open(os.path.join(ROOT, "index.json"), "w") as f:
         json.dump(entries, f, ensure_ascii=False, indent=1)
 
@@ -155,9 +277,11 @@ def build():
         for c in e.get("components") or ["other"]:
             by_comp.setdefault(c, []).append(e)
     out = ["# Audit knowledge base: index", "",
-           f"{len(entries)} rejected audit findings from {len({e['pr'] for e in entries})} PRs "
-           "in Altinity/ClickHouse. Generated by `kb.py build`; do not edit by hand.", "",
-           "One line per entry: `id` | verdict | guidance. Entries appear under each of their components.", ""]
+           f"{len(entries)} decisions from {len({e['pr'] for e in entries})} PRs/issues in Altinity/ClickHouse. "
+           "Generated by `kb.py build`; do not edit by hand.", "",
+           "One line per entry: `id` | verdict | guidance. Entries appear under each of their components.",
+           "Read only the sections you need; `kb.py show <id>` prints a whole entry.", "",
+           "Components: " + ", ".join(f"[{c}](#{c}) ({len(v)})" for c, v in sorted(by_comp.items())), ""]
     for c in sorted(by_comp):
         out += [f"## {c}", ""]
         for e in by_comp[c]:
@@ -166,11 +290,107 @@ def build():
     with open(os.path.join(ROOT, "INDEX.md"), "w") as f:
         f.write("\n".join(out))
 
+    with open(os.path.join(ROOT, "llms.txt"), "w") as f:
+        f.write(LLMS_TXT.format(n=len(entries), site=SITE_URL,
+                                components=", ".join(f"{c} ({len(v)})" for c, v in sorted(by_comp.items())),
+                                verdicts="\n".join(f"- `{k}`: {v}" for k, v in VERDICTS.items())))
+
+    meta = {"verdicts": VERDICTS, "source_kinds": SOURCE_KINDS, "built": str(datetime.date.today())}
     tpl = open(os.path.join(ROOT, "site", "template.html")).read()
-    data = json.dumps(entries, ensure_ascii=False).replace("</", "<\\/")
+    blob = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
     with open(os.path.join(ROOT, "site", "index.html"), "w") as f:
-        f.write(tpl.replace("/*DATA*/[]", data))
+        f.write(tpl.replace("/*DATA*/[]", blob(entries)).replace("/*META*/{}", blob(meta)))
     print(f"built {len(entries)} entries", file=sys.stderr)
+
+
+LLMS_TXT = """# ClickHouse audit knowledge base
+
+> {n} decisions on Altinity/ClickHouse pull requests that an auditor would otherwise report
+> as defects: rejected audit findings, intended behavior, known limitations, out-of-scope
+> and deferred items. Check here before reporting a finding on an Altinity/ClickHouse PR.
+
+## Files
+
+- [INDEX.md]({site}INDEX.md): one line per entry (id, verdict, guidance), grouped by component. Read only the sections you need.
+- [index.json]({site}index.json): every entry with all fields, including finding, dev_reasoning, dev_quote, guidance, paths, settings, links and related ids.
+- [kb.py](https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py): search tool, Python standard library only. Without a clone it reads index.json.
+
+## Usage
+
+    curl -fsSL https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py -o /tmp/kb.py
+    python3 /tmp/kb.py search <terms> [--component C] [--setting S] [--path FILE]
+    python3 /tmp/kb.py check report.md      # match each finding of a draft report
+    python3 /tmp/kb.py show <id-or-PR>
+
+A match means the same topic, not necessarily the same claim. Drop a finding only when the
+claim and the code the developer relied on are unchanged.
+
+## Verdicts
+
+{verdicts}
+
+## Components
+
+{components}
+"""
+
+
+# ---------------------------------------------------------------- enrich
+
+def gh(*args):
+    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
+
+
+def gh_json(path):
+    try:
+        return json.loads(gh("api", path))
+    except subprocess.CalledProcessError:
+        return {}
+
+
+def date_of(url, lookup):
+    if url in lookup:
+        return lookup[url]
+    m = re.search(r"/(pull|issues)/(\d+)(?:#(issuecomment|discussion_r|pullrequestreview)-?(\d+)|/commits/([0-9a-f]+))?$", url)
+    if not m:
+        return None
+    kind, num, frag, fid, sha = m.groups()
+    if frag == "issuecomment":
+        d = gh_json(f"repos/{REPO}/issues/comments/{fid}").get("created_at")
+    elif frag == "discussion_r":
+        d = gh_json(f"repos/{REPO}/pulls/comments/{fid}").get("created_at")
+    elif frag == "pullrequestreview":
+        d = gh_json(f"repos/{REPO}/pulls/{num}/reviews/{fid}").get("submitted_at")
+    elif sha:
+        d = (gh_json(f"repos/{REPO}/commits/{sha}").get("commit") or {}).get("committer", {}).get("date")
+    else:
+        j = gh_json(f"repos/{REPO}/issues/{num}")
+        d = j.get("closed_at") or j.get("created_at")
+    return d[:10] if d else None
+
+
+def enrich(lookup_file):
+    lk = json.load(open(lookup_file)) if lookup_file else {"when": {}, "state": {}}
+    states = {int(k): v for k, v in lk["state"].items()}
+    changed = 0
+    for path in sorted(glob.glob(os.path.join(ENTRIES, "*.md"))):
+        e = read_entry(path)
+        before = dict(e)
+        e.setdefault("source_kind", "audit")
+        if not e.get("decided_at"):
+            e["decided_at"] = date_of(e["response_url"], lk["when"]) or date_of(e["finding_url"], lk["when"])
+        if not e.get("pr_state") and str(e["pr"]).isdigit() and not e.get("pr_title", "").startswith("Issue:"):
+            pr = int(e["pr"])
+            if pr not in states:
+                j = gh_json(f"repos/{REPO}/pulls/{pr}")
+                states[pr] = "merged" if j.get("merged_at") else j.get("state")
+            e["pr_state"] = states[pr]
+        for k in FIELDS:
+            e.setdefault(k, None)
+        if e != before:
+            write_entry(e)
+            changed += 1
+    print(f"enriched {changed} entries", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- harvest
@@ -180,14 +400,16 @@ AUDITORS = {"Selfeer", "alsugiliazova", "CarlosFelipeOR", "DimensionWieldr", "vz
 BOTS = {"github-actions", "altinity-robot", "clickhouse-gh", "CLAassistant", "chatgpt-codex-connector",
         "copilot-pull-request-reviewer", "cursor", "blau-ai", "robot-clickhouse"}
 FINDING = re.compile(r"(?i)audit|severity|confirmed (issue|defect)|finding|\bP[0-3]\b|bug|defect|race|crash|regress")
-PR_FRAG = """number title url state baseRefName createdAt author{login}
+DECISION = re.compile(r"(?i)\b(by design|intentional|intended|on purpose|deliberate|won'?t fix|not a bug|out of (the )?scope|"
+                      r"not in scope|known limitation|limitation|follow[- ]?up|separate pr|not supported|left out|not ported|"
+                      r"residual|trade-?off|acceptable|not fixed here|keep(ing)? (it|as is))\b")
+NOISE = re.compile(r"(?i)^(merge|backport|update autogenerated|bump|sync)|submodule|flaky|typo|conflict|cherry-pick|^adapt|"
+                   r"reference|\btests?:|technical comment|free to remove|changelog|documentation entry")
+PR_FRAG = """number title url state baseRefName createdAt author{login} body
+commits(first:100){nodes{commit{oid messageHeadline messageBody committedDate}}}
 comments(first:100){nodes{author{login} body createdAt url}}
 reviews(first:100){nodes{author{login} body createdAt url}}
 reviewThreads(first:100){nodes{isResolved path comments(first:50){nodes{author{login} body createdAt url}}}}"""
-
-
-def gh(*args):
-    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
 
 
 def login(c):
@@ -199,14 +421,27 @@ def cut(s, n):
     return s if len(s) <= n else s[:n] + "\n...[truncated]"
 
 
+def msg(c, n):
+    return {"who": login(c), "at": c["createdAt"], "url": c["url"], "body": cut(c["body"], n)}
+
+
 def threads(p):
     meta = {k: p[k] for k in ("number", "title", "url", "state", "baseRefName")}
     for t in p["reviewThreads"]["nodes"]:
         cs = t["comments"]["nodes"]
-        if cs and login(cs[0]) in AUDITORS and any(login(c) not in AUDITORS | BOTS for c in cs[1:]):
+        if cs and any(login(c) not in BOTS and login(c) != login(cs[0]) for c in cs[1:]):
             yield {**meta, "kind": "review_thread", "path": t["path"], "resolved": t["isResolved"],
-                   "messages": [{"who": login(c), "at": c["createdAt"], "url": c["url"], "body": cut(c["body"], 3000)}
-                                for c in cs]}
+                   "opened_by_auditor": login(cs[0]) in AUDITORS, "messages": [msg(c, 3000) for c in cs]}
+    commits = [c["commit"] for c in p["commits"]["nodes"]]
+    commits = [{"headline": c["messageHeadline"], "body": cut(c["messageBody"], 500), "at": c["committedDate"],
+                "url": f"{p['url']}/commits/{c['oid']}"} for c in commits
+               if not NOISE.search(c["messageHeadline"])
+               and (re.match(r"(?i)revert", c["messageHeadline"]) or DECISION.search(c["messageHeadline"] + c["messageBody"]))]
+    if commits:
+        yield {**meta, "kind": "commits", "commits": commits}
+    lines = [l for l in (p["body"] or "").splitlines() if DECISION.search(l) and not NOISE.search(l)]
+    if lines:
+        yield {**meta, "kind": "pr_description", "at": p["createdAt"], "url": p["url"], "excerpt": cut("\n".join(lines), 2500)}
     tl = sorted(p["comments"]["nodes"] + [r for r in p["reviews"]["nodes"] if r["body"]],
                 key=lambda c: c["createdAt"])
     first = next((i for i, c in enumerate(tl) if login(c) in AUDITORS
@@ -215,9 +450,7 @@ def threads(p):
         return
     after = [c for c in tl[first + 1:] if login(c) not in BOTS]
     if any(login(c) not in AUDITORS for c in after):
-        yield {**meta, "kind": "top_level",
-               "messages": [{"who": login(c), "at": c["createdAt"], "url": c["url"], "body": cut(c["body"], 6000)}
-                            for c in [tl[first]] + after]}
+        yield {**meta, "kind": "top_level", "messages": [msg(c, 6000) for c in [tl[first]] + after]}
 
 
 def harvest(since, prs, out):
@@ -225,23 +458,32 @@ def harvest(since, prs, out):
         args = ["pr", "list", "-R", REPO, "--state", "all", "--limit", "5000", "--json", "number,baseRefName"]
         if since:
             args += ["--search", f"updated:>={since}"]
-        found = json.loads(gh(*args))
-        prs = [p["number"] for p in found if re.search(r"2[5-9]\.|[3-9]\d\.", p["baseRefName"])]
+        prs = [p["number"] for p in json.loads(gh(*args)) if re.search(r"2[5-9]\.|[3-9]\d\.", p["baseRefName"])]
     result = []
     for i in range(0, len(prs), 8):
-        batch = prs[i:i + 8]
         q = "query{repository(owner:\"Altinity\",name:\"ClickHouse\"){" + "".join(
-            f"p{n}:pullRequest(number:{n}){{{PR_FRAG}}}" for n in batch) + "}}"
-        data = json.loads(gh("api", "graphql", "-f", f"query={q}"))["data"]["repository"]
-        for p in data.values():
+            f"p{n}:pullRequest(number:{n}){{{PR_FRAG}}}" for n in prs[i:i + 8]) + "}}"
+        for p in json.loads(gh("api", "graphql", "-f", f"query={q}"))["data"]["repository"].values():
             result += list(threads(p))
-    known = {e["response_url"] for e in load()}
-    devs = lambda t: [m for m in t["messages"] if m["who"] not in AUDITORS | BOTS]
-    result = [t for t in result if not all(m["url"] in known for m in devs(t))
-              and (not since or any(m["at"] >= since for m in devs(t)))]
+    entries = load()
+    known = {e["response_url"] for e in entries} | {e["finding_url"] for e in entries}
+    described = {str(e["pr"]) for e in entries if e.get("source_kind") == "description"}
+
+    def keep(t):
+        if t["kind"] == "commits":
+            t["commits"] = [c for c in t["commits"] if c["url"] not in known and (not since or c["at"] >= since)]
+            return bool(t["commits"])
+        if t["kind"] == "pr_description":
+            return str(t["number"]) not in described and (not since or t["at"] >= since)
+        devs = [m for m in t["messages"] if m["who"] not in AUDITORS | BOTS]
+        return not all(m["url"] in known for m in devs) and (not since or any(m["at"] >= since for m in devs))
+
+    result = [t for t in result if keep(t)]
     with open(out, "w") as f:
         json.dump(result, f, indent=1)
-    print(f"{len(prs)} PRs scanned, {len(result)} candidate threads -> {out}", file=sys.stderr)
+    kinds = Counter(t["kind"] for t in result)
+    print(f"{len(prs)} PRs scanned, {len(result)} candidates ({', '.join(f'{k} {v}' for k, v in kinds.items())}) -> {out}. "
+          "Extraction rules: EXTRACTION.md (comment threads) and EXTRACTION-other-sources.md (the rest).", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- cli
@@ -249,13 +491,20 @@ def harvest(since, prs, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("search")
+    s = sub.add_parser("search", help="ranked keyword search with filters")
     s.add_argument("terms", nargs="*")
     s.add_argument("--path"); s.add_argument("--component"); s.add_argument("--setting")
+    s.add_argument("--verdict", choices=list(VERDICTS))
     s.add_argument("--pr", type=int); s.add_argument("--limit", type=int, default=10)
     s.add_argument("--full", action="store_true", help="print whole entries")
+    c = sub.add_parser("check", help="match findings of a draft report")
+    c.add_argument("report", help="markdown file, or - for stdin")
+    c.add_argument("--threshold", type=float, default=0.25)
+    c.add_argument("--limit", type=int, default=3)
     sh = sub.add_parser("show"); sh.add_argument("key")
+    sub.add_parser("stats")
     im = sub.add_parser("import"); im.add_argument("files", nargs="+")
+    en = sub.add_parser("enrich"); en.add_argument("--lookup", help=argparse.SUPPRESS)
     sub.add_parser("build")
     hv = sub.add_parser("harvest")
     hv.add_argument("--since"); hv.add_argument("--prs")
@@ -263,17 +512,30 @@ def main():
     a = ap.parse_args()
 
     if a.cmd == "search":
-        hits = search(load(), a.terms, a.path, a.component, a.setting, a.pr)[:a.limit]
+        hits = search(load(), a.terms, path=a.path, component=a.component, setting=a.setting,
+                      pr=a.pr, verdict=a.verdict)[:a.limit]
         if not hits:
             print("no matching entries")
         for _, e in hits:
             print(render(e) if a.full else brief(e), end="\n\n")
+    elif a.cmd == "check":
+        text = sys.stdin.read() if a.report == "-" else open(a.report).read()
+        check(load(), text, a.threshold, a.limit)
     elif a.cmd == "show":
-        es = [e for e in load() if e["id"] == a.key or str(e["pr"]) == a.key.lstrip("#")]
+        entries = load()
+        es = [e for e in entries if e["id"] == a.key or str(e["pr"]) == a.key.lstrip("#")]
+        rel = {e["id"]: e.get("related") for e in entries} if not local() else related_map(entries)
         for e in es:
-            print(render(e))
+            print(render(e, rel.get(e["id"])))
         if not es:
             print("not found")
+    elif a.cmd == "stats":
+        entries = load()
+        print(f"{len(entries)} entries, {len({e['pr'] for e in entries})} PRs/issues")
+        for k in ("verdict", "source_kind", "pr_state"):
+            print(f"{k}: " + ", ".join(f"{v} {n}" for v, n in Counter(e.get(k) or "?" for e in entries).most_common()))
+        print("components: " + ", ".join(f"{v} {n}" for v, n in
+                                         Counter(c for e in entries for c in e.get("components", [])).most_common()))
     elif a.cmd == "import":
         os.makedirs(ENTRIES, exist_ok=True)
         existing = {(e["finding_url"], e["title"]): e["id"] for e in load()}
@@ -289,10 +551,13 @@ def main():
                         i += 1
                         e["id"] = f"{base}-{i}"
                     existing[(e["finding_url"], e["title"])] = e["id"]
+                e.setdefault("source_kind", "audit")
                 e.setdefault("added", str(datetime.date.today()))
                 write_entry(e)
                 n += 1
-        print(f"imported {n} entries", file=sys.stderr)
+        print(f"imported {n} entries; run `kb.py enrich` to fill dates and PR state", file=sys.stderr)
+    elif a.cmd == "enrich":
+        enrich(a.lookup)
     elif a.cmd == "build":
         build()
     elif a.cmd == "harvest":

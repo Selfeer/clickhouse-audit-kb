@@ -3,9 +3,11 @@ id: "pr2588-coalesced-bloom-read-can-sweep-in-the-dictionary-page"
 pr: 2588
 pr_title: "Read Parquet bloom filters in one request when a file has many row groups"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Coalesced bloom read can sweep in the dictionary page"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["parquet", "formats"]
 paths: ["src/Processors/Formats/Impl/Parquet/Reader.cpp", "src/Processors/Formats/Impl/Parquet/ReadManager.cpp", "src/Processors/Formats/Impl/Parquet/Prefetcher.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "minguyen9988"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2588#issuecomment-7438120877"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2588#issuecomment-7546793088"
+decided_at: "2026-12-09"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

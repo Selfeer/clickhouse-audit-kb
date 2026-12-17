@@ -3,9 +3,11 @@ id: "pr1841-modify-column-first-after-fails-on-iceberg-catalog-tables"
 pr: 1841
 pr_title: "Fixed iceberg alter table modify rename"
 base: "antalya-26.3"
+pr_state: "closed"
 title: "MODIFY COLUMN ... FIRST/AFTER fails on Iceberg catalog tables"
 verdict: "out_of_scope"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "datalake-catalog", "alter"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/Mutations.cpp", "src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4741892430"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1841#issuecomment-4746431570"
+decided_at: "2026-06-18"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

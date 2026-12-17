@@ -1,0 +1,34 @@
+# ClickHouse audit knowledge base
+
+> 362 decisions on Altinity/ClickHouse pull requests that an auditor would otherwise report
+> as defects: rejected audit findings, intended behavior, known limitations, out-of-scope
+> and deferred items. Check here before reporting a finding on an Altinity/ClickHouse PR.
+
+## Files
+
+- [INDEX.md](https://selfeer.github.io/clickhouse-audit-kb/INDEX.md): one line per entry (id, verdict, guidance), grouped by component. Read only the sections you need.
+- [index.json](https://selfeer.github.io/clickhouse-audit-kb/index.json): every entry with all fields, including finding, dev_reasoning, dev_quote, guidance, paths, settings, links and related ids.
+- [kb.py](https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py): search tool, Python standard library only. Without a clone it reads index.json.
+
+## Usage
+
+    curl -fsSL https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py -o /tmp/kb.py
+    python3 /tmp/kb.py search <terms> [--component C] [--setting S] [--path FILE]
+    python3 /tmp/kb.py check report.md      # match each finding of a draft report
+    python3 /tmp/kb.py show <id-or-PR>
+
+A match means the same topic, not necessarily the same claim. Drop a finding only when the
+claim and the code the developer relied on are unchanged.
+
+## Verdicts
+
+- `expected`: Intended behavior, by design.
+- `invalid`: The finding was wrong: misread code, impossible scenario, or incorrect comparison.
+- `upstream`: Behavior inherited from upstream ClickHouse; not changed by this fork or PR.
+- `out_of_scope`: Real, but belongs to another feature or PR.
+- `wont_fix`: Acknowledged and deliberately not fixed (rare, costly, or an accepted trade-off).
+- `deferred`: Acknowledged; fix postponed to a follow-up. Check whether it has landed.
+
+## Components
+
+aggregate-states (11), alter (17), analyzer (15), azure (2), backup (3), build (8), cache (7), cas (55), ci (21), client (2), datalake-catalog (35), delta-lake (5), distributed (33), error-codes (1), export-part (27), export-partition (74), fips (5), formats (16), functions (3), gcs (2), hive-partitioning (3), hybrid (6), iceberg (100), keeper (31), merge-tree (21), oauth (11), object-storage-cluster (56), parallel-replicas (1), parquet (23), protocol (1), query-cache (1), rbac (7), replication (20), s3 (57), security (5), settings (25), swarm (28), system-tables (16), tls (5), token-auth (13), tools (1), transactions (1), ttl (2)

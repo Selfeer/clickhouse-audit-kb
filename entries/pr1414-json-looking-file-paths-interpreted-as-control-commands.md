@@ -3,9 +3,11 @@ id: "pr1414-json-looking-file-paths-interpreted-as-control-commands"
 pr: 1414
 pr_title: "26.1 Antalya port - improvements for cluster requests"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "JSON-looking file paths interpreted as control commands"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Interpreters/ClusterFunctionReadTask.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1414#issuecomment-4009305244"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1414#issuecomment-4012164667"
+decided_at: "2026-03-06"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

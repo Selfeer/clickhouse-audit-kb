@@ -3,9 +3,11 @@ id: "pr1618-iceberg-data-file-entries-lack-value-counts-statistics"
 pr: 1618
 pr_title: "Export partition to apache iceberg"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Iceberg data file entries lack value_counts statistics"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "export-partition"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/IcebergDataFileEntry.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#discussion_r3103396162"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#discussion_r3110467626"
+decided_at: "2026-04-20"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

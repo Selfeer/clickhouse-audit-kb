@@ -3,90 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit knowledge base: rejected findings</title>
+<title>ClickHouse audit knowledge base</title>
 <style>
-  :root { --fg:#1d2330; --muted:#667085; --line:#e4e7ec; --bg:#f8f9fb; --accent:#1f6feb; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:14px/1.5 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
-  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; z-index:1; }
-  h1 { font-size:18px; margin:0 0 8px; }
-  .bar { display:flex; gap:8px; flex-wrap:wrap; }
-  input, select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
-  input[type=search] { flex:1; min-width:260px; }
-  main { max-width:1100px; margin:0 auto; padding:16px 20px; }
-  .count { color:var(--muted); margin-bottom:8px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:10px; }
-  .card h2 { font-size:15px; margin:0 0 4px; }
-  .meta { color:var(--muted); font-size:12px; margin-bottom:6px; }
-  .tag { display:inline-block; padding:0 6px; border-radius:10px; background:#eef2f7; margin:0 4px 2px 0; font-size:12px; cursor:pointer; }
-  .v { font-weight:600; text-transform:uppercase; font-size:11px; padding:1px 6px; border-radius:4px; background:#e7f0ff; color:#0b4fb3; }
-  .v.invalid { background:#fde8e8; color:#a01818; } .v.deferred, .v.wont_fix { background:#fff4e0; color:#8a5300; }
-  .v.upstream, .v.out_of_scope { background:#eaf7ee; color:#1c6b33; }
-  .guide { border-left:3px solid var(--accent); padding-left:8px; margin:6px 0; }
-  details summary { cursor:pointer; color:var(--accent); }
-  blockquote { margin:6px 0; padding-left:10px; border-left:3px solid var(--line); color:#444; }
-  a { color:var(--accent); } code { background:#f2f4f7; padding:0 3px; border-radius:3px; }
-  .label { font-weight:600; }
+  :root {
+    --fg:#1d2330; --muted:#5f6b7a; --line:#e3e7ed; --bg:#f6f7f9; --card:#fff; --accent:#1f6feb;
+    --chip:#eef2f7; --mark:#fff3a3; --guide:#f3f8ff;
+    --expected:#0b4fb3; --expected-bg:#e5efff; --invalid:#a01818; --invalid-bg:#fde8e8;
+    --upstream:#1c6b33; --upstream-bg:#e6f5ea; --out_of_scope:#5b3fa8; --out_of_scope-bg:#efeaff;
+    --wont_fix:#8a5300; --wont_fix-bg:#fff1db; --deferred:#8a4b00; --deferred-bg:#ffe9cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e6e9ee; --muted:#9aa5b4; --line:#2c333d; --bg:#14181d; --card:#1b2027; --accent:#5b9dff;
+      --chip:#262d36; --mark:#5c4d00; --guide:#1b2633;
+      --expected:#8db8ff; --expected-bg:#1d2c44; --invalid:#ff9b9b; --invalid-bg:#3d1f22;
+      --upstream:#8fd6a2; --upstream-bg:#1c3324; --out_of_scope:#c3b0ff; --out_of_scope-bg:#2b2540;
+      --wont_fix:#ffc978; --wont_fix-bg:#3b2d14; --deferred:#ffb366; --deferred-bg:#3d2a12;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  code { font:13px ui-monospace, SFMono-Regular, Menlo, monospace; background:var(--chip); padding:1px 4px; border-radius:4px; }
+  mark { background:var(--mark); color:inherit; border-radius:2px; }
+  header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  .top { display:flex; align-items:center; gap:12px; padding:12px 0 6px; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; flex:1; min-width:240px; }
+  h1 small { display:block; font-size:13px; font-weight:400; color:var(--muted); }
+  .btn { font:inherit; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:6px;
+         background:var(--card); color:var(--fg); cursor:pointer; }
+  .btn:hover { border-color:var(--accent); }
+  .search { display:flex; gap:8px; padding:6px 0 10px; flex-wrap:wrap; }
+  .search input[type=search] { flex:1; min-width:260px; font:inherit; padding:8px 12px; border:1px solid var(--line);
+         border-radius:8px; background:var(--bg); color:var(--fg); }
+  .search input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  select { font:inherit; font-size:13px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; padding:0 0 10px; align-items:center; }
+  .chips .label { font-size:12px; color:var(--muted); margin-right:2px; }
+  .chip { font-size:12px; padding:2px 9px; border-radius:12px; border:1px solid transparent; cursor:pointer; user-select:none;
+          background:var(--chip); color:var(--fg); }
+  .chip b { font-weight:600; margin-left:3px; }
+  .chip.on { border-color:currentColor; box-shadow:inset 0 0 0 1px currentColor; }
+  .chip.v { background:var(--vbg); color:var(--vfg); }
+  main { padding:14px 20px 60px; }
+  .status { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:13px; margin-bottom:10px; gap:10px; flex-wrap:wrap; }
+  .intro { background:var(--guide); border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin-bottom:12px; font-size:14px; }
+  .help { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:4px 18px 10px; margin-bottom:14px; font-size:14px; }
+  .help h2 { font-size:15px; margin:12px 0 4px; }
+  .help dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 12px; margin:6px 0; }
+  .help dt { font-weight:600; } .help dd { margin:0; color:var(--muted); }
+  .help ul { margin:4px 0; padding-left:20px; }
+  pre { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; overflow:auto; font-size:12.5px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:12px; scroll-margin-top:160px; }
+  .card.target { outline:2px solid var(--accent); }
+  .card h3 { font-size:16px; margin:0 0 4px; line-height:1.35; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+           padding:2px 7px; border-radius:4px; margin-right:6px; vertical-align:2px; background:var(--vbg); color:var(--vfg); cursor:help; }
+  .meta { color:var(--muted); font-size:13px; }
+  .meta span + span::before { content:"·"; margin:0 6px; }
+  .guide { background:var(--guide); border-left:3px solid var(--accent); padding:8px 12px; margin:10px 0 8px; border-radius:0 6px 6px 0; position:relative; }
+  .guide .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); display:block; margin-bottom:2px; }
+  .copy { position:absolute; top:6px; right:8px; font-size:11px; padding:1px 7px; }
+  .tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .tag { font-size:12px; padding:1px 8px; border-radius:10px; background:var(--chip); cursor:pointer; }
+  .tag.setting { font-family:ui-monospace, monospace; font-size:11.5px; }
+  .warn { color:var(--deferred); font-weight:600; }
+  details { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
+  summary { cursor:pointer; color:var(--accent); font-size:13px; user-select:none; }
+  .sec { margin:10px 0; }
+  .sec h4 { margin:0 0 2px; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .sec p { margin:0; }
+  blockquote { margin:4px 0; padding:4px 12px; border-left:3px solid var(--line); color:var(--muted); font-style:italic; }
+  .links { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; margin-top:10px; }
+  .empty { text-align:center; color:var(--muted); padding:40px 0; }
+  .more { display:block; margin:10px auto; }
+  kbd { font:12px ui-monospace, monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Audit knowledge base: findings rejected by developers</h1>
-  <div class="bar">
-    <input type="search" id="q" placeholder="Search findings, settings, files, keywords..." autofocus>
-    <select id="component"><option value="">All components</option></select>
-    <select id="verdict"><option value="">All verdicts</option></select>
-    <select id="base"><option value="">All branches</option></select>
+  <div class="wrap">
+    <div class="top">
+      <h1>ClickHouse audit knowledge base
+        <small>Decisions on Altinity/ClickHouse PRs that an audit would otherwise report as defects</small></h1>
+      <button class="btn" id="helpBtn" aria-expanded="false">How to use</button>
+    </div>
+    <div class="search">
+      <input type="search" id="q" placeholder='Search a setting, file, function or behavior   (press /)' autocomplete="off">
+      <select id="component" title="Feature area"><option value="">All components</option></select>
+      <select id="base" title="Base branch of the PR"><option value="">All branches</option></select>
+      <select id="sort" title="Sort order">
+        <option value="relevance">Sort: relevance</option>
+        <option value="newest">Sort: newest decision</option>
+        <option value="oldest">Sort: oldest decision</option>
+        <option value="pr">Sort: PR number</option>
+      </select>
+    </div>
+    <div class="chips" id="verdictChips"><span class="label">Verdict</span></div>
+    <div class="chips" id="sourceChips"><span class="label">Source</span></div>
   </div>
 </header>
-<main>
-  <div class="count" id="count"></div>
+<main class="wrap">
+  <div class="intro" id="intro" hidden>Each card is a point raised on a PR that developers decided is <b>not a defect to fix now</b>.
+    Search before reporting an audit finding; the blue box is the one line to remember.
+    <a href="#" id="introHelp">How to use</a> · <a href="#" id="introClose">Dismiss</a></div>
+  <section class="help" id="help" hidden></section>
+  <div class="status"><span id="count"></span><span><a href="#" id="clear" hidden>Clear all filters</a></span></div>
   <div id="list"></div>
+  <button class="btn more" id="more" hidden>Show more</button>
 </main>
 <script>
 const DATA = /*DATA*/[];
+const META = /*META*/{};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const code = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
-const fill = (sel, vals) => [...new Set(vals)].sort().forEach(v => sel.add(new Option(v, v)));
-fill($("component"), DATA.flatMap(e => e.components || []));
-fill($("verdict"), DATA.map(e => e.verdict));
-fill($("base"), DATA.map(e => e.base));
-const hay = e => [e.title, e.finding, e.dev_reasoning, e.dev_quote, e.guidance, e.pr_title, e.pr, e.base,
-  ...(e.keywords||[]), ...(e.settings||[]), ...(e.paths||[]), ...(e.components||[])].join(" ").toLowerCase();
-DATA.forEach(e => e._h = hay(e));
+const byId = Object.fromEntries(DATA.map(e => [e.id, e]));
+const VLABEL = {expected:"Expected", invalid:"Invalid", upstream:"Upstream", out_of_scope:"Out of scope", wont_fix:"Won't fix", deferred:"Deferred"};
+const SLABEL = {audit:"Audit finding", review:"Code review", commit:"Commit", description:"PR description", issue:"Issue"};
+const vstyle = v => `--vfg:var(--${v});--vbg:var(--${v}-bg)`;
+const PAGE = 40;
+let shown = PAGE, terms = [];
 
-function render() {
-  const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
-  const c = $("component").value, v = $("verdict").value, b = $("base").value;
-  const rows = DATA.filter(e => (!c || (e.components||[]).includes(c)) && (!v || e.verdict === v)
-    && (!b || e.base === b) && terms.every(t => e._h.includes(t)));
-  $("count").textContent = `${rows.length} of ${DATA.length} entries`;
-  $("list").innerHTML = rows.map(e => `
-    <div class="card">
-      <h2><span class="v ${esc(e.verdict)}">${esc(e.verdict)}</span> ${code(e.title)}</h2>
-      <div class="meta"><a href="https://github.com/Altinity/ClickHouse/pull/${e.pr}">PR #${e.pr}</a>
-        ${esc(e.pr_title)} · ${esc(e.base)} · raised by ${esc(e.auditor)} (${esc(e.finding_source)}),
-        answered by ${esc(e.responder)}${e.agreed ? "" : " · <b>still disputed</b>"}</div>
-      <div class="guide">${code(e.guidance)}</div>
-      <div>${(e.components||[]).map(t => `<span class="tag" data-c="${esc(t)}">${esc(t)}</span>`).join("")}
-        ${(e.settings||[]).map(t => `<span class="tag" data-q="${esc(t)}">${esc(t)}</span>`).join("")}</div>
-      <details><summary>Details</summary>
-        <p><span class="label">Finding:</span> ${code(e.finding)} <a href="${esc(e.finding_url)}">source</a></p>
-        <p><span class="label">Developer response:</span> ${code(e.dev_reasoning)} <a href="${esc(e.response_url)}">source</a></p>
-        ${e.dev_quote ? `<blockquote>${code(e.dev_quote)}</blockquote>` : ""}
-        ${(e.paths||[]).length ? `<p><span class="label">Files:</span> ${e.paths.map(p => `<code>${esc(p)}</code>`).join(", ")}</p>` : ""}
-        <p class="meta">id: <code>${esc(e.id)}</code></p>
-      </details>
-    </div>`).join("");
+// ---- help
+$("help").innerHTML = `
+  <h2>What this is</h2>
+  <p>Each card is one point that came up on an <a href="https://github.com/Altinity/ClickHouse">Altinity/ClickHouse</a> pull request
+  (from an AI or QA audit, a code review, a commit or a PR description) where the developers decided it is <b>not a defect to fix now</b>.
+  Before reporting something in an audit, search here: if the same claim was already answered and the code it relied on has not changed, do not raise it again.</p>
+  <h2>Reading a card</h2>
+  <ul>
+    <li>The <b>title</b> is the claim as it was raised. The blue box is the <b>guidance for auditors</b>: the one line to remember.</li>
+    <li><b>Details</b> shows the original finding, the developer's reasoning, a verbatim quote, the files and settings involved, and links to both comments.</li>
+    <li><span class="warn">Still disputed</span> means the auditor did not accept the explanation; the developer's position is what the next audit will hit.</li>
+    <li>A decision is about one PR. Check that its reasoning still applies to the code you are reviewing.</li>
+  </ul>
+  <h2>Verdicts</h2>
+  <dl>${Object.entries(META.verdicts || {}).map(([k, v]) => `<dt><span class="badge" style="${vstyle(k)}">${VLABEL[k] || k}</span></dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  <h2>Sources</h2>
+  <dl>${Object.entries(META.source_kinds || {}).map(([k, v]) => `<dt>${SLABEL[k] || k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+  <h2>Searching</h2>
+  <ul>
+    <li>All words must match, anywhere in the entry: <code>probe listobjects</code>. Quote a phrase: <code>"brace expansion"</code>. Exclude a word: <code>-iceberg</code>.</li>
+    <li>Paste a setting, a file name or a function name; they are indexed. Click any tag on a card to filter by it.</li>
+    <li>Filters and the search are kept in the address bar, so the URL is shareable. Each card's <b>Link</b> points to that entry.</li>
+    <li>Keys: <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears it.</li>
+  </ul>
+  <h2>For AI agents</h2>
+  <p>Read <a href="llms.txt">llms.txt</a>. The same data is in <a href="index.json">index.json</a> and, one line per entry, in <a href="INDEX.md">INDEX.md</a>. The search tool also checks a whole draft report:</p>
+  <pre>curl -fsSL https://raw.githubusercontent.com/Selfeer/clickhouse-audit-kb/main/kb.py -o /tmp/kb.py
+python3 /tmp/kb.py check draft-report.md
+python3 /tmp/kb.py search ListObjects probe --component object-storage-cluster</pre>
+  <p class="meta">Source: <a href="https://github.com/Selfeer/clickhouse-audit-kb">Selfeer/clickhouse-audit-kb</a> · built ${esc(META.built || "")}</p>`;
+$("helpBtn").onclick = () => toggleHelp();
+function toggleHelp(force) {
+  const h = $("help"), open = force ?? h.hidden;
+  h.hidden = !open; $("helpBtn").setAttribute("aria-expanded", open);
+  $("helpBtn").textContent = open ? "Hide help" : "How to use";
+  localStorage.setItem("kb-help-seen", "1");
 }
-["q","component","verdict","base"].forEach(id => $(id).addEventListener("input", render));
-$("list").addEventListener("click", ev => {
-  const t = ev.target.closest(".tag"); if (!t) return;
-  if (t.dataset.c) $("component").value = t.dataset.c; else $("q").value = t.dataset.q;
-  render();
+if (!localStorage.getItem("kb-help-seen")) $("intro").hidden = false;
+$("introHelp").onclick = ev => { ev.preventDefault(); $("intro").hidden = true; toggleHelp(true); };
+$("introClose").onclick = ev => { ev.preventDefault(); $("intro").hidden = true; localStorage.setItem("kb-help-seen", "1"); };
+
+// ---- filters
+const count = (f) => DATA.reduce((m, e) => { for (const k of [].concat(f(e) || [])) m[k] = (m[k] || 0) + 1; return m; }, {});
+function fillSelect(sel, counts, label = k => k) {
+  Object.keys(counts).sort().forEach(k => sel.add(new Option(`${label(k)} (${counts[k]})`, k)));
+}
+fillSelect($("component"), count(e => e.components));
+fillSelect($("base"), count(e => e.base || "(none)"));
+const sel = { verdict: new Set(), source: new Set(), disputed: false };
+function chips(box, counts, labels, key, style) {
+  Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => {
+    const c = document.createElement("span");
+    c.className = "chip" + (style ? " v" : ""); if (style) c.style.cssText = style(k);
+    c.dataset.k = k; c.title = (key === "verdict" ? META.verdicts : META.source_kinds)?.[k] || "";
+    c.innerHTML = `${esc(labels[k] || k)}<b>${n}</b>`;
+    c.onclick = () => { sel[key].has(k) ? sel[key].delete(k) : sel[key].add(k); update(); };
+    box.append(c);
+  });
+}
+chips($("verdictChips"), count(e => e.verdict), VLABEL, "verdict", vstyle);
+chips($("sourceChips"), count(e => e.source_kind || "audit"), SLABEL, "source");
+const disputed = DATA.filter(e => e.agreed === false).length;
+if (disputed) {
+  const c = document.createElement("span"); c.className = "chip"; c.innerHTML = `Still disputed<b>${disputed}</b>`;
+  c.title = "The auditor did not accept the developer's explanation";
+  c.onclick = () => { sel.disputed = !sel.disputed; update(); };
+  c.id = "disputedChip"; $("sourceChips").append(c);
+}
+
+// ---- search
+const FIELDS = {title:3, guidance:3, keywords:3, settings:3, paths:2, components:2, finding:1.5, dev_reasoning:1, dev_quote:1, pr_title:1, pr:1, base:1, responder:.5, auditor:.5};
+DATA.forEach(e => {
+  e._f = Object.fromEntries(Object.keys(FIELDS).map(k => [k, [].concat(e[k] ?? "").join(" ").toLowerCase()]));
+  e._all = Object.values(e._f).join(" ");
 });
-render();
+function parse(q) {
+  const out = { inc: [], exc: [] };
+  for (const m of q.toLowerCase().matchAll(/(-?)"([^"]+)"|(-?)(\S+)/g)) {
+    const neg = m[1] || m[3], t = m[2] || m[4];
+    if (t && t !== "-") (neg ? out.exc : out.inc).push(t);
+  }
+  return out;
+}
+function score(e, inc) {
+  let s = 0;
+  for (const t of inc) for (const [k, w] of Object.entries(FIELDS)) if (e._f[k].includes(t)) s += w;
+  return s;
+}
+
+function update(push = true) {
+  shown = PAGE; render();
+  if (push) saveHash();
+}
+function render() {
+  const q = parse($("q").value); terms = q.inc;
+  const c = $("component").value, b = $("base").value, sort = $("sort").value;
+  let rows = DATA.filter(e =>
+    (!c || (e.components || []).includes(c)) && (!b || (e.base || "(none)") === b)
+    && (!sel.verdict.size || sel.verdict.has(e.verdict)) && (!sel.source.size || sel.source.has(e.source_kind || "audit"))
+    && (!sel.disputed || e.agreed === false)
+    && q.inc.every(t => e._all.includes(t)) && !q.exc.some(t => e._all.includes(t)));
+  const date = e => e.decided_at || "";
+  if (sort === "relevance" && q.inc.length) rows.forEach(e => e._s = score(e, q.inc)), rows.sort((x, y) => y._s - x._s || date(y).localeCompare(date(x)));
+  else if (sort === "oldest") rows.sort((x, y) => date(x).localeCompare(date(y)));
+  else if (sort === "pr") rows.sort((x, y) => (+y.pr || 0) - (+x.pr || 0));
+  else rows.sort((x, y) => date(y).localeCompare(date(x)));
+
+  const filtered = q.inc.length || q.exc.length || c || b || sel.verdict.size || sel.source.size || sel.disputed;
+  $("count").textContent = `${rows.length} of ${DATA.length} entries` + (rows.length > shown ? `, showing ${shown}` : "");
+  $("clear").hidden = !filtered;
+  document.querySelectorAll("#verdictChips .chip").forEach(x => x.classList.toggle("on", sel.verdict.has(x.dataset.k)));
+  document.querySelectorAll("#sourceChips .chip[data-k]").forEach(x => x.classList.toggle("on", sel.source.has(x.dataset.k)));
+  $("disputedChip")?.classList.toggle("on", sel.disputed);
+  $("list").innerHTML = rows.length ? rows.slice(0, shown).map(card).join("")
+    : `<div class="empty">No entries match. That is a good sign for your finding, but try fewer or broader words, or <a href="#" onclick="clearAll();return false">clear the filters</a>.</div>`;
+  $("more").hidden = rows.length <= shown;
+}
+
+// ---- rendering
+function hl(s) {
+  let h = esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+  if (!terms.length) return h;
+  const rx = new RegExp("(" + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+  return h.split(/(<[^>]+>)/).map(p => p.startsWith("<") ? p : p.replace(rx, "<mark>$1</mark>")).join("");
+}
+function card(e) {
+  const src = e.source_kind || "audit";
+  const who = src === "audit" || src === "review" || src === "issue"
+    ? `raised by ${esc(e.auditor)}, answered by ${esc(e.responder)}` : `by ${esc(e.responder)}`;
+  const prLabel = String(e.pr_title || "").startsWith("Issue:") ? `Issue #${e.pr}` : `PR #${e.pr}`;
+  const prUrl = String(e.pr_title || "").startsWith("Issue:") ? `https://github.com/Altinity/ClickHouse/issues/${e.pr}` : `https://github.com/Altinity/ClickHouse/pull/${e.pr}`;
+  const rel = (e.related || []).filter(r => byId[r]);
+  return `<article class="card" id="${esc(e.id)}">
+    <h3><span class="badge" style="${vstyle(e.verdict)}" title="${esc(META.verdicts?.[e.verdict])}">${VLABEL[e.verdict] || esc(e.verdict)}</span>${hl(e.title)}</h3>
+    <div class="meta"><span><a href="${prUrl}" target="_blank">${prLabel}</a> ${hl(String(e.pr_title || "").replace(/^Issue: /, ""))}</span>
+      ${e.base ? `<span>${esc(e.base)}</span>` : ""}${e.pr_state ? `<span>PR ${esc(e.pr_state)}</span>` : ""}
+      ${e.decided_at ? `<span>${esc(e.decided_at)}</span>` : ""}<span>${SLABEL[src] || src}, ${who}</span>
+      ${e.agreed === false ? `<span class="warn">Still disputed</span>` : ""}</div>
+    <div class="guide"><span class="lbl">Guidance for auditors</span>${hl(e.guidance)}
+      <button class="btn copy" data-copy="${esc(e.guidance)}" title="Copy guidance">Copy</button></div>
+    <div class="tags">${(e.components || []).map(t => `<span class="tag" data-c="${esc(t)}" title="Filter by component">${esc(t)}</span>`).join("")}
+      ${(e.settings || []).map(t => `<span class="tag setting" data-q="${esc(t)}" title="Search for this setting">${esc(t)}</span>`).join("")}</div>
+    <details${location.hash.includes("e=" + e.id) ? " open" : ""}><summary>Details: finding, developer reasoning, quote, files</summary>
+      <div class="sec"><h4>Finding</h4><p>${hl(e.finding)}</p></div>
+      <div class="sec"><h4>Developer response</h4><p>${hl(e.dev_reasoning)}</p>
+        ${e.dev_quote ? `<blockquote>${hl(e.dev_quote)}</blockquote>` : ""}</div>
+      ${(e.paths || []).length ? `<div class="sec"><h4>Files</h4><p>${e.paths.map(p => `<code>${hl(p)}</code>`).join(" ")}</p></div>` : ""}
+      ${(e.keywords || []).length ? `<div class="sec"><h4>Keywords</h4><p>${e.keywords.map(k => `<span class="tag" data-q="${esc(k)}">${esc(k)}</span>`).join(" ")}</p></div>` : ""}
+      ${e.followup ? `<div class="sec"><h4>Follow-up</h4><p><a href="${esc(e.followup)}" target="_blank">${esc(e.followup)}</a></p></div>` : ""}
+      ${e.documented_in ? `<div class="sec"><h4>Documented in</h4><p>${esc(e.documented_in)}</p></div>` : ""}
+      ${rel.length ? `<div class="sec"><h4>Related entries</h4><p>${rel.map(r => `<a href="#e=${esc(r)}" data-goto="${esc(r)}">PR #${esc(byId[r].pr)}: ${esc(byId[r].title)}</a>`).join("<br>")}</p></div>` : ""}
+      <div class="links"><a href="${esc(e.finding_url)}" target="_blank">Original finding</a>
+        ${e.response_url !== e.finding_url ? `<a href="${esc(e.response_url)}" target="_blank">Developer response</a>` : ""}
+        <a href="#e=${esc(e.id)}" data-goto="${esc(e.id)}">Link to this entry</a>
+        <span class="meta">id: <code>${esc(e.id)}</code></span></div>
+    </details></article>`;
+}
+
+// ---- state in URL
+function saveHash() {
+  const p = new URLSearchParams();
+  if ($("q").value) p.set("q", $("q").value);
+  for (const k of ["component", "base"]) if ($(k).value) p.set(k, $(k).value);
+  if ($("sort").value !== "relevance") p.set("sort", $("sort").value);
+  if (sel.verdict.size) p.set("verdict", [...sel.verdict].join(","));
+  if (sel.source.size) p.set("source", [...sel.source].join(","));
+  if (sel.disputed) p.set("disputed", "1");
+  history.replaceState(null, "", p.toString() ? "#" + p : location.pathname);
+}
+function loadHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const e = p.get("e");
+  if (e && byId[e]) { clearAll(false); $("q").value = ""; render(); focusEntry(e); return; }
+  $("q").value = p.get("q") || "";
+  for (const k of ["component", "base"]) $(k).value = p.get(k) || "";
+  $("sort").value = p.get("sort") || "relevance";
+  sel.verdict = new Set((p.get("verdict") || "").split(",").filter(Boolean));
+  sel.source = new Set((p.get("source") || "").split(",").filter(Boolean));
+  sel.disputed = p.get("disputed") === "1";
+  render();
+}
+function focusEntry(id) {
+  const rows = [...document.querySelectorAll(".card")];
+  if (!rows.some(r => r.id === id)) { shown = DATA.length; render(); }
+  const el = document.getElementById(id);
+  if (!el) return;
+  document.querySelectorAll(".card.target").forEach(x => x.classList.remove("target"));
+  el.classList.add("target"); el.querySelector("details").open = true;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function clearAll(doRender = true) {
+  $("q").value = ""; $("component").value = ""; $("base").value = ""; $("sort").value = "relevance";
+  sel.verdict.clear(); sel.source.clear(); sel.disputed = false;
+  if (doRender) update();
+}
+
+// ---- events
+let t;
+$("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(update, 120); });
+["component", "base", "sort"].forEach(id => $(id).addEventListener("change", () => update()));
+$("clear").onclick = ev => { ev.preventDefault(); clearAll(); };
+$("more").onclick = () => { shown += PAGE; render(); };
+$("list").addEventListener("click", ev => {
+  const tag = ev.target.closest(".tag"), cp = ev.target.closest("[data-copy]"), go = ev.target.closest("[data-goto]");
+  if (cp) { navigator.clipboard.writeText(cp.dataset.copy); cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy", 1200); }
+  else if (go) { ev.preventDefault(); history.replaceState(null, "", "#e=" + go.dataset.goto); navigator.clipboard?.writeText(location.href); focusEntry(go.dataset.goto); }
+  else if (tag?.dataset.c) { $("component").value = tag.dataset.c; update(); }
+  else if (tag?.dataset.q) { $("q").value = /\s/.test(tag.dataset.q) ? `"${tag.dataset.q}"` : tag.dataset.q; update(); }
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "/" && document.activeElement !== $("q")) { ev.preventDefault(); $("q").focus(); }
+  else if (ev.key === "Escape" && document.activeElement === $("q")) { $("q").value = ""; update(); }
+});
+window.addEventListener("hashchange", () => { if (location.hash.startsWith("#e=")) loadHash(); });
+loadHash();
 </script>
 </body>
 </html>

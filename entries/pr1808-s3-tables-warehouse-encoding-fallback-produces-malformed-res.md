@@ -3,9 +3,11 @@ id: "pr1808-s3-tables-warehouse-encoding-fallback-produces-malformed-res"
 pr: 1808
 pr_title: "Antalya 26.3: S3 tables iceberg support"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "S3 Tables warehouse-encoding fallback produces malformed REST prefix"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["datalake-catalog", "s3", "iceberg"]
 paths: ["src/Databases/DataLake/S3TablesCatalog.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1808#issuecomment-4593778059"
 responder: "subkanthi"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1808#issuecomment-4615866642"
+decided_at: "2026-06-03"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

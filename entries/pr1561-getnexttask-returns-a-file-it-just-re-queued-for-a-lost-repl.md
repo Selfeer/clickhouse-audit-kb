@@ -3,9 +3,11 @@ id: "pr1561-getnexttask-returns-a-file-it-just-re-queued-for-a-lost-repl"
 pr: 1561
 pr_title: "Antalya 25.8: Fix use after free in rescheduleTasksFromReplica"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "getNextTask returns a file it just re-queued for a lost replica"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageStableTaskDistributor.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1561#discussion_r2966435353"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1561#discussion_r2967097328"
+decided_at: "2026-03-20"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

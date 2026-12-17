@@ -3,9 +3,11 @@ id: "pr1868-s3tablescatalog-droptable-increments-rest-catalog-profile-ev"
 pr: 1868
 pr_title: "Profile events for Iceberg catalogs"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "S3TablesCatalog::dropTable increments REST catalog profile events"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["datalake-catalog", "iceberg", "s3"]
 paths: ["src/Databases/DataLake/S3TablesCatalog.cpp", "src/Common/ProfileEvents.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1868#issuecomment-4648993065"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1868#issuecomment-4668623494"
+decided_at: "2026-06-10"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

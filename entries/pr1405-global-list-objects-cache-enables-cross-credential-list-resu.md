@@ -3,9 +3,11 @@ id: "pr1405-global-list-objects-cache-enables-cross-credential-list-resu"
 pr: 1405
 pr_title: "Antalya 26.1 - Forward port of list objects cache #1040"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Global list objects cache enables cross-credential list result reuse"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["cache", "s3", "rbac"]
 paths: ["src/Storages/Cache/ObjectStorageListObjectsCache.cpp", "src/Storages/ObjectStorage/StorageObjectStorageSource.cpp"]
 settings: ["use_object_storage_list_objects_cache"]
@@ -15,6 +17,9 @@ auditor: "CarlosFelipeOR"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1405#issuecomment-4008066658"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1405#issuecomment-4008100263"
+decided_at: "2026-03-05"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

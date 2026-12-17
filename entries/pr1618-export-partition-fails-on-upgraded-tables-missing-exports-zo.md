@@ -3,9 +3,11 @@ id: "pr1618-export-partition-fails-on-upgraded-tables-missing-exports-zo"
 pr: 1618
 pr_title: "Export partition to apache iceberg"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "EXPORT PARTITION fails on upgraded tables missing exports ZooKeeper node"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "keeper", "replication"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4307064867"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1618#issuecomment-4307650158"
+decided_at: "2026-04-23"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

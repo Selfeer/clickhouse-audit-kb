@@ -3,9 +3,11 @@ id: "pr2912-frozen-cluster-probed-one-shard-at-a-time-10-s-per-stopped-r"
 pr: 2912
 pr_title: "Ping unresponsive cluster replicas"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Frozen cluster probed one shard at a time, ~10 s per stopped replica"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "distributed"]
 paths: ["src/Storages/IStorageCluster.cpp", "src/Storages/StorageDistributed.cpp"]
 settings: ["ping_pooled_connection", "handshake_timeout_ms", "parallel_distributed_insert_select"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2912#issuecomment-7132408809"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2912#issuecomment-7133161972"
+decided_at: "2026-11-24"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

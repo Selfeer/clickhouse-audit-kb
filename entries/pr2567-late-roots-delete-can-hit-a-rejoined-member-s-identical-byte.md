@@ -3,9 +3,11 @@ id: "pr2567-late-roots-delete-can-hit-a-rejoined-member-s-identical-byte"
 pr: 2567
 pr_title: "CAS: decommission keeps a member's control objects; owner life and epoch nonce"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Late roots delete can hit a rejoined member's identical bytes"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["cas"]
 paths: []
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2567#issuecomment-6362597801"
 responder: "filimonov"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2567#issuecomment-6618553652"
+decided_at: "2026-11-03"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

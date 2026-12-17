@@ -3,9 +3,11 @@ id: "pr2990-runtime-checked-dicthas-permission-runs-with-full-access-on"
 pr: 2990
 pr_title: "Row policies and stateless auth for swarm reads of object storage tables"
 base: "antalya-26.8"
+pr_state: "open"
 title: "Runtime-checked dictHas permission runs with full access on stateless swarm workers"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["swarm", "object-storage-cluster", "rbac"]
 paths: ["src/Storages/IStorageCluster.cpp", "src/Functions/FunctionsExternalDictionaries.h"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "copilot-pull-request-reviewer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4787930528"
 responder: "lizardoluis"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2990#discussion_r4788309595"
+decided_at: "2026-12-03"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

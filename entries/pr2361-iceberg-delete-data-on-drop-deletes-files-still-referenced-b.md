@@ -3,9 +3,11 @@ id: "pr2361-iceberg-delete-data-on-drop-deletes-files-still-referenced-b"
 pr: 2361
 pr_title: "Antalya 26.6 - Drop partition for Iceberg"
 base: "antalya-26.6"
+pr_state: "closed"
 title: "iceberg_delete_data_on_drop deletes files still referenced by older snapshots"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "alter"]
 paths: []
 settings: ["iceberg_delete_data_on_drop"]
@@ -15,6 +17,9 @@ auditor: "DimensionWieldr"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2361#issuecomment-5920193613"
 responder: "xieandrew"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2361#issuecomment-5994711660"
+decided_at: "2026-10-05"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

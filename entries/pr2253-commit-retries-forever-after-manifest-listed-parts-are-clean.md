@@ -3,9 +3,11 @@ id: "pr2253-commit-retries-forever-after-manifest-listed-parts-are-clean"
 pr: 2253
 pr_title: "Export partition (Antalya 26.6) - allow non matching partition expressions in case we can prove the destination expression does not split the data"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Commit retries forever after manifest-listed parts are cleaned up"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["export-partition", "iceberg", "replication"]
 paths: ["src/Storages/MergeTree/ExportPartitionUtils.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2253#discussion_r3844020625"
 responder: "arthurpassos"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2253#discussion_r3846938721"
+decided_at: "2026-08-24"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

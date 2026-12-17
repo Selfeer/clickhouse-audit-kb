@@ -3,9 +3,11 @@ id: "pr1319-case-sensitive-prefix-stripping-with-case-insensitive-column"
 pr: 1319
 pr_title: "Fix reading columns with dot-separated names from Iceberg"
 base: "antalya-25.8"
+pr_state: "merged"
 title: "Case-sensitive prefix stripping with case_insensitive_column_matching"
 verdict: "invalid"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "parquet"]
 paths: ["src/Processors/Formats/Impl/Parquet/SchemaConverter.cpp"]
 settings: ["input_format_parquet_case_insensitive_column_matching"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1319#discussion_r2705061927"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1319#discussion_r2707390215"
+decided_at: "2026-01-20"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

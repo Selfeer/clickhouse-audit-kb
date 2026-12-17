@@ -3,9 +3,11 @@ id: "pr2680-annotation-only-modify-column-reuses-the-schema-id"
 pr: 2680
 pr_title: "Support aggregate function states in Parquet and Iceberg"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Annotation-only MODIFY COLUMN reuses the schema ID"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "aggregate-states", "datalake-catalog", "alter"]
 paths: ["src/Storages/ObjectStorage/DataLakes/Iceberg/MetadataGenerator.cpp", "src/Databases/DataLake/RestCatalog.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4422399700"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2680#discussion_r4441773861"
+decided_at: "2026-11-02"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

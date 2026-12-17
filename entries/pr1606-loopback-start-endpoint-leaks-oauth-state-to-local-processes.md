@@ -3,9 +3,11 @@ id: "pr1606-loopback-start-endpoint-leaks-oauth-state-to-local-processes"
 pr: 1606
 pr_title: "Add OAuth2 login to clickhouse-client (--login / --login=device)"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Loopback /start endpoint leaks OAuth state to local processes"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["oauth", "token-auth", "client"]
 paths: ["src/Client/OAuthFlowRunner.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1606#issuecomment-4313575887"
 responder: "zvonand"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1606#issuecomment-4315089176"
+decided_at: "2026-04-24"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

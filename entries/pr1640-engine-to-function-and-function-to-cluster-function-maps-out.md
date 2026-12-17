@@ -3,9 +3,11 @@ id: "pr1640-engine-to-function-and-function-to-cluster-function-maps-out"
 pr: 1640
 pr_title: "26.3 Antalya port - Alternative syntax for cluster functions"
 base: "antalya-26.3"
+pr_state: "merged"
 title: "engine_to_function and function_to_cluster_function maps out of sync"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm"]
 paths: ["src/Storages/ObjectStorage/StorageObjectStorageCluster.cpp"]
 settings: ["object_storage_cluster"]
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1640#issuecomment-4420907484"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1640#issuecomment-4430413445"
+decided_at: "2026-05-12"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

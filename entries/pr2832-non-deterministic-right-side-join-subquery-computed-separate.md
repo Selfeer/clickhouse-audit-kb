@@ -3,9 +3,11 @@ id: "pr2832-non-deterministic-right-side-join-subquery-computed-separate"
 pr: 2832
 pr_title: "Add `allow_object_storage_cluster_distributed_join` for whole-query JOIN dispatch"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Non-deterministic right-side JOIN subquery computed separately per worker"
 verdict: "deferred"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "iceberg", "datalake-catalog"]
 paths: ["src/Planner/findDistributedObjectStorageCandidate.cpp"]
 settings: ["allow_object_storage_cluster_distributed_join", "parallel_replicas_prefer_local_join"]
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2832#issuecomment-7144548709"
 responder: "VighneshPath"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2832#issuecomment-7152953531"
+decided_at: "2026-11-25"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

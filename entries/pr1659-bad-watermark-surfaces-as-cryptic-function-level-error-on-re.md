@@ -3,9 +3,11 @@ id: "pr1659-bad-watermark-surfaces-as-cryptic-function-level-error-on-re"
 pr: 1659
 pr_title: "Antalya 26.1 - Add ALTER TABLE MODIFY SETTING support for Hybrid watermarks "
 base: "antalya-26.1"
+pr_state: "merged"
 title: "Bad watermark surfaces as cryptic function-level error on read"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["distributed"]
 paths: ["src/Storages/StorageDistributed.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "alsugiliazova"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1659#issuecomment-4280950478"
 responder: "mkmkme"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1659#issuecomment-4295215211"
+decided_at: "2026-04-22"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

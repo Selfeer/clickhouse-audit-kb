@@ -3,9 +3,11 @@ id: "pr2119-puffin-cache-key-omits-declared-cardinality"
 pr: 2119
 pr_title: "Iceberg deletion vector support"
 base: "antalya-26.6"
+pr_state: "closed"
 title: "Puffin cache key omits declared cardinality"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "cache"]
 paths: ["src/Storages/ObjectStorage/DataLakes/PuffinFilesCache.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672389843"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2119#discussion_r3672506401"
+decided_at: "2026-07-29"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

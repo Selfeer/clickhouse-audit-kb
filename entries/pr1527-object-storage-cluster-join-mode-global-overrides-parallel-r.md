@@ -3,9 +3,11 @@ id: "pr1527-object-storage-cluster-join-mode-global-overrides-parallel-r"
 pr: 1527
 pr_title: "Cluster Joins part 2  - global mode"
 base: "antalya-26.1"
+pr_state: "merged"
 title: "object_storage_cluster_join_mode=global overrides parallel_replicas_prefer_local_join"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "distributed", "analyzer", "settings"]
 paths: ["src/Storages/buildQueryTreeForShard.cpp"]
 settings: ["object_storage_cluster_join_mode", "parallel_replicas_prefer_local_join"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/1527#discussion_r2974826182"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/1527#discussion_r2974882335"
+decided_at: "2026-03-23"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

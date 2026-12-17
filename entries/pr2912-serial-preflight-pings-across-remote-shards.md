@@ -3,9 +3,11 @@ id: "pr2912-serial-preflight-pings-across-remote-shards"
 pr: 2912
 pr_title: "Ping unresponsive cluster replicas"
 base: "antalya-26.8"
+pr_state: "merged"
 title: "Serial preflight pings across remote shards"
 verdict: "wont_fix"
 agreed: true
+source_kind: "audit"
 components: ["object-storage-cluster", "swarm", "distributed"]
 paths: ["src/Storages/IStorageCluster.cpp"]
 settings: ["ping_pooled_connection"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2912#discussion_r4628350357"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2912#discussion_r4631857452"
+decided_at: "2026-11-19"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

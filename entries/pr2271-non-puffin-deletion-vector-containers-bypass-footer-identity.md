@@ -3,9 +3,11 @@ id: "pr2271-non-puffin-deletion-vector-containers-bypass-footer-identity"
 pr: 2271
 pr_title: "Support for Databricks deletion vectors"
 base: "antalya-26.6"
+pr_state: "merged"
 title: "Non-Puffin deletion vector containers bypass footer identity checks"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["iceberg", "delta-lake"]
 paths: ["src/Storages/ObjectStorage/DataLakes/PuffinDeletionVectorReader.cpp"]
 settings: []
@@ -15,6 +17,9 @@ auditor: "Selfeer"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2271#issuecomment-5477798886"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2271#issuecomment-5478323004"
+decided_at: "2026-08-31"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 

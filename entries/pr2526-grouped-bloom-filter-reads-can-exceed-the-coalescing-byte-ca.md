@@ -3,9 +3,11 @@ id: "pr2526-grouped-bloom-filter-reads-can-exceed-the-coalescing-byte-ca"
 pr: 2526
 pr_title: "Read Parquet bloom filters in one request when a file has many row groups"
 base: "antalya-26.6"
+pr_state: "closed"
 title: "Grouped bloom-filter reads can exceed the coalescing byte cap"
 verdict: "expected"
 agreed: true
+source_kind: "audit"
 components: ["parquet", "formats", "s3"]
 paths: ["src/Processors/Formats/Impl/Parquet/Prefetcher.cpp"]
 settings: ["input_format_parquet_bloom_filter_coalesce_max_bytes"]
@@ -15,6 +17,9 @@ auditor: "chatgpt-codex-connector"
 finding_url: "https://github.com/Altinity/ClickHouse/pull/2526#discussion_r4229965068"
 responder: "ianton-ru"
 response_url: "https://github.com/Altinity/ClickHouse/pull/2526#discussion_r4232562977"
+decided_at: "2026-10-09"
+followup: null
+documented_in: null
 added: "2026-12-17"
 ---
 
